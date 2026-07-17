@@ -1,26 +1,17 @@
-<!DOCTYPE html>
-<html <?php language_attributes(); ?> class="no-js">
-<head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width">
-	<link rel="profile" href="http://gmpg.org/xfn/11">
+<?php get_header(); ?>
 
-	<?php wp_head(); ?>
-</head>
-<body class="antialiased">
-	<div class="md:flex min-h-screen">
-		<div class="w-full md:w-1/2 flex items-center justify-center">
-			<div class="max-w-sm m-8">
-				<div class="text-5xl md:text-15xl text-dark border-light border-b">404</div>
-				<div class="w-16 h-1 bg-purple-light my-3 md:my-6"></div>
-				<p class="text-dark/90 text-2xl md:text-3xl font-light leading-relaxed mb-8"><?php _e( 'Sorry, the page you are looking for could not be found.', 'tailpress' ); ?></p>
-				<a href="<?php echo get_bloginfo( 'url' ); ?>" class="inline-flex rounded-full px-4 py-1.5 text-sm font-semibold transition bg-dark text-white hover:bg-dark/90 !no-underline">
-					<?php _e( 'Go Home', 'tailpress' ); ?>
-				</a>
-			</div>
-		</div>
-	</div>
+<section class="flex min-h-screen flex-col items-center justify-center bg-ink px-5 text-center text-paper">
+  <div class="font-mono text-[11px] uppercase tracking-[0.3em] text-paper/40"><?php _e('Error 404', 'krativ'); ?></div>
+  <h1 class="mt-6 max-w-xl text-4xl font-light leading-[1.1] tracking-tight md:text-6xl">
+    <?php _e('This ground hasn&rsquo;t been surveyed', 'krativ'); ?>
+  </h1>
+  <p class="mt-5 max-w-md text-sm leading-relaxed text-paper/55">
+    <?php _e('The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.', 'krativ'); ?>
+  </p>
+  <a href="<?= esc_url(home_url('/')); ?>"
+     class="mt-10 inline-flex items-center gap-2 rounded-md bg-paper px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ink transition-colors hover:bg-white">
+    <?php _e('Back to Home', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
+  </a>
+</section>
 
-    <?php wp_footer(); ?>
-</body>
-</html>
+<?php get_footer(); ?>

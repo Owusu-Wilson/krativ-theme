@@ -5,11 +5,12 @@ export default defineConfig(({ command }) => {
     const isBuild = command === 'build';
 
     return {
-        base: isBuild ? '/wp-content/themes/tailpress/dist/' : '/',
+        base: isBuild ? '/wp-content/themes/krativ/dist/' : '/',
         server: {
             port: 3000,
             cors: true,
-            origin: 'http://tailpress.test',
+            // Must match the URL the browser loads dev assets from (see AssetRegistrar).
+            origin: 'http://localhost:3000',
         },
         build: {
             manifest: true,

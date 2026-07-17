@@ -19,10 +19,12 @@ class ThemeServiceProvider
         add_action('init', [$instance, 'registerTaxonomies']);
         add_action('init', [$instance, 'registerBlocks']);
         add_action('acf/init', [$instance, 'registerOptionsPages']);
-        add_action('wp_enqueue_scripts', [$instance, 'enqueueAssets']);
-        add_action('enqueue_block_assets', [$instance, 'enqueueBlockAssets']);
 
         add_filter('block_categories_all', [$instance, 'registerBlockCategory'], 10, 2);
+
+        // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
+        // Called during theme load (from functions.php) so those hooks are still upcoming.
+        AssetRegistrar::register();
     }
 
     public function setup(): void
@@ -49,16 +51,6 @@ class ThemeServiceProvider
     public function registerOptionsPages(): void
     {
         OptionsPages::register();
-    }
-
-    public function enqueueAssets(): void
-    {
-        AssetRegistrar::enqueue();
-    }
-
-    public function enqueueBlockAssets(): void
-    {
-        AssetRegistrar::enqueueEditor();
     }
 
     public function registerBlockCategory(array $categories, $post): array

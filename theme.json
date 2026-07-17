@@ -3,101 +3,136 @@
   "version": 3,
   "settings": {
     "layout": {
-      "contentSize": "960px",
+      "contentSize": "800px",
       "wideSize": "1280px"
     },
     "color": {
       "palette": [
         {
-          "name": "Primary",
-          "slug": "primary",
-          "color": "#2C7FFF"
+          "slug": "brand-red",
+          "name": "Bronze Accent",
+          "color": "#9A7B4F"
         },
         {
-          "name": "Secondary",
-          "slug": "secondary",
-          "color": "#FD9A00"
+          "slug": "brand-navy",
+          "name": "Ink",
+          "color": "#17140F"
         },
         {
-          "name": "Dark",
-          "slug": "dark",
-          "color": "#18181C"
+          "slug": "brand-white",
+          "name": "Paper",
+          "color": "#F1ECE2"
         },
         {
-          "name": "Light",
-          "slug": "light",
-          "color": "#F4F4F5"
+          "slug": "brand-light-gray",
+          "name": "Paper Soft",
+          "color": "#E8E1D5"
+        },
+        {
+          "slug": "brand-medium-gray",
+          "name": "Line",
+          "color": "#D8D1C4"
+        },
+        {
+          "slug": "brand-charcoal",
+          "name": "Ink",
+          "color": "#17140F"
         }
       ]
     },
     "typography": {
-      "fontSizes": [
+      "fontFamilies": [
         {
-          "name": "Extra Small",
-          "slug": "xs",
-          "size": "0.75rem"
+          "slug": "sans",
+          "name": "Sans",
+          "fontFamily": "'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif"
         },
         {
-          "name": "Small",
+          "slug": "mono",
+          "name": "Mono",
+          "fontFamily": "'JetBrains Mono', ui-monospace, monospace"
+        }
+      ],
+      "fontSizes": [
+        {
           "slug": "sm",
+          "name": "Small",
           "size": "0.875rem"
         },
         {
-          "name": "Base",
           "slug": "base",
+          "name": "Base",
           "size": "1rem"
         },
         {
-          "name": "Large",
           "slug": "lg",
+          "name": "Large",
           "size": "1.125rem"
         },
         {
-          "name": "Extra Large",
           "slug": "xl",
+          "name": "Extra Large",
           "size": "1.25rem"
         },
         {
-          "name": "2XL",
           "slug": "2xl",
+          "name": "2XL",
           "size": "1.5rem"
         },
         {
-          "name": "3XL",
           "slug": "3xl",
+          "name": "3XL",
           "size": "1.875rem"
         },
         {
-          "name": "4XL",
           "slug": "4xl",
+          "name": "4XL",
           "size": "2.25rem"
         },
         {
-          "name": "5XL",
           "slug": "5xl",
+          "name": "5XL",
           "size": "3rem"
         },
         {
-          "name": "6XL",
           "slug": "6xl",
+          "name": "6XL",
           "size": "3.75rem"
         },
         {
-          "name": "7XL",
           "slug": "7xl",
+          "name": "7XL",
           "size": "4.5rem"
         },
         {
-          "name": "8XL",
           "slug": "8xl",
+          "name": "8XL",
           "size": "6rem"
-        },
-        {
-          "name": "9XL",
-          "slug": "9xl",
-          "size": "8rem"
         }
-      ]
+      ],
+      "fluid": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "units": ["px", "rem", "em", "%", "vh", "vw"]
+    },
+    "customDuotone": false,
+    "appearanceTools": true,
+    "border": {
+      "radius": true,
+      "color": true,
+      "style": true,
+      "width": true
+    }
+  },
+  "styles": {
+    "blocks": {
+      "core/button": {
+        "border": {
+          "radius": "8px"
+        }
+      }
     }
   }
 }

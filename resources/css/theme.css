@@ -1,27 +1,53 @@
 @theme {
-    --breakpoint-xs: 480px;
-    --breakpoint-sm: 600px;
-    --breakpoint-md: 782px;
-    --breakpoint-lg: 960px;
-    --breakpoint-xl: 1280px;
-    --breakpoint-2xl: 1440px;
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
 
-    --color-primary: var(--wp--preset--color--primary);
-    --color-secondary: var(--wp--preset--color--secondary);
-    --color-dark: var(--wp--preset--color--dark);
-    --color-light: var(--wp--preset--color--light);
+  /* ---- Mining editorial palette (warm neutrals + near-black) ---- */
+  --color-paper: #f1ece2;        /* page background, warm cream */
+  --color-paper-soft: #e8e1d5;   /* alt surface / cards on light */
+  --color-ink: #17140f;          /* near-black warm — dark sections */
+  --color-ink-soft: #211d16;     /* cards on dark */
+  --color-muted: #8c8578;        /* secondary text on light */
+  --color-muted-dark: #a49c8d;   /* secondary text on dark */
+  --color-line: #d8d1c4;         /* hairline rules on light */
+  --color-accent: #9a7b4f;       /* bronze, used sparingly */
 
-    --text-xs: var(--wp--preset--font-size--xs, 0.75rem);
-    --text-sm: var(--wp--preset--font-size--sm, 0.875rem);
-    --text-base: var(--wp--preset--font-size--base, 1rem);
-    --text-lg: var(--wp--preset--font-size--lg, 1.125rem);
-    --text-xl: var(--wp--preset--font-size--xl, 1.25rem);
-    --text-2xl: var(--wp--preset--font-size--2-xl, 1.5rem);
-    --text-3xl: var(--wp--preset--font-size--3-xl, 1.875rem);
-    --text-4xl: var(--wp--preset--font-size--4-xl, 2.25rem);
-    --text-5xl: var(--wp--preset--font-size--5-xl, 3rem);
-    --text-6xl: var(--wp--preset--font-size--6-xl, 3.75rem);
-    --text-7xl: var(--wp--preset--font-size--7-xl, 4.5rem);
-    --text-8xl: var(--wp--preset--font-size--8-xl, 6rem);
-    --text-9xl: var(--wp--preset--font-size--9-xl, 8rem);
+  /* ---- Backwards-compatible brand-* tokens remapped to the palette ---- */
+  --color-brand-white: var(--color-paper);
+  --color-brand-light-gray: var(--color-paper-soft);
+  --color-brand-medium-gray: var(--color-line);
+  --color-brand-charcoal: var(--color-ink);
+  --color-brand-navy: var(--color-ink);
+  --color-brand-red: var(--color-accent);
+
+  /* ---- Type ---- */
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-family-sans: var(--font-sans);
+  --font-family-display: var(--font-display);
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  --shadow-card: 0 1px 2px 0 rgb(23 20 15 / 0.04);
+  --shadow-elevated: 0 12px 40px -12px rgb(23 20 15 / 0.18);
+  --shadow-popover: 0 20px 25px -5px rgb(23 20 15 / 0.12), 0 8px 10px -6px rgb(23 20 15 / 0.1);
+
+  /* Keys are prefixed with `container-` so Tailwind v4 emits max-w-container-* utilities. */
+  --container-container-narrow: 820px;
+  --container-container-default: 1200px;
+  --container-container-wide: 1360px;
+
+  --spacing-section: 7rem;
+  --spacing-section-sm: 4.5rem;
+  --spacing-component: 3rem;
+  --spacing-card: 1.5rem;
 }

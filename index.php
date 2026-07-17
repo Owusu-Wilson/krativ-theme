@@ -1,80 +1,37 @@
-<?php
-/**
- * Main template file for displaying posts.
- *
- * @package TailPress
- */
+<?php get_header(); ?>
 
-get_header();
-?>
+<?php get_template_part('template-parts/page-hero', null, [
+  'eyebrow'  => __('Journal', 'krativ'),
+  'title'    => __('Field notes & industry insight', 'krativ'),
+]); ?>
 
-<div class="container mx-auto space-y-24 lg:space-y-32">
-	<?php if (!is_singular()): ?>
-		<?php if (is_archive()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php the_archive_title(); ?>
-				</h1>
-			</header>
-		<?php elseif (is_category()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php single_cat_title(); ?>
-				</h1>
-			</header>
-		<?php elseif (is_tag()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php single_tag_title(); ?>
-				</h1>
-			</header>
-		<?php elseif (is_author()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php printf(__('Posts by %s', 'tailpress'), get_the_author()); ?>
-				</h1>
-			</header>
-		<?php elseif (is_day()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php printf(__('Daily Archives: %s', 'tailpress'), get_the_date()); ?>
-				</h1>
-			</header>
-		<?php elseif (is_month()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php printf(__('Monthly Archives: %s', 'tailpress'), get_the_date('F Y')); ?>
-				</h1>
-			</header>
-		<?php elseif (is_year()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php printf(__('Yearly Archives: %s', 'tailpress'), get_the_date('Y')); ?>
-				</h1>
-			</header>
-		<?php elseif (is_search()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php printf(__('Search results for: %s', 'tailpress'), get_search_query()); ?>
-				</h1>
-			</header>
-		<?php elseif (is_404()): ?>
-			<header class="mb-8">
-				<h1 class="text-3xl font-semibold">
-					<?php _e('Page Not Found', 'tailpress'); ?>
-				</h1>
-			</header>
-		<?php endif; ?>
-	<?php endif; ?>
-
+<section class="bg-paper">
+  <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
     <?php if (have_posts()): ?>
+      <div class="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
         <?php while (have_posts()): the_post(); ?>
-            <?php get_template_part('template-parts/content', is_singular() ? 'single' : ''); ?>
+          <article id="post-<?php the_ID(); ?>" class="group flex flex-col">
+            <a href="<?php the_permalink(); ?>" class="block aspect-[4/3] overflow-hidden rounded-sm bg-paper-soft">
+              <?php if (has_post_thumbnail()): ?>
+                <?php the_post_thumbnail('card', ['class' => 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105']); ?>
+              <?php endif; ?>
+            </a>
+            <div class="mt-5 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <time datetime="<?= get_the_date('c'); ?>"><?= get_the_date('M j, Y') ?></time>
+            </div>
+            <?php the_title(sprintf('<h2 class="mt-3 text-xl font-medium leading-snug text-ink"><a class="transition-colors hover:text-accent" href="%s">', esc_url(get_permalink())), '</a></h2>'); ?>
+            <p class="mt-2 text-sm leading-relaxed text-muted"><?= esc_html(wp_trim_words(get_the_excerpt(), 22)) ?></p>
+          </article>
         <?php endwhile; ?>
-
-        <?php TailPress\Pagination::render(); ?>
+      </div>
+      <div class="mt-16"><?php the_posts_pagination(['prev_text' => '&larr;', 'next_text' => '&rarr;']); ?></div>
+    <?php else: ?>
+      <div class="rounded-sm border border-dashed border-line py-24 text-center">
+        <h2 class="text-2xl font-light text-ink"><?php _e('Nothing found', 'krativ'); ?></h2>
+        <p class="mt-3 text-sm text-muted"><?php _e('Try a different search or check back soon.', 'krativ'); ?></p>
+      </div>
     <?php endif; ?>
-</div>
+  </div>
+</section>
 
-<?php
-get_footer();
+<?php get_footer(); ?>

@@ -8,10 +8,10 @@ $title    = $args['title'] ?? '';
 $subtitle = $args['subtitle'] ?? '';
 $image    = $args['image'] ?? '';
 ?>
-<section class="relative overflow-hidden bg-ink text-paper">
+<section class="relative overflow-hidden bg-navy text-paper">
   <?php if ($image): ?>
     <img src="<?= esc_url($image) ?>" alt="" class="absolute inset-0 h-full w-full object-cover opacity-35" loading="eager">
-    <div class="absolute inset-0 bg-gradient-to-b from-ink/70 to-ink/90"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/70 to-navy/90"></div>
   <?php endif; ?>
   <div class="relative z-10 mx-auto max-w-container-wide px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44">
     <?php if ($eyebrow): ?>

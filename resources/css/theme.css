@@ -9,8 +9,10 @@
   /* ---- TEG Ghana brand palette (from tegghana.com: #992621 / #151515) ---- */
   --color-paper: #f5f3f0;        /* page background, light neutral */
   --color-paper-soft: #eae7e2;   /* alt surface / cards on light */
-  --color-ink: #151515;          /* brand near-black — dark sections & nav */
-  --color-ink-soft: #1f1f1f;     /* cards on dark */
+  --color-ink: #151515;          /* brand near-black — body text on light */
+  --color-ink-soft: #1f1f1f;     /* subtle dark tints */
+  --color-navy: #163b6d;         /* brand deep blue — dark section backgrounds */
+  --color-navy-soft: #1d4a86;    /* lighter navy for cards/hovers on dark */
   --color-muted: #6f6b66;        /* secondary text on light */
   --color-muted-dark: #a3a09b;   /* secondary text on dark */
   --color-line: #e0ddd8;         /* hairline rules on light */
@@ -22,7 +24,7 @@
   --color-brand-light-gray: var(--color-paper-soft);
   --color-brand-medium-gray: var(--color-line);
   --color-brand-charcoal: var(--color-ink);
-  --color-brand-navy: var(--color-ink);
+  --color-brand-navy: var(--color-navy);
   --color-brand-red: var(--color-accent);
 
   /* ---- Type ---- */

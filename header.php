@@ -61,7 +61,7 @@ $nav_links = [
     </div>
 
     <div x-show="open" x-cloak x-transition
-         class="border-t border-paper/10 bg-ink/95 px-5 pb-6 pt-2 backdrop-blur lg:hidden">
+         class="border-t border-paper/10 bg-navy/95 px-5 pb-6 pt-2 backdrop-blur lg:hidden">
       <?php foreach ($nav_links as $link): ?>
         <a href="<?= esc_url($link['url']) ?>" class="block py-3 text-paper/80 hover:text-paper"><?= esc_html($link['label']) ?></a>
       <?php endforeach; ?>

@@ -16,10 +16,10 @@ get_header();
 ?>
 
 <!-- ============================ HERO ============================ -->
-<section class="relative flex min-h-screen flex-col overflow-hidden bg-ink text-paper">
+<section class="relative flex min-h-screen flex-col overflow-hidden bg-navy text-paper">
   <img src="<?= esc_url($img['hero']) ?>" alt=""
        class="absolute inset-0 h-full w-full object-cover opacity-65" loading="eager" />
-  <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/40 to-ink/90"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/40 to-navy/90"></div>
 
   <div class="relative z-10 mx-auto flex w-full max-w-container-wide flex-1 flex-col px-5 pb-12 pt-32 md:px-8 md:pb-16 md:pt-40">
     <p class="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-accent"><?php _e('TEG Ghana Limited', 'krativ'); ?></p>
@@ -72,7 +72,7 @@ get_header();
 </section>
 
 <!-- ============================ WHY CHOOSE US ============================ -->
-<section class="bg-ink text-paper">
+<section class="bg-navy text-paper">
   <div class="grid lg:grid-cols-2">
     <div class="flex flex-col justify-center px-5 py-20 md:px-8 md:py-24 lg:pl-[max(2rem,calc((100vw-1360px)/2+2rem))]">
       <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent"><?php _e('Why Choose Us', 'krativ'); ?></p>
@@ -190,10 +190,10 @@ get_header();
 </section>
 
 <!-- ============================ CTA ============================ -->
-<section class="relative overflow-hidden bg-ink">
+<section class="relative overflow-hidden bg-navy">
   <img src="<?= esc_url($img['cta']) ?>" alt=""
        class="absolute inset-0 h-full w-full object-cover opacity-40" loading="lazy" />
-  <div class="absolute inset-0 bg-gradient-to-b from-ink/65 to-ink/90"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-navy/65 to-navy/90"></div>
 
   <div class="relative z-10 mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
     <div class="mx-auto max-w-2xl rounded-sm bg-paper px-8 py-16 text-center md:px-16">

@@ -44,7 +44,7 @@ get_template_part('template-parts/page-hero', null, [
 </section>
 
 <!-- Values (dark, dashed list) -->
-<section class="bg-ink text-paper">
+<section class="bg-navy text-paper">
   <div class="mx-auto max-w-container-wide px-5 py-20 md:px-8 md:py-28">
     <div class="grid gap-14 lg:grid-cols-[0.9fr_2fr]">
       <div>

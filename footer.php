@@ -28,7 +28,7 @@
   ];
   ?>
 
-  <footer id="colophon" class="bg-ink text-paper">
+  <footer id="colophon" class="bg-navy text-paper">
     <div class="mx-auto max-w-container-wide px-5 py-16 md:px-8 md:py-20">
 
       <div class="flex flex-col gap-6 border-b border-paper/10 pb-10 md:flex-row md:items-start md:justify-between">

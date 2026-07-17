@@ -35,9 +35,9 @@ $map_embed = get_field('map_embed', 'option');
 
 get_template_part('template-parts/page-hero', null, [
   'eyebrow'  => __('Contact', 'krativ'),
-  'title'    => __('Let&rsquo;s talk about your operation', 'krativ'),
-  'subtitle' => __('Tell us about your site and goals. Our team will get back to you within two business days.', 'krativ'),
-  'image'    => 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=2000&q=80',
+  'title'    => __('Let&rsquo;s talk about your project', 'krativ'),
+  'subtitle' => __('Tell us about your build and goals. Our team will get back to you within two business days.', 'krativ'),
+  'image'    => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
 ]);
 ?>
 
@@ -47,22 +47,25 @@ get_template_part('template-parts/page-hero', null, [
 
       <!-- Details -->
       <div>
-        <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-muted"><?php _e('Reach Us', 'krativ'); ?></p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent"><?php _e('Reach Us', 'krativ'); ?></p>
+        <?php
+        $c_address = $address ?: __('Accra, Ghana', 'krativ');
+        $c_email   = $email ?: 'info@tegghana.com';
+        $c_phone   = $phone ?: '+233 54 509 5099';
+        ?>
         <dl class="mt-8 space-y-8">
           <div class="border-t border-line pt-5">
             <dt class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Address', 'krativ'); ?></dt>
-            <dd class="mt-2 text-ink"><?= $address ? wp_kses_post($address) : esc_html__('410 Sandtown, California 94001, USA', 'krativ') ?></dd>
+            <dd class="mt-2 text-ink"><?= wp_kses_post($c_address) ?></dd>
+          </div>
+          <div class="border-t border-line pt-5">
+            <dt class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Phone', 'krativ'); ?></dt>
+            <dd class="mt-2 text-ink"><a class="hover:text-accent" href="tel:<?= esc_attr(preg_replace('/[^\d+]/', '', $c_phone)) ?>"><?= esc_html($c_phone) ?></a></dd>
           </div>
           <div class="border-t border-line pt-5">
             <dt class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Email', 'krativ'); ?></dt>
-            <dd class="mt-2 text-ink"><a class="hover:text-accent" href="mailto:<?= esc_attr(antispambot($email ?: 'info@company.com')) ?>"><?= esc_html(antispambot($email ?: 'info@company.com')) ?></a></dd>
+            <dd class="mt-2 text-ink"><a class="hover:text-accent" href="mailto:<?= esc_attr(antispambot($c_email)) ?>"><?= esc_html(antispambot($c_email)) ?></a></dd>
           </div>
-          <?php if ($phone): ?>
-          <div class="border-t border-line pt-5">
-            <dt class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Phone', 'krativ'); ?></dt>
-            <dd class="mt-2 text-ink"><a class="hover:text-accent" href="tel:<?= esc_attr(preg_replace('/[^\d+]/', '', $phone)) ?>"><?= esc_html($phone) ?></a></dd>
-          </div>
-          <?php endif; ?>
         </dl>
 
         <?php if ($map_embed): ?>
@@ -109,7 +112,7 @@ get_template_part('template-parts/page-hero', null, [
                       class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink"></textarea>
           </label>
           <button type="submit"
-                  class="inline-flex items-center gap-2 rounded-md bg-ink px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-paper transition-colors hover:bg-ink-soft">
+                  class="inline-flex items-center gap-2 rounded-md bg-accent px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-accent-hover">
             <?php _e('Send Message', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
           </button>
         </form>

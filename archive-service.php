@@ -1,15 +1,15 @@
 <?php
 /**
- * Services archive (service CPT, at /services). Falls back to the static value-chain
- * cards when no services have been published yet, so the page is never empty.
+ * Services archive (service CPT, at /services). Falls back to TEG&rsquo;s core products
+ * and services when no services have been published yet, so the page is never empty.
  */
 get_header();
 
 get_template_part('template-parts/page-hero', null, [
-  'eyebrow'  => __('Our Services', 'krativ'),
-  'title'    => __('Comprehensive Mining Value Chain', 'krativ'),
-  'subtitle' => __('Efficient, safe, and sustainable solutions from exploration through production and environmental management.', 'krativ'),
-  'image'    => 'https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=2000&q=80',
+  'eyebrow'  => __('Products & Services', 'krativ'),
+  'title'    => __('Products, systems & professional services', 'krativ'),
+  'subtitle' => __('From structural design and light gauge steel manufacturing to roofing, ceilings, cost management, and training.', 'krativ'),
+  'image'    => 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=2000&q=80',
 ]);
 ?>
 
@@ -19,7 +19,7 @@ get_template_part('template-parts/page-hero', null, [
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <?php while (have_posts()): the_post();
           $icon = get_field('icon'); ?>
-          <article class="group flex flex-col rounded-sm border border-line bg-paper p-8 transition-colors hover:border-ink/40">
+          <article class="group flex flex-col rounded-sm border border-line bg-paper p-8 transition-colors hover:border-accent/60">
             <span class="grid h-12 w-12 place-items-center rounded-sm border border-line text-accent">
               <?php if ($icon): ?>
                 <?= wp_get_attachment_image($icon, 'square', false, ['class' => 'h-5 w-5']) ?>
@@ -38,12 +38,12 @@ get_template_part('template-parts/page-hero', null, [
     <?php else: ?>
       <?php
       $services = [
-        ['Exploration & Survey', 'Geological mapping, resource estimation, and feasibility studies to identify high-potential mining sites.'],
-        ['Mine Planning & Development', 'Strategic mine design, infrastructure planning, and operational setup to ensure efficient project execution.'],
-        ['Equipment & Fleet Management', 'Maintenance, monitoring, and optimization of heavy machinery to maximize uptime and productivity.'],
-        ['Environmental Management', 'Sustainable mining practices, land rehabilitation, and regulatory compliance to minimize environmental impact.'],
-        ['Production & Processing', 'Extraction, haulage, and processing tuned for throughput without compromising safety or quality.'],
-        ['Sustainability & Stewardship', 'Responsible resource development through environmental protection and community programs.'],
+        ['Light Gauge Steel Structures', 'Load-bearing building structures manufactured from light gauge steel for residential and commercial projects.'],
+        ['Roofing & Waterproofing', 'Durable roofing sheets and waterproofing systems engineered for Ghana’s climate.'],
+        ['Force Ceiling Systems', 'Precision ceiling systems for a clean, elegant, and durable interior finish.'],
+        ['Design Consultancy', 'Professional architecture and structural engineering advice tailored to each project.'],
+        ['Cost Management & Quantity Surveying', 'Accurate cost planning and quantity surveying to keep every project on budget.'],
+        ['TEG Training ORG', 'Professional training and certification in light gauge steel design and construction.'],
       ];
       ?>
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

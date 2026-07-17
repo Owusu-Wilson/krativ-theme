@@ -6,15 +6,16 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1440px;
 
-  /* ---- Mining editorial palette (warm neutrals + near-black) ---- */
-  --color-paper: #f1ece2;        /* page background, warm cream */
-  --color-paper-soft: #e8e1d5;   /* alt surface / cards on light */
-  --color-ink: #17140f;          /* near-black warm — dark sections */
-  --color-ink-soft: #211d16;     /* cards on dark */
-  --color-muted: #8c8578;        /* secondary text on light */
-  --color-muted-dark: #a49c8d;   /* secondary text on dark */
-  --color-line: #d8d1c4;         /* hairline rules on light */
-  --color-accent: #9a7b4f;       /* bronze, used sparingly */
+  /* ---- TEG Ghana brand palette (from tegghana.com: #992621 / #151515) ---- */
+  --color-paper: #f5f3f0;        /* page background, light neutral */
+  --color-paper-soft: #eae7e2;   /* alt surface / cards on light */
+  --color-ink: #151515;          /* brand near-black — dark sections & nav */
+  --color-ink-soft: #1f1f1f;     /* cards on dark */
+  --color-muted: #6f6b66;        /* secondary text on light */
+  --color-muted-dark: #a3a09b;   /* secondary text on dark */
+  --color-line: #e0ddd8;         /* hairline rules on light */
+  --color-accent: #992621;       /* brand brick red */
+  --color-accent-hover: #7f1f1b; /* darker red for hovers */
 
   /* ---- Backwards-compatible brand-* tokens remapped to the palette ---- */
   --color-brand-white: var(--color-paper);

@@ -10,33 +10,33 @@
       "palette": [
         {
           "slug": "brand-red",
-          "name": "Bronze Accent",
-          "color": "#9A7B4F"
+          "name": "TEG Red",
+          "color": "#992621"
         },
         {
           "slug": "brand-navy",
           "name": "Ink",
-          "color": "#17140F"
+          "color": "#151515"
         },
         {
           "slug": "brand-white",
           "name": "Paper",
-          "color": "#F1ECE2"
+          "color": "#F5F3F0"
         },
         {
           "slug": "brand-light-gray",
           "name": "Paper Soft",
-          "color": "#E8E1D5"
+          "color": "#EAE7E2"
         },
         {
           "slug": "brand-medium-gray",
           "name": "Line",
-          "color": "#D8D1C4"
+          "color": "#E0DDD8"
         },
         {
           "slug": "brand-charcoal",
           "name": "Ink",
-          "color": "#17140F"
+          "color": "#151515"
         }
       ]
     },

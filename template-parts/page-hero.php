@@ -15,7 +15,7 @@ $image    = $args['image'] ?? '';
   <?php endif; ?>
   <div class="relative z-10 mx-auto max-w-container-wide px-5 pb-16 pt-36 md:px-8 md:pb-24 md:pt-44">
     <?php if ($eyebrow): ?>
-      <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-paper/40"><?= esc_html($eyebrow) ?></p>
+      <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent"><?= esc_html($eyebrow) ?></p>
     <?php endif; ?>
     <h1 class="mt-6 max-w-3xl text-4xl font-light leading-[1.1] tracking-tight md:text-6xl"><?= esc_html($title) ?></h1>
     <?php if ($subtitle): ?>

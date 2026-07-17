@@ -33,8 +33,8 @@ $nav_links = [
         <?php if (has_custom_logo()): ?>
           <span class="max-w-[150px] brightness-0 invert"><?php the_custom_logo(); ?></span>
         <?php else: ?>
-          <span class="grid h-8 w-8 place-items-center rounded-full border border-paper/40 text-[13px]">&#9670;</span>
-          <span class="text-lg font-semibold tracking-[0.35em] uppercase"><?php bloginfo('name'); ?></span>
+          <span class="grid h-8 w-8 place-items-center rounded-sm bg-accent text-[13px] font-bold text-white">T</span>
+          <span class="text-lg font-semibold uppercase tracking-[0.3em]"><?php bloginfo('name'); ?></span>
         <?php endif; ?>
       </a>
 
@@ -46,7 +46,7 @@ $nav_links = [
       </nav>
 
       <a href="<?= esc_url(home_url('/contact')) ?>"
-         class="hidden items-center gap-2 rounded-md border border-paper/30 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper transition-colors hover:bg-paper hover:text-ink lg:inline-flex">
+         class="hidden items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-accent-hover lg:inline-flex">
         <?php _e('Book a Call', 'krativ'); ?>
         <span aria-hidden="true">&#8599;</span>
       </a>
@@ -65,7 +65,7 @@ $nav_links = [
       <?php foreach ($nav_links as $link): ?>
         <a href="<?= esc_url($link['url']) ?>" class="block py-3 text-paper/80 hover:text-paper"><?= esc_html($link['label']) ?></a>
       <?php endforeach; ?>
-      <a href="<?= esc_url(home_url('/contact')) ?>" class="mt-3 inline-flex items-center gap-2 rounded-md border border-paper/30 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper">
+      <a href="<?= esc_url(home_url('/contact')) ?>" class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white">
         <?php _e('Book a Call', 'krativ'); ?> <span aria-hidden="true">&#8599;</span>
       </a>
     </div>

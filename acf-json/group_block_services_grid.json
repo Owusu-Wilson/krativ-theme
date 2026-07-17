@@ -1,0 +1,80 @@
+{
+    "key": "group_block_services_grid",
+    "title": "Block: Services Grid",
+    "fields": [
+        {
+            "key": "field_sgrid_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0,
+            "default_value": ""
+        },
+        {
+            "key": "field_sgrid_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_sgrid_services",
+            "label": "Services",
+            "name": "services",
+            "type": "repeater",
+            "instructions": "Pick the services to display in the grid.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add Service",
+            "sub_fields": [
+                {
+                    "key": "field_sgrid_service",
+                    "label": "Service",
+                    "name": "service",
+                    "type": "post_object",
+                    "required": 1,
+                    "post_type": ["service"],
+                    "return_format": "object",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 1,
+                    "parent_repeater": "field_sgrid_services"
+                }
+            ]
+        },
+        {
+            "key": "field_sgrid_columns",
+            "label": "Columns",
+            "name": "columns",
+            "type": "select",
+            "required": 0,
+            "choices": { "2": "2", "3": "3", "4": "4" },
+            "default_value": "3",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/services-grid"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1784246400
+}

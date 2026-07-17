@@ -1,0 +1,114 @@
+{
+    "key": "group_project_details",
+    "title": "Project Details",
+    "fields": [
+        {
+            "key": "field_project_client",
+            "label": "Client",
+            "name": "client",
+            "type": "text",
+            "instructions": "Name of the client or company this project was delivered for.",
+            "required": 0,
+            "wrapper": { "width": "50", "class": "", "id": "" },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_project_location",
+            "label": "Location",
+            "name": "location",
+            "type": "text",
+            "instructions": "Where the project is located (also shown on project cards).",
+            "required": 0,
+            "wrapper": { "width": "50", "class": "", "id": "" },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_project_completion_date",
+            "label": "Completion Date",
+            "name": "completion_date",
+            "type": "date_picker",
+            "instructions": "",
+            "required": 0,
+            "wrapper": { "width": "50", "class": "", "id": "" },
+            "display_format": "F Y",
+            "return_format": "F Y",
+            "first_day": 1
+        },
+        {
+            "key": "field_project_project_type",
+            "label": "Project Type",
+            "name": "project_type",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "wrapper": { "width": "50", "class": "", "id": "" },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_project_services_provided",
+            "label": "Services Provided",
+            "name": "services_provided",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add Service",
+            "sub_fields": [
+                {
+                    "key": "field_project_service_name",
+                    "label": "Service Name",
+                    "name": "service_name",
+                    "type": "text",
+                    "required": 1,
+                    "default_value": "",
+                    "parent_repeater": "field_project_services_provided"
+                }
+            ]
+        },
+        {
+            "key": "field_project_gallery",
+            "label": "Gallery",
+            "name": "gallery",
+            "type": "repeater",
+            "instructions": "Additional project images displayed below the content.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add Image",
+            "sub_fields": [
+                {
+                    "key": "field_project_gallery_image",
+                    "label": "Image",
+                    "name": "image",
+                    "type": "image",
+                    "required": 1,
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "parent_repeater": "field_project_gallery"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1784246400
+}

@@ -1,0 +1,115 @@
+{
+    "key": "group_site_contact",
+    "title": "Contact & Social",
+    "fields": [
+        {
+            "key": "field_site_contact_tab",
+            "label": "Contact",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_site_address",
+            "label": "Address",
+            "name": "address",
+            "type": "textarea",
+            "instructions": "Physical address. Line breaks are preserved.",
+            "required": 0,
+            "rows": 3,
+            "new_lines": "br"
+        },
+        {
+            "key": "field_site_phone",
+            "label": "Phone",
+            "name": "phone",
+            "type": "text",
+            "required": 0,
+            "placeholder": "+233 000 000 000"
+        },
+        {
+            "key": "field_site_email",
+            "label": "Email",
+            "name": "email",
+            "type": "email",
+            "required": 0,
+            "placeholder": "info@example.com"
+        },
+        {
+            "key": "field_site_map_embed",
+            "label": "Map Embed",
+            "name": "map_embed",
+            "type": "textarea",
+            "instructions": "Optional Google Maps iframe/embed code.",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_site_social_tab",
+            "label": "Social",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_site_social_links",
+            "label": "Social Links",
+            "name": "social_links",
+            "type": "repeater",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add Social Link",
+            "sub_fields": [
+                {
+                    "key": "field_site_social_network",
+                    "label": "Network",
+                    "name": "network",
+                    "type": "select",
+                    "required": 1,
+                    "choices": {
+                        "facebook": "Facebook",
+                        "x": "X (Twitter)",
+                        "instagram": "Instagram",
+                        "linkedin": "LinkedIn",
+                        "youtube": "YouTube",
+                        "whatsapp": "WhatsApp"
+                    },
+                    "default_value": "facebook",
+                    "return_format": "value",
+                    "ui": 0,
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "parent_repeater": "field_site_social_links"
+                },
+                {
+                    "key": "field_site_social_url",
+                    "label": "URL",
+                    "name": "url",
+                    "type": "url",
+                    "required": 1,
+                    "parent_repeater": "field_site_social_links"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1784246400
+}

@@ -1,0 +1,89 @@
+{
+    "key": "group_block_projects_showcase",
+    "title": "Block: Projects Showcase",
+    "fields": [
+        {
+            "key": "field_pshow_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0,
+            "default_value": ""
+        },
+        {
+            "key": "field_pshow_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_pshow_projects",
+            "label": "Projects",
+            "name": "projects",
+            "type": "repeater",
+            "instructions": "Leave empty to automatically show the six most recent projects.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add Project",
+            "sub_fields": [
+                {
+                    "key": "field_pshow_project",
+                    "label": "Project",
+                    "name": "project",
+                    "type": "post_object",
+                    "required": 1,
+                    "post_type": ["project"],
+                    "return_format": "object",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 1,
+                    "parent_repeater": "field_pshow_projects"
+                }
+            ]
+        },
+        {
+            "key": "field_pshow_layout",
+            "label": "Layout",
+            "name": "layout",
+            "type": "select",
+            "required": 0,
+            "choices": { "grid": "Grid" },
+            "default_value": "grid",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0
+        },
+        {
+            "key": "field_pshow_show_filter",
+            "label": "Show Category Filter",
+            "name": "show_filter",
+            "type": "true_false",
+            "required": 0,
+            "default_value": 0,
+            "ui": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/projects-showcase"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1784246400
+}

@@ -1,0 +1,99 @@
+{
+    "key": "group_block_hero",
+    "title": "Block: Hero",
+    "fields": [
+        {
+            "key": "field_hero_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0,
+            "default_value": ""
+        },
+        {
+            "key": "field_hero_description",
+            "label": "Description",
+            "name": "description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_hero_background",
+            "label": "Background Image",
+            "name": "background",
+            "type": "image",
+            "instructions": "Optional background image. Falls back to a gradient when empty.",
+            "required": 0,
+            "return_format": "url",
+            "preview_size": "medium",
+            "library": "all"
+        },
+        {
+            "key": "field_hero_primary_button",
+            "label": "Primary Button",
+            "name": "primary_button",
+            "type": "link",
+            "required": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_hero_secondary_button",
+            "label": "Secondary Button",
+            "name": "secondary_button",
+            "type": "link",
+            "required": 0,
+            "return_format": "array"
+        },
+        {
+            "key": "field_hero_statistics",
+            "label": "Statistics",
+            "name": "statistics",
+            "type": "repeater",
+            "instructions": "Up to four stat items shown under the hero.",
+            "required": 0,
+            "max": 4,
+            "layout": "table",
+            "button_label": "Add Statistic",
+            "sub_fields": [
+                {
+                    "key": "field_hero_stat_number",
+                    "label": "Number",
+                    "name": "number",
+                    "type": "text",
+                    "required": 1,
+                    "placeholder": "150+",
+                    "parent_repeater": "field_hero_statistics"
+                },
+                {
+                    "key": "field_hero_stat_label",
+                    "label": "Label",
+                    "name": "label",
+                    "type": "text",
+                    "required": 1,
+                    "parent_repeater": "field_hero_statistics"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "acf/hero"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1784246400
+}

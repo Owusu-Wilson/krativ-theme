@@ -6,18 +6,26 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1440px;
 
-  /* ---- TEG Ghana brand palette (from tegghana.com: #992621 / #151515) ---- */
-  --color-paper: #f5f3f0;        /* page background, light neutral */
-  --color-paper-soft: #eae7e2;   /* alt surface / cards on light */
-  --color-ink: #151515;          /* brand near-black — body text on light */
-  --color-ink-soft: #1f1f1f;     /* subtle dark tints */
-  --color-navy: #163b6d;         /* brand deep blue — dark section backgrounds */
-  --color-navy-soft: #1d4a86;    /* lighter navy for cards/hovers on dark */
-  --color-muted: #6f6b66;        /* secondary text on light */
-  --color-muted-dark: #a3a09b;   /* secondary text on dark */
-  --color-line: #e0ddd8;         /* hairline rules on light */
-  --color-accent: #992621;       /* brand brick red */
-  --color-accent-hover: #7f1f1b; /* darker red for hovers */
+  /* ---- ProShield design language: deep navy + cyan/teal accents ---- */
+  --color-paper: #ffffff;        /* page background, clean white */
+  --color-paper-soft: #eef8f8;   /* alt surface — light cyan tint */
+  --color-ink: #0a1628;          /* primary dark — headings & body */
+  --color-ink-soft: #131d2d;     /* secondary dark */
+  --color-navy: #0a1628;         /* primary dark — dark section backgrounds */
+  --color-navy-soft: #131d2d;    /* primary navy for cards/hovers on dark */
+  --color-muted: #64748b;        /* slate-500 — secondary text on light */
+  --color-muted-dark: #94a3b8;   /* slate-400 — secondary text on dark */
+  --color-line: #e2e8f0;         /* slate-200 hairline rules */
+  --color-accent: #3dbdb6;       /* accent cyan */
+  --color-accent-hover: #2fa39d; /* darker cyan for hovers */
+
+  /* ---- ProShield explicit tokens (bg-primary-dark, text-accent-teal, …) ---- */
+  --color-primary-dark: #0a1628;
+  --color-primary-navy: #131d2d;
+  --color-accent-cyan: #3dbdb6;
+  --color-accent-teal: #46d5db;
+  --color-grad-start: #4a3aff;   /* gradient button / accents start */
+  --color-grad-end: #00d4d4;     /* gradient button / accents end */
 
   /* ---- Backwards-compatible brand-* tokens remapped to the palette ---- */
   --color-brand-white: var(--color-paper);
@@ -27,18 +35,19 @@
   --color-brand-navy: var(--color-navy);
   --color-brand-red: var(--color-accent);
 
-  /* ---- Type ---- */
-  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  /* ---- Type — Plus Jakarta Sans ---- */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-family-sans: var(--font-sans);
   --font-family-display: var(--font-display);
 
-  --radius-sm: 3px;
-  --radius-md: 5px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
+  /* Softer, more modern radii to match the rounded ProShield cards/pills */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
 
   --shadow-card: 0 1px 2px 0 rgb(23 20 15 / 0.04);
   --shadow-elevated: 0 12px 40px -12px rgb(23 20 15 / 0.18);

@@ -34,126 +34,221 @@ if ($krativ_front instanceof WP_Post && trim($krativ_front->post_content) !== ''
 ?>
 
 <!-- ============================ HERO ============================ -->
-<section class="relative flex min-h-screen flex-col overflow-hidden bg-navy text-paper">
-  <div class="absolute inset-0">
-    <img src="<?= esc_url($img['hero']) ?>" alt=""
-         class="h-full w-full object-cover opacity-40" loading="eager" />
+<section class="relative flex min-h-[90vh] items-center overflow-hidden bg-primary-dark text-white">
+  <div class="absolute inset-0 z-0">
+    <img src="<?= esc_url($img['hero']) ?>" alt="" class="h-full w-full object-cover" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/90 to-primary-dark/40"></div>
   </div>
-  <div class="absolute inset-0 bg-gradient-to-b from-navy/60 to-navy"></div>
 
-  <div class="relative z-10 mx-auto flex w-full max-w-container-wide flex-1 flex-col px-5 pb-12 pt-32 md:px-8 md:pb-16 md:pt-40">
-    <p class="mb-6 text-sm font-semibold text-accent"><?php _e('TEG Ghana Limited', 'krativ'); ?></p>
-    <h1 class="max-w-4xl text-[2.75rem] font-light leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.75rem]">
-      <?php _e('Beautiful, elegant buildings engineered in light gauge steel', 'krativ'); ?>
-    </h1>
+  <div class="relative z-10 mx-auto w-full max-w-container-wide px-5 py-28 md:px-8">
+    <div class="max-w-2xl" data-aos="fade-up">
+      <div class="mb-6 flex items-center gap-2.5">
+        <span class="h-2.5 w-2.5 rounded-full gradient-bg"></span>
+        <span class="text-sm font-medium tracking-wide text-white/80"><?php _e('TEG Ghana Limited', 'krativ'); ?></span>
+      </div>
 
-    <div class="mt-10 flex">
-      <a href="<?= esc_url(home_url('/services')) ?>"
-         class="inline-flex w-fit items-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
-        <?php _e('Explore Our Systems', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
-      </a>
-    </div>
+      <h1 class="text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl">
+        <?php _e('Beautiful, elegant buildings', 'krativ'); ?>
+        <span class="gradient-text"><?php _e('engineered in light gauge steel', 'krativ'); ?></span>
+      </h1>
 
-    <div class="mt-auto flex">
-      <p class="max-w-md text-sm leading-relaxed text-paper/75">
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
         <?php _e('Design, production, and installation of load-bearing light gauge steel structures, roofing, and ceilings — built to international best practices across Ghana.', 'krativ'); ?>
       </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-6">
+        <a href="<?= esc_url(home_url('/services')) ?>"
+           class="gradient-btn inline-flex items-center gap-2 rounded-full px-8 py-4 font-medium transition-opacity">
+          <?php _e('Explore Our Systems', 'krativ'); ?>
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </a>
+        <a href="<?= esc_url(home_url('/projects')) ?>" class="group inline-flex items-center gap-3 font-medium text-white">
+          <span class="grid h-14 w-14 place-items-center rounded-full bg-white/15 transition-colors group-hover:bg-white/25">
+            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          <?php _e('Our Work', 'krativ'); ?>
+        </a>
+      </div>
+
+      <div class="mt-12 space-y-3">
+        <?php foreach ([
+          __('In-house design &amp; production', 'krativ'),
+          __('Roofing &amp; waterproofing systems', 'krativ'),
+          __('Standards-compliant structures', 'krativ'),
+        ] as $feature): ?>
+          <div class="flex items-center gap-2.5 text-white/85">
+            <svg class="h-5 w-5 text-accent-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+            <span><?= wp_kses($feature, []) ?></span>
+          </div>
+        <?php endforeach; ?>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============================ ABOUT + STATS ============================ -->
-<section class="bg-paper">
-  <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
-    <div class="grid gap-14 lg:grid-cols-[0.9fr_2fr]">
-      <p class="text-sm font-semibold text-accent"><?php _e('About Us', 'krativ'); ?></p>
+<!-- ============================ STATS BAND ============================ -->
+<?php
+$stats = [
+  ['13+', 'Years of Experience'],
+  ['100%', 'Standards Conformity'],
+  ['6', 'Core Building Systems'],
+  ['Nationwide', 'Coverage'],
+];
+?>
+<section class="bg-primary-navy py-14">
+  <div class="mx-auto max-w-container-wide px-5 md:px-8">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+      <?php foreach ($stats as $i => $stat): ?>
+        <div class="text-center" data-aos="fade-up" data-aos-delay="<?= $i * 100 ?>">
+          <div x-data="counter('<?= esc_attr($stat[0]) ?>')" x-intersect.once="run()" x-text="display"
+               class="gradient-text text-4xl font-bold md:text-5xl"><?= esc_html($stat[0]) ?></div>
+          <div class="mt-2 text-sm text-white/60"><?= esc_html($stat[1]) ?></div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
 
-      <div>
-        <p class="max-w-3xl text-2xl leading-[1.45] tracking-tight md:text-[2rem]">
-          <span class="text-ink"><?php _e('For over 13 years, TEG Ghana has designed and produced load-bearing structures manufactured from light gauge steel.', 'krativ'); ?></span>
+<!-- ============================ ABOUT ============================ -->
+<section class="bg-white">
+  <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-28">
+    <div class="grid gap-14 lg:grid-cols-[0.9fr_2fr]">
+      <div data-aos="fade-up">
+        <div class="mb-4 flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-accent-cyan"></span>
+          <span class="text-sm font-medium tracking-wide text-muted"><?php _e('About Us', 'krativ'); ?></span>
+        </div>
+      </div>
+
+      <div data-aos="fade-up" data-aos-delay="100">
+        <p class="max-w-3xl text-2xl leading-[1.45] md:text-[2rem]">
+          <span class="font-semibold text-primary-dark"><?php _e('For over 13 years, TEG Ghana has designed and produced load-bearing structures manufactured from light gauge steel.', 'krativ'); ?></span>
           <span class="text-muted"> <?php _e('We offer professional advice in architecture and structural engineering, delivering safe, elegant buildings at a competitive price and in full conformity with international design standards.', 'krativ'); ?></span>
         </p>
-
-        <dl class="mt-16 space-y-0">
-          <?php
-          $stats = [
-            ['Years of Experience', '13+'],
-            ['Standards Conformity', '100%'],
-            ['Core Building Systems', '6'],
-            ['Coverage', 'Nationwide'],
-          ];
-          foreach ($stats as $stat): ?>
-            <div class="flex items-center justify-between gap-6 border-t border-line py-6 last:border-b">
-              <dt class="text-sm text-muted"><?= esc_html($stat[0]) ?></dt>
-              <dd class="text-3xl font-medium tracking-tight text-ink md:text-4xl"><?= esc_html($stat[1]) ?></dd>
-            </div>
-          <?php endforeach; ?>
-        </dl>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============================ WHY CHOOSE US ============================ -->
-<section class="bg-navy text-paper">
-  <div class="grid lg:grid-cols-2">
-    <div class="flex flex-col justify-center px-5 py-20 md:px-8 md:py-24 lg:pl-[max(2rem,calc((100vw-1360px)/2+2rem))]">
-      <p class="text-sm font-semibold text-accent"><?php _e('Why Choose Us', 'krativ'); ?></p>
-      <h2 class="mt-6 max-w-md text-3xl font-light leading-[1.15] tracking-tight md:text-[2.75rem]">
-        <?php _e('Your trusted light gauge steel partner', 'krativ'); ?>
-      </h2>
+<section class="bg-primary-dark py-24 text-white md:py-28">
+  <div class="mx-auto max-w-container-wide px-5 md:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div class="relative" data-aos="fade-right">
+        <img src="<?= esc_url($img['why']) ?>" alt="<?php esc_attr_e('Light gauge steel construction on site', 'krativ'); ?>"
+             class="h-full w-full rounded-2xl object-cover" loading="lazy" />
+      </div>
 
-      <div class="mt-12 max-w-lg">
-        <?php
-        $reasons = [
-          ['International Standards Conformity', 'Every structure is designed and built to international best practices and design-standard requirements.'],
-          ['In-House Design & Production', 'From architectural and structural design through manufacturing, light gauge steel is produced under one roof for full quality control.'],
-          ['Safety & Value Engineering', 'Safe working conditions and disciplined cost management deliver competitive pricing without compromising structural integrity.'],
-        ];
-        foreach ($reasons as $reason): ?>
-          <div class="border-t border-dashed border-paper/20 py-7 first:border-t-0 first:pt-0">
-            <h3 class="text-lg font-medium"><?= esc_html($reason[0]) ?></h3>
-            <p class="mt-2 text-sm leading-relaxed text-paper/55"><?= esc_html($reason[1]) ?></p>
-          </div>
-        <?php endforeach; ?>
+      <div data-aos="fade-left">
+        <div class="mb-4 flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-accent-cyan"></span>
+          <span class="text-sm font-medium tracking-wide text-white/60"><?php _e('Why Choose Us', 'krativ'); ?></span>
+        </div>
+        <h2 class="max-w-md text-3xl font-bold leading-tight md:text-4xl">
+          <?php _e('Your trusted', 'krativ'); ?> <span class="gradient-text"><?php _e('light gauge steel partner', 'krativ'); ?></span>
+        </h2>
+
+        <div class="mt-8 space-y-4">
+          <?php
+          $reasons = [
+            ['International Standards Conformity', 'Every structure is designed and built to international best practices and design-standard requirements.', 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'],
+            ['In-House Design &amp; Production', 'From architectural and structural design through manufacturing, light gauge steel is produced under one roof for full quality control.', 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10'],
+            ['Safety &amp; Value Engineering', 'Safe working conditions and disciplined cost management deliver competitive pricing without compromising structural integrity.', 'M13 10V3L4 14h7v7l9-11h-7z'],
+          ];
+          foreach ($reasons as $i => $reason): ?>
+            <div class="flex gap-4 rounded-2xl bg-white p-6" data-aos="fade-up" data-aos-delay="<?= $i * 100 ?>">
+              <div class="grid h-14 w-14 flex-shrink-0 place-items-center rounded-xl bg-accent-cyan/10 text-accent-cyan">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="<?= esc_attr($reason[2]) ?>" /></svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-primary-dark"><?= wp_kses($reason[0], []) ?></h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted"><?= wp_kses($reason[1], []) ?></p>
+              </div>
+            </div>
+          <?php endforeach; ?>
+        </div>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="relative min-h-[360px] lg:min-h-full">
-      <img src="<?= esc_url($img['why']) ?>" alt="<?php esc_attr_e('Light gauge steel construction on site', 'krativ'); ?>"
-           class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+<!-- ============================ PRODUCTS & SERVICES ============================ -->
+<section class="bg-accent-teal/10">
+  <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-28">
+    <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
+      <div class="mb-4 flex items-center justify-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-accent-cyan"></span>
+        <span class="text-sm font-medium tracking-wide text-muted"><?php _e('Products &amp; Services', 'krativ'); ?></span>
+      </div>
+      <h2 class="text-3xl font-bold leading-tight text-primary-dark md:text-4xl">
+        <?php _e('Complete steel building', 'krativ'); ?> <span class="gradient-text"><?php _e('systems &amp; services', 'krativ'); ?></span>
+      </h2>
+      <p class="mt-4 text-muted">
+        <?php _e('From structural design and manufacturing to roofing, ceilings, cost management, and training.', 'krativ'); ?>
+      </p>
+    </div>
+
+    <?php
+    $services = [
+      ['Light Gauge Steel Structures', 'Load-bearing building structures manufactured from light gauge steel for residential and commercial projects.', 'https://images.unsplash.com/photo-1578996952317-c8126f6bfecf?w=800&q=80'],
+      ['Roofing &amp; Waterproofing', 'Durable roofing sheets and waterproofing systems engineered for Ghana&rsquo;s climate.', 'https://images.unsplash.com/photo-1632150402203-2cc6c895aa14?w=800&q=80'],
+      ['Force Ceiling Systems', 'Precision ceiling systems for a clean, elegant, and durable interior finish.', 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80'],
+      ['Design Consultancy', 'Professional architecture and structural engineering advice tailored to each project.', 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80'],
+      ['Cost Management &amp; QS', 'Accurate cost planning and quantity surveying to keep every project on budget.', 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80'],
+      ['Training &amp; Development', 'Hands-on training in light gauge steel design, production, and installation best practices.', 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80'],
+    ];
+    ?>
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <?php foreach ($services as $i => $s): ?>
+        <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                 data-aos="fade-up" data-aos-delay="<?= ($i % 3) * 100 ?>">
+          <div class="relative h-48 overflow-hidden">
+            <img src="<?= esc_url($s[2]) ?>" alt="" class="h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-105" loading="lazy" />
+          </div>
+          <div class="flex flex-1 flex-col p-7">
+            <h3 class="text-xl font-bold text-primary-dark"><?= wp_kses($s[0], []) ?></h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-muted"><?= wp_kses($s[1], []) ?></p>
+            <a href="<?= esc_url(home_url('/services')) ?>" class="mt-6 inline-flex items-center gap-2 font-semibold text-accent-cyan transition-colors hover:text-accent-hover">
+              <?php _e('Learn more', 'krativ'); ?>
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+          </div>
+        </article>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
 <!-- ============================ STANDARDS & COMPLIANCE ============================ -->
-<section class="bg-paper-soft">
+<section class="bg-white">
   <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-28">
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p class="text-sm font-semibold text-accent"><?php _e('Standards & Compliance', 'krativ'); ?></p>
-        <h2 class="mt-6 max-w-xl text-3xl font-light leading-[1.15] tracking-tight text-ink md:text-[2.75rem]">
-          <?= esc_html(get_field('standards_heading', 'option') ?: __('Designed to recognised standards', 'krativ')) ?>
-        </h2>
+    <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
+      <div class="mb-4 flex items-center justify-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-accent-cyan"></span>
+        <span class="text-sm font-medium tracking-wide text-muted"><?php _e('Standards &amp; Compliance', 'krativ'); ?></span>
       </div>
-      <p class="max-w-md text-sm leading-relaxed text-muted">
+      <h2 class="text-3xl font-bold leading-tight text-primary-dark md:text-4xl">
+        <?= esc_html(get_field('standards_heading', 'option') ?: __('Designed to recognised standards', 'krativ')) ?>
+      </h2>
+      <p class="mt-4 text-muted">
         <?= esc_html(get_field('standards_description', 'option') ?: __('We design our structures in accordance with Ghana Standards Authority specifications and international cold-formed steel standards.', 'krativ')) ?>
       </p>
     </div>
 
     <?php $standards = get_field('standards', 'option'); ?>
     <?php if (!empty($standards)): ?>
-      <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <?php foreach ($standards as $s): ?>
-          <article class="flex flex-col rounded-sm border border-line bg-white p-8">
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <?php foreach ($standards as $i => $s): ?>
+          <article class="flex flex-col rounded-2xl border border-line bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                   data-aos="fade-up" data-aos-delay="<?= ($i % 4) * 100 ?>">
             <div class="flex h-16 items-center">
               <?php if (!empty($s['logo'])): ?>
                 <img src="<?= esc_url($s['logo']) ?>" alt="<?= esc_attr($s['name']) ?> logo" class="max-h-14 w-auto max-w-[150px] object-contain" loading="lazy">
               <?php endif; ?>
             </div>
-            <h3 class="mt-8 text-base font-medium text-ink"><?= esc_html($s['name']) ?></h3>
+            <h3 class="mt-8 text-base font-bold text-primary-dark"><?= esc_html($s['name']) ?></h3>
             <?php if (!empty($s['code'])): ?>
-              <p class="mt-1 text-sm text-accent"><?= esc_html($s['code']) ?></p>
+              <p class="mt-1 text-sm text-accent-cyan"><?= esc_html($s['code']) ?></p>
             <?php endif; ?>
             <?php if (!empty($s['description'])): ?>
               <p class="mt-3 text-sm leading-relaxed text-muted"><?= wp_kses_post($s['description']) ?></p>
@@ -165,124 +260,73 @@ if ($krativ_front instanceof WP_Post && trim($krativ_front->post_content) !== ''
   </div>
 </section>
 
-<!-- ============================ PRODUCTS & SERVICES ============================ -->
-<section class="bg-paper">
-  <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p class="text-sm font-semibold text-accent"><?php _e('Products & Services', 'krativ'); ?></p>
-        <h2 class="mt-6 max-w-xl text-3xl font-light leading-[1.15] tracking-tight text-ink md:text-[2.75rem]">
-          <?php _e('Products, systems &amp; professional services', 'krativ'); ?>
-        </h2>
-      </div>
-      <p class="max-w-sm text-sm leading-relaxed text-muted">
-        <?php _e('A complete offering — from structural design and manufacturing to roofing, ceilings, cost management, and training.', 'krativ'); ?>
-      </p>
-    </div>
-
-    <?php
-    $services = [
-      ['Light Gauge Steel Structures', 'Load-bearing building structures manufactured from light gauge steel for residential and commercial projects.', 'M3 21V8l9-5 9 5v13M9 21v-6h6v6', 'https://images.unsplash.com/photo-1578996952317-c8126f6bfecf?w=800&q=80'],
-      ['Roofing & Waterproofing', 'Durable roofing sheets and waterproofing systems engineered for Ghana&rsquo;s climate.', 'M3 12l9-8 9 8M5 10v10h14V10', 'https://images.unsplash.com/photo-1632150402203-2cc6c895aa14?w=800&q=80'],
-      ['Force Ceiling Systems', 'Precision ceiling systems for a clean, elegant, and durable interior finish.', 'M4 6h16M4 10h16M4 14h16M4 18h16', 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80'],
-      ['Design Consultancy', 'Professional architecture and structural engineering advice tailored to each project.', 'M12 3l9 6-9 6-9-6 9-6zm0 12l9-6M3 9l9 6', 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80'],
-      ['Cost Management & QS', 'Accurate cost planning and quantity surveying to keep every project on budget.', 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4', 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80'],
-    ];
-    ?>
-    <div class="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
-      <?php foreach ($services as $i => $s): ?>
-        <?php $span = $i >= 3 ? 'lg:col-span-3' : 'lg:col-span-2'; ?>
-        <article class="group relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-sm bg-navy p-8 shadow-card transition-all duration-300 hover:shadow-elevated lg:min-h-[360px] <?= esc_attr($span) ?>">
-          <img src="<?= esc_url($s[3]) ?>" alt=""
-               class="absolute inset-0 h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-105"
-               loading="lazy" />
-          <!-- Dark brand overlay: keeps the image readable while grounding text in white -->
-          <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/25"></div>
-          <div class="absolute inset-0 bg-ink/10 transition-colors duration-300 group-hover:bg-ink/30"></div>
-
-          <div class="relative z-10">
-            <span class="grid h-12 w-12 place-items-center rounded-sm border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-colors duration-300 group-hover:border-accent group-hover:bg-accent">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
-                <path stroke-linecap="round" stroke-linejoin="round" d="<?= esc_attr($s[2]) ?>" />
-              </svg>
-            </span>
-          </div>
-
-          <div class="relative z-10 transition-transform duration-300 group-hover:-translate-y-1">
-            <h3 class="text-lg font-medium text-white"><?= wp_kses($s[0], []) ?></h3>
-            <span class="mt-3 block h-0.5 w-8 bg-accent transition-all duration-300 group-hover:w-16"></span>
-            <p class="mt-4 text-sm leading-relaxed text-white/80"><?= wp_kses_post($s[1]) ?></p>
-          </div>
-        </article>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-
 <!-- ============================ TESTIMONIALS ============================ -->
-<section class="bg-paper-soft">
-  <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-      <div>
-        <p class="text-sm font-semibold text-accent"><?php _e('Testimonials', 'krativ'); ?></p>
-        <h2 class="mt-6 max-w-xl text-3xl font-light leading-[1.15] tracking-tight text-ink md:text-[2.75rem]">
-          <?php _e('Trusted by clients across Ghana', 'krativ'); ?>
-        </h2>
+<section class="bg-accent-teal/10">
+  <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-28">
+    <div class="mx-auto max-w-2xl text-center" data-aos="fade-up">
+      <div class="mb-4 flex items-center justify-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-accent-cyan"></span>
+        <span class="text-sm font-medium tracking-wide text-muted"><?php _e('Testimonials', 'krativ'); ?></span>
       </div>
-      <p class="max-w-sm text-sm leading-relaxed text-muted">
-        <?php _e('We build long-term relationships by delivering elegant, standards-compliant structures on time and on budget.', 'krativ'); ?>
-      </p>
+      <h2 class="text-3xl font-bold leading-tight text-primary-dark md:text-4xl">
+        <?php _e('Trusted by clients', 'krativ'); ?> <span class="gradient-text"><?php _e('across Ghana', 'krativ'); ?></span>
+      </h2>
     </div>
 
-    <div class="mt-16 grid items-stretch gap-6 lg:grid-cols-3">
+    <div class="mt-14 grid items-stretch gap-8 lg:grid-cols-3">
       <?php
       $quotes = [
         ['TEG delivered our steel structure ahead of schedule and to exact specification. The finish speaks for itself.', 'Kwabena Mensah', 'Residential Developer'],
         ['Professional from design through installation. Their standards conformity gave us total confidence on a commercial build.', 'Ama Boateng', 'Project Manager'],
       ];
-      $render = function ($q) {
+      $render = function ($q, $delay) {
         ?>
-        <article class="flex flex-col justify-between rounded-sm border border-line bg-paper p-8">
-          <p class="text-base leading-relaxed text-ink/80"><?= esc_html($q[0]) ?></p>
-          <div class="mt-10 flex items-center gap-3 border-t border-line pt-6">
-            <span class="grid h-10 w-10 place-items-center rounded-full bg-accent font-mono text-xs text-white"><?= esc_html(substr($q[1], 0, 1)) ?></span>
+        <article class="flex flex-col justify-between rounded-2xl bg-white p-8 shadow-sm" data-aos="fade-up" data-aos-delay="<?= (int) $delay ?>">
+          <p class="text-base leading-relaxed text-primary-dark/80"><?= esc_html($q[0]) ?></p>
+          <div class="mt-8 flex items-center gap-3 border-t border-line pt-6">
+            <span class="grid h-11 w-11 place-items-center rounded-full gradient-bg text-sm font-bold text-white"><?= esc_html(substr($q[1], 0, 1)) ?></span>
             <div>
-              <div class="text-sm font-medium text-ink"><?= esc_html($q[1]) ?></div>
+              <div class="text-sm font-bold text-primary-dark"><?= esc_html($q[1]) ?></div>
               <div class="text-sm text-muted"><?= esc_html($q[2]) ?></div>
             </div>
           </div>
         </article>
         <?php
       };
-      $render($quotes[0]);
+      $render($quotes[0], 0);
       ?>
-      <div class="relative min-h-[300px] overflow-hidden rounded-sm">
+      <div class="relative min-h-[300px] overflow-hidden rounded-2xl" data-aos="zoom-in" data-aos-delay="100">
         <img src="<?= esc_url($img['testimonial1']) ?>" alt="<?php esc_attr_e('Completed light gauge steel building', 'krativ'); ?>"
              class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
       </div>
-      <?php $render($quotes[1]); ?>
+      <?php $render($quotes[1], 200); ?>
     </div>
   </div>
 </section>
 
 <!-- ============================ CTA ============================ -->
-<section class="relative overflow-hidden bg-navy">
-  <img src="<?= esc_url($img['cta']) ?>" alt=""
-       class="absolute inset-0 h-full w-full object-cover opacity-40" loading="lazy" />
-  <div class="absolute inset-0 bg-gradient-to-b from-navy/65 to-navy/90"></div>
-
-  <div class="relative z-10 mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
-    <div class="mx-auto max-w-2xl rounded-sm bg-paper px-8 py-16 text-center md:px-16">
-      <h2 class="text-3xl font-light leading-[1.15] tracking-tight text-ink md:text-[2.75rem]">
-        <?php _e('Ready to build in light gauge steel?', 'krativ'); ?>
-      </h2>
-      <p class="mx-auto mt-5 max-w-md text-sm leading-relaxed text-muted">
-        <?php _e('Partner with TEG Ghana for design, production, and installation that meets international best practices and design standards.', 'krativ'); ?>
-      </p>
-      <a href="<?= esc_url(home_url('/contact')) ?>"
-         class="mt-10 inline-flex items-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
-        <?php _e('Request a Quote', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
-      </a>
+<section class="bg-white">
+  <div class="mx-auto max-w-container-wide px-5 py-20 md:px-8">
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-accent-cyan to-accent-teal" data-aos="zoom-in">
+      <div class="grid items-center gap-8 lg:grid-cols-2">
+        <div class="p-10 md:p-14">
+          <h2 class="text-3xl font-bold leading-tight text-white md:text-4xl">
+            <?php _e('Ready to build in light gauge steel?', 'krativ'); ?>
+          </h2>
+          <p class="mt-5 max-w-md leading-relaxed text-white/85">
+            <?php _e('Partner with TEG Ghana for design, production, and installation that meets international best practices and design standards.', 'krativ'); ?>
+          </p>
+          <a href="<?= esc_url(home_url('/contact')) ?>"
+             class="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 font-semibold text-primary-dark transition-transform hover:-translate-y-0.5">
+            <?php _e('Request a Quote', 'krativ'); ?>
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+        </div>
+        <div class="relative hidden h-full min-h-[320px] lg:block">
+          <img src="<?= esc_url($img['cta']) ?>" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-r from-accent-cyan/60 to-transparent"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

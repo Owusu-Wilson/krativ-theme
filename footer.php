@@ -36,8 +36,8 @@
           <?php if (has_custom_logo()): ?>
             <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-10 w-auto brightness-0 invert', 'loading' => 'lazy', 'alt' => get_bloginfo('name'), 'style' => 'height:2.5rem;width:auto']) ?>
           <?php else: ?>
-            <span class="grid h-8 w-8 place-items-center rounded-sm bg-accent text-[13px] font-bold text-white">T</span>
-            <span class="text-lg font-semibold uppercase tracking-[0.3em]"><?php bloginfo('name'); ?></span>
+            <span class="grid h-9 w-9 place-items-center rounded-xl gradient-bg text-sm font-bold text-white">T</span>
+            <span class="text-xl font-bold"><?php bloginfo('name'); ?><span class="text-accent-cyan">.</span></span>
           <?php endif; ?>
         </div>
         <div class="font-mono text-[13px] leading-relaxed text-paper/60 md:text-right">
@@ -57,8 +57,8 @@
 
       <div class="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div class="max-w-sm">
-          <h2 class="text-3xl font-medium leading-[1.15] tracking-tight md:text-4xl">
-            <?php _e('Building beautiful, elegant structures', 'krativ'); ?>
+          <h2 class="text-3xl font-bold leading-tight md:text-4xl">
+            <?php _e('Building beautiful,', 'krativ'); ?> <span class="gradient-text"><?php _e('elegant structures', 'krativ'); ?></span>
           </h2>
           <p class="mt-5 text-sm leading-relaxed text-paper/55">
             <?php _e('Designers and producers of load-bearing light gauge steel structures in Ghana — delivering safe, standards-compliant buildings for over 13 years.', 'krativ'); ?>

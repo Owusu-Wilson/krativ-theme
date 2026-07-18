@@ -17,21 +17,25 @@ $nav_links = [
   ['label' => __('Home', 'krativ'),      'url' => home_url('/')],
   ['label' => __('About us', 'krativ'),  'url' => home_url('/about')],
   ['label' => __('Services', 'krativ'),  'url' => home_url('/services')],
-  ['label' => __('Journal', 'krativ'),   'url' => home_url('/journal')],
+  ['label' => __('Blog', 'krativ'),   'url' => home_url('/blog')],
+  ['label' => __('Contact', 'krativ'), 'url' => home_url('/contact')],
 ];
 ?>
 
 <div id="page" class="flex min-h-screen flex-col bg-paper">
 
   <header id="masthead"
-          class="absolute inset-x-0 top-0 z-40 w-full"
-          x-data="{ open: false }">
+          class="fixed inset-x-0 top-0 z-40 w-full transition-colors duration-300"
+          :class="scrolled ? 'bg-accent shadow-lg' : 'bg-transparent'"
+          x-data="{ open: false, scrolled: false }"
+          x-init="scrolled = window.scrollY > 20"
+          @scroll.window="scrolled = window.scrollY > 20">
     <div class="mx-auto flex h-20 max-w-container-wide items-center justify-between px-5 md:px-8">
 
       <a href="<?= esc_url(home_url('/')) ?>"
          class="flex items-center gap-2.5 text-paper">
         <?php if (has_custom_logo()): ?>
-          <span class="max-w-[150px] brightness-0 invert"><?php the_custom_logo(); ?></span>
+          <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-14 w-auto brightness-0 invert', 'loading' => 'eager', 'alt' => get_bloginfo('name'), 'style' => 'height:3.5rem;width:auto']) ?>
         <?php else: ?>
           <span class="grid h-8 w-8 place-items-center rounded-sm bg-accent text-[13px] font-bold text-white">T</span>
           <span class="text-lg font-semibold uppercase tracking-[0.3em]"><?php bloginfo('name'); ?></span>
@@ -41,12 +45,13 @@ $nav_links = [
       <nav class="hidden items-center gap-9 lg:flex" aria-label="<?php esc_attr_e('Primary', 'krativ'); ?>">
         <?php foreach ($nav_links as $link): ?>
           <a href="<?= esc_url($link['url']) ?>"
-             class="text-sm text-paper/80 transition-colors hover:text-paper"><?= esc_html($link['label']) ?></a>
+             class="text-base font-medium text-paper/90 transition-colors hover:text-paper"><?= esc_html($link['label']) ?></a>
         <?php endforeach; ?>
       </nav>
 
       <a href="<?= esc_url(home_url('/contact')) ?>"
-         class="hidden items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-accent-hover lg:inline-flex">
+         class="hidden items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors lg:inline-flex"
+         :class="scrolled ? 'bg-white text-accent hover:bg-paper-soft' : 'bg-accent text-white hover:bg-accent-hover'">
         <?php _e('Book a Call', 'krativ'); ?>
         <span aria-hidden="true">&#8599;</span>
       </a>
@@ -65,7 +70,7 @@ $nav_links = [
       <?php foreach ($nav_links as $link): ?>
         <a href="<?= esc_url($link['url']) ?>" class="block py-3 text-paper/80 hover:text-paper"><?= esc_html($link['label']) ?></a>
       <?php endforeach; ?>
-      <a href="<?= esc_url(home_url('/contact')) ?>" class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white">
+      <a href="<?= esc_url(home_url('/contact')) ?>" class="mt-3 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white">
         <?php _e('Book a Call', 'krativ'); ?> <span aria-hidden="true">&#8599;</span>
       </a>
     </div>

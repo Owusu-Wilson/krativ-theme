@@ -34,7 +34,7 @@
       <div class="flex flex-col gap-6 border-b border-paper/10 pb-10 md:flex-row md:items-start md:justify-between">
         <div class="flex items-center gap-2.5">
           <?php if (has_custom_logo()): ?>
-            <span class="max-w-[150px] brightness-0 invert"><?php the_custom_logo(); ?></span>
+            <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-10 w-auto brightness-0 invert', 'loading' => 'lazy', 'alt' => get_bloginfo('name'), 'style' => 'height:2.5rem;width:auto']) ?>
           <?php else: ?>
             <span class="grid h-8 w-8 place-items-center rounded-sm bg-accent text-[13px] font-bold text-white">T</span>
             <span class="text-lg font-semibold uppercase tracking-[0.3em]"><?php bloginfo('name'); ?></span>
@@ -79,14 +79,14 @@
                  aria-label="<?= esc_attr(ucfirst($social['network'] ?? 'social')); ?>"
                  class="grid h-9 w-9 place-items-center rounded-full border border-paper/20 text-paper/70 transition-colors hover:border-paper hover:text-paper"
                  <?= $social['url'] !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
-                <span class="font-mono text-[11px] uppercase"><?= esc_html(substr($social['network'] ?? 'x', 0, 1)); ?></span>
+                <span class="text-sm font-semibold"><?= esc_html(substr($social['network'] ?? 'x', 0, 1)); ?></span>
               </a>
             <?php endforeach; ?>
           </div>
         </div>
 
         <div>
-          <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40"><?php _e('Solutions', 'krativ'); ?></h3>
+          <h3 class="text-sm font-semibold text-paper/40"><?php _e('Solutions', 'krativ'); ?></h3>
           <ul class="mt-5 space-y-3 text-sm text-paper/70">
             <?php foreach ($col_solutions as $item): ?>
               <li><a href="<?= esc_url(home_url('/services')) ?>" class="transition-colors hover:text-paper"><?= esc_html($item) ?></a></li>
@@ -95,7 +95,7 @@
         </div>
 
         <div>
-          <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40"><?php _e('Industries', 'krativ'); ?></h3>
+          <h3 class="text-sm font-semibold text-paper/40"><?php _e('Industries', 'krativ'); ?></h3>
           <ul class="mt-5 space-y-3 text-sm text-paper/70">
             <?php foreach ($col_industries as $item): ?>
               <li><a href="<?= esc_url(home_url('/')) ?>" class="transition-colors hover:text-paper"><?= esc_html($item) ?></a></li>
@@ -104,7 +104,7 @@
         </div>
 
         <div>
-          <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/40"><?php _e('Company', 'krativ'); ?></h3>
+          <h3 class="text-sm font-semibold text-paper/40"><?php _e('Company', 'krativ'); ?></h3>
           <ul class="mt-5 space-y-3 text-sm text-paper/70">
             <?php foreach ($col_company as $item): ?>
               <li><a href="<?= esc_url(home_url('/')) ?>" class="transition-colors hover:text-paper"><?= esc_html($item) ?></a></li>
@@ -113,7 +113,7 @@
         </div>
       </div>
 
-      <div class="flex flex-col gap-4 border-t border-paper/10 pt-8 font-mono text-[12px] uppercase tracking-[0.15em] text-paper/40 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-4 border-t border-paper/10 pt-8 text-sm text-paper/40 sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; <?= date('Y') ?> <?php bloginfo('name'); ?>. <?php _e('All Rights Reserved.', 'krativ'); ?></p>
         <div class="flex items-center gap-6">
           <a href="<?= esc_url(home_url('/privacy-policy')) ?>" class="transition-colors hover:text-paper"><?php _e('Privacy Policy', 'krativ'); ?></a>

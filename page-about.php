@@ -8,7 +8,7 @@ get_template_part('template-parts/page-hero', null, [
   'eyebrow'  => __('About Us', 'krativ'),
   'title'    => __('One of Ghana&rsquo;s leading light gauge steel builders', 'krativ'),
   'subtitle' => __('For over 13 years, TEG Ghana has designed and produced load-bearing structures manufactured from light gauge steel — to international best practices and design standards.', 'krativ'),
-  'image'    => 'https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?w=2000&q=80',
+  'image'    => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
 ]);
 ?>
 
@@ -16,7 +16,7 @@ get_template_part('template-parts/page-hero', null, [
 <section class="bg-paper">
   <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
     <div class="grid gap-14 lg:grid-cols-[0.9fr_2fr]">
-      <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent"><?php _e('Our Mission', 'krativ'); ?></p>
+      <p class="text-sm font-semibold text-accent"><?php _e('Our Mission', 'krativ'); ?></p>
       <div>
         <p class="max-w-3xl text-2xl leading-[1.45] tracking-tight md:text-[2rem]">
           <span class="text-ink"><?php _e('We offer professional advice in architecture and structural engineering, and produce elegant, load-bearing buildings in light gauge steel.', 'krativ'); ?></span>
@@ -48,7 +48,7 @@ get_template_part('template-parts/page-hero', null, [
   <div class="mx-auto max-w-container-wide px-5 py-20 md:px-8 md:py-28">
     <div class="grid gap-14 lg:grid-cols-[0.9fr_2fr]">
       <div>
-        <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent"><?php _e('What We Value', 'krativ'); ?></p>
+        <p class="text-sm font-semibold text-accent"><?php _e('What We Value', 'krativ'); ?></p>
         <h2 class="mt-6 max-w-xs text-3xl font-light leading-[1.15] tracking-tight md:text-4xl">
           <?php _e('Principles behind every structure', 'krativ'); ?>
         </h2>
@@ -92,7 +92,7 @@ endif; ?>
       <?php _e('Let&rsquo;s build something elegant together', 'krativ'); ?>
     </h2>
     <a href="<?= esc_url(home_url('/contact')) ?>"
-       class="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-accent-hover">
+       class="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
       <?php _e('Get in Touch', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
     </a>
   </div>

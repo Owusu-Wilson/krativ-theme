@@ -46,6 +46,91 @@
             "new_lines": ""
         },
         {
+            "key": "field_hero_image",
+            "label": "Hero Background Image",
+            "name": "hero_image",
+            "type": "image",
+            "instructions": "Upload the background image for the homepage hero section. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_standards_tab",
+            "label": "Standards & Compliance",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_standards_heading",
+            "label": "Section Heading",
+            "name": "standards_heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "Designed to recognised standards"
+        },
+        {
+            "key": "field_standards_description",
+            "label": "Section Description",
+            "name": "standards_description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "default_value": "We design our structures in accordance with Ghana Standards Authority specifications and international cold-formed steel standards."
+        },
+        {
+            "key": "field_standards_list",
+            "label": "Standards",
+            "name": "standards",
+            "type": "repeater",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add Standard",
+            "sub_fields": [
+                {
+                    "key": "field_standard_logo",
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "required": 1,
+                    "return_format": "url",
+                    "library": "all",
+                    "mime_types": "svg,png,jpg,jpeg,webp",
+                    "preview_size": "medium",
+                    "parent_repeater": "field_standards_list"
+                },
+                {
+                    "key": "field_standard_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "required": 1,
+                    "parent_repeater": "field_standards_list"
+                },
+                {
+                    "key": "field_standard_code",
+                    "label": "Code / Reference",
+                    "name": "code",
+                    "type": "text",
+                    "required": 0,
+                    "placeholder": "e.g. GS 1207:2018",
+                    "parent_repeater": "field_standards_list"
+                },
+                {
+                    "key": "field_standard_description",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 2,
+                    "parent_repeater": "field_standards_list"
+                }
+            ]
+        },
+        {
             "key": "field_site_social_tab",
             "label": "Social",
             "name": "",

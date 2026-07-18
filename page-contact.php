@@ -47,7 +47,7 @@ get_template_part('template-parts/page-hero', null, [
 
       <!-- Details -->
       <div>
-        <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-accent"><?php _e('Reach Us', 'krativ'); ?></p>
+        <p class="text-sm font-semibold text-accent"><?php _e('Reach Us', 'krativ'); ?></p>
         <?php
         $c_address = $address ?: __('Accra, Ghana', 'krativ');
         $c_email   = $email ?: 'info@tegghana.com';
@@ -55,15 +55,15 @@ get_template_part('template-parts/page-hero', null, [
         ?>
         <dl class="mt-8 space-y-8">
           <div class="border-t border-line pt-5">
-            <dt class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Address', 'krativ'); ?></dt>
+            <dt class="text-sm text-muted"><?php _e('Address', 'krativ'); ?></dt>
             <dd class="mt-2 text-ink"><?= wp_kses_post($c_address) ?></dd>
           </div>
           <div class="border-t border-line pt-5">
-            <dt class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Phone', 'krativ'); ?></dt>
+            <dt class="text-sm text-muted"><?php _e('Phone', 'krativ'); ?></dt>
             <dd class="mt-2 text-ink"><a class="hover:text-accent" href="tel:<?= esc_attr(preg_replace('/[^\d+]/', '', $c_phone)) ?>"><?= esc_html($c_phone) ?></a></dd>
           </div>
           <div class="border-t border-line pt-5">
-            <dt class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Email', 'krativ'); ?></dt>
+            <dt class="text-sm text-muted"><?php _e('Email', 'krativ'); ?></dt>
             <dd class="mt-2 text-ink"><a class="hover:text-accent" href="mailto:<?= esc_attr(antispambot($c_email)) ?>"><?= esc_html(antispambot($c_email)) ?></a></dd>
           </div>
         </dl>
@@ -91,28 +91,28 @@ get_template_part('template-parts/page-hero', null, [
           <?php wp_nonce_field('krativ_contact', 'krativ_contact_nonce'); ?>
           <div class="grid gap-6 sm:grid-cols-2">
             <label class="block">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Name', 'krativ'); ?></span>
+              <span class="text-sm text-muted"><?php _e('Name', 'krativ'); ?></span>
               <input type="text" name="name" required
                      class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink">
             </label>
             <label class="block">
-              <span class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Email', 'krativ'); ?></span>
+              <span class="text-sm text-muted"><?php _e('Email', 'krativ'); ?></span>
               <input type="email" name="email" required
                      class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink">
             </label>
           </div>
           <label class="block">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Subject', 'krativ'); ?></span>
+            <span class="text-sm text-muted"><?php _e('Subject', 'krativ'); ?></span>
             <input type="text" name="subject"
                    class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink">
           </label>
           <label class="block">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-muted"><?php _e('Message', 'krativ'); ?></span>
+            <span class="text-sm text-muted"><?php _e('Message', 'krativ'); ?></span>
             <textarea name="message" rows="5" required
                       class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink"></textarea>
           </label>
           <button type="submit"
-                  class="inline-flex items-center gap-2 rounded-md bg-accent px-7 py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-accent-hover">
+                  class="inline-flex items-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
             <?php _e('Send Message', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
           </button>
         </form>

@@ -29,7 +29,7 @@ $journal = new WP_Query([
                 <?php the_post_thumbnail('card', ['class' => 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105']); ?>
               <?php endif; ?>
             </a>
-            <div class="mt-5 flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <div class="mt-5 flex items-center gap-3 text-sm text-muted">
               <time datetime="<?= get_the_date('c') ?>"><?= get_the_date('M j, Y') ?></time>
               <?php $cat = get_the_category(); if ($cat): ?>
                 <span aria-hidden="true">&middot;</span><span><?= esc_html($cat[0]->name) ?></span>

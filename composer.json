@@ -1,23 +1,17 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "tailpress/tailpress",
-    "description": "The Tailwind CSS powered WordPress boilerplate theme.",
+    "name": "krativ/krativ",
+    "description": "Krativ - Premium Engineering WordPress Theme",
     "type": "project",
     "license": "MIT",
-    "authors": [
-        {
-            "name": "Jeffrey van Rossum",
-            "email": "jeffrey@vanrossum.dev"
-        }
-    ],
     "autoload": {
         "psr-4": {
-            "TailPress\\": "src/"
+            "Krativ\\": "app/"
         }
     },
     "require": {
-        "php": ">=8.0.2",
-        "tailpress/framework": "^5.0.4",
+        "php": ">=8.3",
+        "tailpress/framework": "^5.0",
         "automattic/jetpack-autoloader": "^2.10"
     },
     "require-dev": {

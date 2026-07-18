@@ -3,7 +3,7 @@
 <?php while (have_posts()): the_post(); ?>
   <section class="relative overflow-hidden bg-navy text-paper">
     <div class="relative z-10 mx-auto max-w-container-narrow px-5 pb-16 pt-36 md:px-8 md:pb-20 md:pt-44">
-      <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-paper/40">
+      <div class="flex items-center gap-3 text-sm text-paper/40">
         <time datetime="<?= get_the_date('c'); ?>"><?= get_the_date('M j, Y') ?></time>
         <span aria-hidden="true">&middot;</span>
         <span><?php the_author(); ?></span>

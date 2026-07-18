@@ -16,7 +16,7 @@
                 <?php the_post_thumbnail('card', ['class' => 'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105']); ?>
               <?php endif; ?>
             </a>
-            <div class="mt-5 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <div class="mt-5 text-sm text-muted">
               <time datetime="<?= get_the_date('c'); ?>"><?= get_the_date('M j, Y') ?></time>
             </div>
             <?php the_title(sprintf('<h2 class="mt-3 text-xl font-medium leading-snug text-ink"><a class="transition-colors hover:text-accent" href="%s">', esc_url(get_permalink())), '</a></h2>'); ?>

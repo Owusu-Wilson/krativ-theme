@@ -47,7 +47,7 @@ get_template_part('template-parts/page-hero', null, [
 
       <!-- Details -->
       <div>
-        <p class="text-sm font-semibold text-accent"><?php _e('Reach Us', 'krativ'); ?></p>
+        <p class="text-base font-semibold text-accent"><?php _e('Reach Us', 'krativ'); ?></p>
         <?php
         $c_address = $address ?: __('Accra, Ghana', 'krativ');
         $c_email   = $email ?: 'info@tegghana.com';

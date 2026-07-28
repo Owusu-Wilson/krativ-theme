@@ -17,6 +17,7 @@ $nav_links = [
   ['label' => __('Home', 'krativ'),      'url' => home_url('/')],
   ['label' => __('About us', 'krativ'),  'url' => home_url('/about')],
   ['label' => __('Services', 'krativ'),  'url' => home_url('/services')],
+  ['label' => __('Projects', 'krativ'),  'url' => home_url('/projects')],
   ['label' => __('Blog', 'krativ'),   'url' => home_url('/blog')],
   ['label' => __('Contact', 'krativ'), 'url' => home_url('/contact')],
 ];
@@ -33,7 +34,7 @@ $nav_links = [
       <a href="<?= esc_url(home_url('/')) ?>"
          class="flex items-center gap-2.5 text-primary-dark">
         <?php if (has_custom_logo()): ?>
-          <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-12 w-auto', 'loading' => 'eager', 'alt' => get_bloginfo('name'), 'style' => 'height:3rem;width:auto']) ?>
+          <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-20 w-auto', 'loading' => 'eager', 'alt' => get_bloginfo('name'), 'style' => 'height:4rem;width:auto']) ?>
         <?php else: ?>
           <span class="grid h-9 w-9 place-items-center rounded-xl gradient-bg text-sm font-bold text-white">T</span>
           <span class="text-2xl font-bold text-primary-dark"><?php bloginfo('name'); ?><span class="text-accent-cyan">.</span></span>

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"/home/wilson/Local Sites/tegghana/app/public\" && echo \"=== ACF plugin? ===\" && ls wp-content/plugins/ 2>/dev/null | grep -i acf; ls wp-content/plugins/ 2>/dev/null; echo \"=== grep get_field usage in theme ===\" && grep -rn \"get_field\\\\|the_field\\\\|have_rows\\\\|acf_add\" wp-content/themes/krativ/ --include=*.php 2>/dev/null | grep -v vendor | head -40)",
+      "Bash(sed 's|.*/||')",
+      "Read(//home/wilson/Local Sites/tegghana/app/public/wp-content/themes/krativ/public/**)",
+      "Bash(php -r '')"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+    "key": "group_team",
+    "title": "Team Members",
+    "fields": [
+        {
+            "key": "field_team_members",
+            "label": "Team Members",
+            "name": "team_members",
+            "type": "repeater",
+            "instructions": "Team leaders shown on the Team page. Add each member's photo, name, and title.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add Team Member",
+            "sub_fields": [
+                {
+                    "key": "field_team_photo",
+                    "label": "Photo",
+                    "name": "photo",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "url",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "required": 1,
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_title",
+                    "label": "Title / Role",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0,
+                    "parent_repeater": "field_team_members"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-settings"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1784246400
+}

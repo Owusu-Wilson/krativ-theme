@@ -9,6 +9,10 @@ class BlockRegistrar
             'title'       => 'Hero',
             'description' => 'Full-width hero section with heading, description, buttons, and background.',
         ],
+        'hero-carousel' => [
+            'title'       => 'Hero Carousel',
+            'description' => 'Full-width hero with a crossfading carousel of image slides, each with its own heading, text, and button.',
+        ],
         'statistics' => [
             'title'       => 'Statistics',
             'description' => 'Display statistical data with numbers, labels, and icons.',
@@ -81,6 +85,7 @@ class BlockRegistrar
     {
         $icons = [
             'hero'              => 'cover-image',
+            'hero-carousel'     => 'images-alt2',
             'statistics'        => 'chart-bar',
             'services-grid'     => 'grid-view',
             'projects-showcase' => 'portfolio',

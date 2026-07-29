@@ -49,7 +49,7 @@ get_template_part('template-parts/page-hero', null, [
       <div>
         <p class="text-base font-semibold text-accent"><?php _e('Reach Us', 'krativ'); ?></p>
         <?php
-        $c_address = $address ?: __('Accra, Ghana', 'krativ');
+        $c_address = $address ?: __("TEG GHANA LTD<br />Head Office: Victoria Spaces Centre, 12 Yellowwood Street, East Legon, Accra, Ghana<br />Branch: Achimota Mile 7 Oxyen LP<br />GPS: GA-517-7611", 'krativ');
         $c_email   = $email ?: 'info@tegghana.com';
         $c_phone   = $phone ?: '+233 54 509 5099';
         ?>

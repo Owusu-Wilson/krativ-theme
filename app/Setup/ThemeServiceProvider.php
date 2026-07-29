@@ -7,6 +7,7 @@ use Krativ\PostTypes\Project;
 use Krativ\PostTypes\Service;
 use Krativ\Setup\OptionsPages;
 use Krativ\Taxonomies\ProjectCategory;
+use Krativ\Taxonomies\ServiceType;
 
 class ThemeServiceProvider
 {
@@ -41,6 +42,7 @@ class ThemeServiceProvider
     public function registerTaxonomies(): void
     {
         (new ProjectCategory())->register();
+        (new ServiceType())->register();
     }
 
     public function registerBlocks(): void

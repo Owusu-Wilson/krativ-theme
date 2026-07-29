@@ -48,6 +48,28 @@
             "placeholder": ""
         },
         {
+            "key": "field_project_building_size",
+            "label": "Building Size (m\u00b2)",
+            "name": "building_size",
+            "type": "text",
+            "instructions": "e.g. 400m\u00b2",
+            "required": 0,
+            "wrapper": { "width": "33", "class": "", "id": "" },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
+            "key": "field_project_region",
+            "label": "Region",
+            "name": "region",
+            "type": "text",
+            "instructions": "Region where the project is located.",
+            "required": 0,
+            "wrapper": { "width": "33", "class": "", "id": "" },
+            "default_value": "",
+            "placeholder": ""
+        },
+        {
             "key": "field_project_services_provided",
             "label": "Services Provided",
             "name": "services_provided",
@@ -110,5 +132,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1784246400
+    "modified": 1784332800
 }

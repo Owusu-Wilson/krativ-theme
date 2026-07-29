@@ -37,7 +37,7 @@ get_template_part('template-parts/page-hero', null, [
     <?php if (have_posts()): ?>
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         <?php while (have_posts()): the_post(); ?>
-          <article class="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-aos="fade-up">
+          <article class="group relative flex flex-col overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-aos="fade-up">
             <div class="aspect-[4/3] overflow-hidden bg-navy">
               <?php if (has_post_thumbnail()): ?>
                 <?php the_post_thumbnail('large', ['class' => 'h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-105', 'alt' => '']); ?>

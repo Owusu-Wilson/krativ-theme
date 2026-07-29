@@ -3,7 +3,7 @@
   <?php
   $address = get_field('address', 'option') ?: __('Accra, Ghana', 'krativ');
   $email   = get_field('email', 'option') ?: 'info@tegghana.com';
-  $phone   = get_field('phone', 'option') ?: '+233 54 509 5099';
+  $phone   = get_field('phone', 'option') ?: '+233 545 095 099';
   $socials = get_field('social_links', 'option');
 
   $quick_links = [

@@ -8,10 +8,13 @@
   <p class="mt-5 max-w-md text-sm leading-relaxed text-navy/55">
     <?php _e('The page you&rsquo;re looking for doesn&rsquo;t exist or has been moved.', 'krativ'); ?>
   </p>
-  <a href="<?= esc_url(home_url('/')); ?>"
-     class="mt-10 inline-flex items-center gap-2 rounded-md bg-navy px-7 py-4 text-sm font-semibold text-paper transition-colors hover:bg-navy-soft">
-    <?php _e('Back to Home', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
-  </a>
+  <?php \Krativ\Helpers\Components::button([
+    'url' => home_url('/'),
+    'label' => __('Back to Home', 'krativ'),
+    'variant' => 'secondary',
+    'class' => 'mt-10',
+    'icon' => 'diagonal',
+  ]); ?>
 </section>
 
 <?php get_footer(); ?>

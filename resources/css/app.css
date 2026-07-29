@@ -5,6 +5,11 @@
 
 @source '../../vendor/tailpress/framework/**/*.php';
 @source '../../vendor/tailpress/framework/**/**/*.php';
+@source '../../*.php';
+@source '../../template-parts/**/*.php';
+@source '../../templates/**/*.php';
+@source '../../blocks/**/*.php';
+@source '../../src/**/*.php';
 
 @layer base {
   html {

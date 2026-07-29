@@ -29,18 +29,21 @@ $anchor = $args['block']['anchor'] ?? '';
 
         <div class="mt-10 flex flex-wrap gap-4">
           <?php if (!empty($primary_button['url'])): ?>
-            <a href="<?= esc_url($primary_button['url']) ?>"
-               class="inline-flex items-center gap-2 rounded-lg bg-brand-red px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:bg-red-700 hover:shadow-lg">
-              <?= esc_html($primary_button['title'] ?: 'Get Started') ?>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
+            <?php \Krativ\Helpers\Components::button([
+              'url' => $primary_button['url'],
+              'label' => $primary_button['title'] ?: __('Get Started', 'krativ'),
+              'variant' => 'brand-red',
+              'class' => 'hover:shadow-lg',
+              'icon' => 'arrow',
+            ]); ?>
           <?php endif; ?>
 
           <?php if (!empty($secondary_button['url'])): ?>
-            <a href="<?= esc_url($secondary_button['url']) ?>"
-               class="inline-flex items-center gap-2 rounded-lg border-2 border-white/30 px-8 py-4 text-base font-semibold text-white transition-all duration-300 hover:border-white hover:bg-white/10">
-              <?= esc_html($secondary_button['title'] ?: 'Learn More') ?>
-            </a>
+            <?php \Krativ\Helpers\Components::button([
+              'url' => $secondary_button['url'],
+              'label' => $secondary_button['title'] ?: __('Learn More', 'krativ'),
+              'variant' => 'white-outline',
+            ]); ?>
           <?php endif; ?>
         </div>
       </div>

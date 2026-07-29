@@ -111,10 +111,11 @@ get_template_part('template-parts/page-hero', null, [
             <textarea name="message" rows="5" required
                       class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink"></textarea>
           </label>
-          <button type="submit"
-                  class="inline-flex items-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-accent-hover">
-            <?php _e('Send Message', 'krativ'); ?><span aria-hidden="true">&#8599;</span>
-          </button>
+          <?php \Krativ\Helpers\Components::button([
+            'label' => __('Send Message', 'krativ'),
+            'variant' => 'primary',
+            'icon' => 'diagonal',
+          ]); ?>
         </form>
       </div>
 

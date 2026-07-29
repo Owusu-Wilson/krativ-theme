@@ -21,7 +21,7 @@
 
   /* ---- Explicit tokens (bg-navy = dominant red; primary-navy = secondary) ---- */
   --color-primary-dark: #1c1512; /* warm near-black — heading & nav text */
-  --color-primary-navy: #163b6d; /* SECONDARY brand navy (used sparingly) */
+  --color-primary-navy: #004759; /* SECONDARY brand navy (used sparingly) */
   --color-accent-cyan: #c62d25;  /* red (token name kept for utilities) */
   --color-accent-teal: #ef4136;  /* brighter red */
   --color-grad-start: #d13a30;   /* red gradient start */

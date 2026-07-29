@@ -13,70 +13,129 @@
 <?php wp_body_open(); ?>
 
 <?php
-$nav_links = [
-  ['label' => __('Home', 'krativ'),      'url' => home_url('/')],
-  ['label' => __('About us', 'krativ'),  'url' => home_url('/about')],
-  ['label' => __('Services', 'krativ'),  'url' => home_url('/services')],
-  ['label' => __('Projects', 'krativ'),  'url' => home_url('/projects')],
-  ['label' => __('Blog', 'krativ'),   'url' => home_url('/blog')],
-  ['label' => __('Contact', 'krativ'), 'url' => home_url('/contact')],
-];
+// ── ACF header options ────────────────────────────────────────────────────────
+$menu_id     = function_exists('get_field') ? (int) get_field('header_nav_menu', 'option')     : 0;
+$cta_enabled = function_exists('get_field') ? (bool) get_field('header_cta_enabled', 'option') : true;
+$cta_label   = function_exists('get_field') ? (string) get_field('header_cta_label', 'option') : '';
+$cta_url     = function_exists('get_field') ? (string) get_field('header_cta_url', 'option')   : '';
+$cta_new_tab = function_exists('get_field') ? (bool) get_field('header_cta_new_tab', 'option') : false;
+
+// Default values explicitly enforcing "Get a Quote" linked to /contact
+if (empty($cta_label)) $cta_label = __('Get a Quote', 'krativ');
+if (empty($cta_url))   $cta_url   = home_url('/contact');
+
+// Build base menu args
+$menu_args_base = ['echo' => false, 'fallback_cb' => false];
+
+if ($menu_id) {
+    $menu_args_base['menu'] = $menu_id;
+} elseif (has_nav_menu('primary')) {
+    $menu_args_base['theme_location'] = 'primary';
+} else {
+    $all_menus = wp_get_nav_menus();
+    if (!empty($all_menus)) {
+        $menu_args_base['menu'] = $all_menus[0]->term_id;
+    }
+}
 ?>
 
 <div id="page" class="flex min-h-screen flex-col bg-paper">
 
-  <?php $req_path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'); ?>
   <header id="masthead"
           class="sticky top-0 z-50 w-full bg-white/95 shadow-sm backdrop-blur"
-          x-data="{ open: false }">
-    <div class="mx-auto flex h-20 max-w-container-wide items-center justify-between px-5 md:px-8">
+          x-data="{ open: false }"
+          @keydown.escape.window="open = false">
+
+    <div class="mx-auto flex h-24 max-w-container-wide items-center justify-between px-5 md:px-8">
 
       <a href="<?= esc_url(home_url('/')) ?>"
-         class="flex items-center gap-2.5 text-primary-dark">
+         class="flex shrink-0 items-center gap-3 text-primary-dark">
         <?php if (has_custom_logo()): ?>
-          <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-20 w-auto', 'loading' => 'eager', 'alt' => get_bloginfo('name'), 'style' => 'height:4rem;width:auto']) ?>
+          <?= wp_get_attachment_image(
+                get_theme_mod('custom_logo'),
+                'full',
+                false,
+                ['class' => 'max-h-24 w-auto object-contain', 'loading' => 'eager', 'alt' => get_bloginfo('name'), 'style' => 'height:5rem;width:auto']
+              ) ?>
         <?php else: ?>
-          <span class="grid h-9 w-9 place-items-center rounded-xl gradient-bg text-sm font-bold text-white">T</span>
+          <span class="grid h-12 w-12 place-items-center rounded-xl gradient-bg text-xl font-bold text-white">T</span>
           <span class="text-2xl font-bold text-primary-dark"><?php bloginfo('name'); ?><span class="text-accent-cyan">.</span></span>
         <?php endif; ?>
       </a>
 
-      <nav class="hidden items-center gap-8 lg:flex" aria-label="<?php esc_attr_e('Primary', 'krativ'); ?>">
-        <?php foreach ($nav_links as $link):
-          $link_path = trim((string) parse_url($link['url'], PHP_URL_PATH), '/');
-          $is_active = $link_path === '' ? ($req_path === '') : ($req_path === $link_path || str_starts_with($req_path, $link_path . '/'));
+      <nav class="relative hidden items-center lg:flex"
+           aria-label="<?php esc_attr_e('Primary', 'krativ'); ?>">
+        <?php
+        echo wp_nav_menu(array_merge($menu_args_base, [
+            'container'   => false,
+            'menu_class'  => 'flex items-center gap-6 lg:gap-8 font-medium text-slate-700',
+            'items_wrap'  => '<ul id="%1$s" class="%2$s">%3$s</ul>',
+            'depth'       => 3,
+            'walker'      => new \Krativ\Walkers\PrimaryMenuWalker(),
+        ]));
         ?>
-          <a href="<?= esc_url($link['url']) ?>"
-             class="font-medium transition-colors <?= $is_active ? 'text-accent-cyan' : 'text-primary-dark hover:text-accent-cyan' ?>"
-             <?= $is_active ? 'aria-current="page"' : '' ?>><?= esc_html($link['label']) ?></a>
-        <?php endforeach; ?>
       </nav>
 
-      <a href="<?= esc_url(home_url('/contact')) ?>"
-         class="gradient-btn hidden items-center gap-2 rounded-full px-6 py-3 font-medium transition-opacity lg:inline-flex">
-        <?php _e('Book a Call', 'krativ'); ?>
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-      </a>
+      <?php if ($cta_enabled): ?>
+        <div class="hidden lg:flex items-center shrink-0">
+          <?php \Krativ\Helpers\Components::button([
+            'url'    => $cta_url,
+            'label'  => $cta_label,
+            'variant'=> 'gradient',
+            'class'  => 'inline-flex items-center justify-center px-6 py-3 font-semibold shadow-md transition-all hover:shadow-lg',
+            'icon'   => 'arrow-right-header',
+            'target' => $cta_new_tab ? '_blank' : '_self',
+            'rel'    => $cta_new_tab ? 'noopener noreferrer' : '',
+          ]); ?>
+        </div>
+      <?php endif; ?>
 
       <button @click="open = !open"
-              class="inline-flex h-10 w-10 items-center justify-center text-primary-dark lg:hidden"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-primary-dark lg:hidden"
               aria-label="<?php esc_attr_e('Toggle menu', 'krativ'); ?>"
               :aria-expanded="open.toString()">
-        <svg x-show="!open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" /></svg>
-        <svg x-show="open" x-cloak class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+        <svg x-show="!open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg x-show="open" x-cloak class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
       </button>
-    </div>
 
-    <div x-show="open" x-cloak x-transition
-         class="border-t border-line bg-white px-5 pb-6 pt-2 lg:hidden">
-      <?php foreach ($nav_links as $link): ?>
-        <a href="<?= esc_url($link['url']) ?>" class="block py-3 font-medium text-primary-dark hover:text-accent-cyan"><?= esc_html($link['label']) ?></a>
-      <?php endforeach; ?>
-      <a href="<?= esc_url(home_url('/contact')) ?>" class="gradient-btn mt-3 inline-flex items-center gap-2 rounded-full px-6 py-3 font-medium">
-        <?php _e('Book a Call', 'krativ'); ?>
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-      </a>
-    </div>
-  </header>
+    </div><div x-show="open"
+         x-cloak
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-2"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-2"
+         class="border-t border-line bg-white px-6 pb-8 pt-4 lg:hidden max-h-[85vh] overflow-y-auto">
+
+      <?php
+      echo wp_nav_menu(array_merge($menu_args_base, [
+          'container'   => false,
+          'menu_class'  => 'flex flex-col space-y-2 w-full',
+          'items_wrap'  => '<ul id="%1$s" class="%2$s">%3$s</ul>',
+          'depth'       => 3,
+          'walker'      => new \Krativ\Walkers\MobileMenuWalker(),
+      ]));
+      ?>
+
+      <?php if ($cta_enabled): ?>
+        <div class="mt-6 border-t border-slate-100 pt-5">
+          <?php \Krativ\Helpers\Components::button([
+            'url'    => $cta_url,
+            'label'  => $cta_label,
+            'variant'=> 'gradient',
+            'class'  => 'w-full justify-center py-3.5 text-center font-semibold shadow-md',
+            'icon'   => 'arrow-right-header',
+            'target' => $cta_new_tab ? '_blank' : '_self',
+            'rel'    => $cta_new_tab ? 'noopener noreferrer' : '',
+          ]); ?>
+        </div>
+      <?php endif; ?>
+
+    </div></header>
 
   <main id="main" class="flex-1">

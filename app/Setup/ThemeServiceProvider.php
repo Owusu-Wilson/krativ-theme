@@ -23,6 +23,9 @@ class ThemeServiceProvider
 
         add_filter('block_categories_all', [$instance, 'registerBlockCategory'], 10, 2);
 
+        // Populate the header nav menu select field with registered WordPress menus.
+        add_filter('acf/load_field/key=field_header_nav_menu', [$instance, 'populateMenuChoices']);
+
         // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
         // Called during theme load (from functions.php) so those hooks are still upcoming.
         AssetRegistrar::register();
@@ -31,6 +34,11 @@ class ThemeServiceProvider
     public function setup(): void
     {
         EditorSetup::configure();
+
+        register_nav_menus([
+            'primary' => __('Primary Navigation', 'krativ'),
+            'mobile'  => __('Mobile Navigation', 'krativ'),
+        ]);
     }
 
     public function registerPostTypes(): void
@@ -58,5 +66,23 @@ class ThemeServiceProvider
     public function registerBlockCategory(array $categories, $post): array
     {
         return BlockCategoryRegistrar::register($categories);
+    }
+
+    /**
+     * Dynamically populate the header nav menu select with all registered WP menus.
+     * The field value stored is the menu term_id so wp_nav_menu() can use it directly.
+     */
+    public function populateMenuChoices(array $field): array
+    {
+        $field['choices'] = [];
+
+        $menus = wp_get_nav_menus();
+        if (!empty($menus)) {
+            foreach ($menus as $menu) {
+                $field['choices'][$menu->term_id] = esc_html($menu->name);
+            }
+        }
+
+        return $field;
     }
 }

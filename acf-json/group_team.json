@@ -3,11 +3,31 @@
     "title": "Team Members",
     "fields": [
         {
+            "key": "field_team_page_headline",
+            "label": "Team Count Headline",
+            "name": "team_count_headline",
+            "type": "text",
+            "instructions": "Large stat shown on the team page, e.g. \"200+\"",
+            "required": 0,
+            "default_value": "One",
+            "placeholder": "e.g. 200+"
+        },
+        {
+            "key": "field_team_page_tagline",
+            "label": "Team Count Tagline",
+            "name": "team_count_tagline",
+            "type": "text",
+            "instructions": "Bold statement below the stat number.",
+            "required": 0,
+            "default_value": "United team. Shared mission.",
+            "placeholder": "e.g. Awesome team members in Dawork"
+        },
+        {
             "key": "field_team_members",
             "label": "Team Members",
             "name": "team_members",
             "type": "repeater",
-            "instructions": "Team leaders shown on the Team page. Add each member's photo, name, and title.",
+            "instructions": "Team members shown on the Team page. Add each member's photo, name, role, department, bio, and social links.",
             "required": 0,
             "layout": "block",
             "button_label": "Add Team Member",
@@ -18,7 +38,7 @@
                     "name": "photo",
                     "type": "image",
                     "required": 0,
-                    "return_format": "url",
+                    "return_format": "array",
                     "preview_size": "medium",
                     "library": "all",
                     "parent_repeater": "field_team_members"
@@ -37,6 +57,66 @@
                     "name": "title",
                     "type": "text",
                     "required": 0,
+                    "placeholder": "e.g. Managing Director",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_department",
+                    "label": "Department",
+                    "name": "department",
+                    "type": "text",
+                    "required": 0,
+                    "placeholder": "e.g. Engineering, Design",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_featured",
+                    "label": "Featured (Large Card)",
+                    "name": "featured",
+                    "type": "true_false",
+                    "instructions": "Featured members appear larger in the top row of the team grid.",
+                    "required": 0,
+                    "default_value": 0,
+                    "ui": 1,
+                    "ui_on_text": "Yes",
+                    "ui_off_text": "No",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_bio",
+                    "label": "Short Bio",
+                    "name": "bio",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "placeholder": "A short sentence about this team member.",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_linkedin",
+                    "label": "LinkedIn URL",
+                    "name": "linkedin",
+                    "type": "url",
+                    "required": 0,
+                    "placeholder": "https://linkedin.com/in/",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_twitter",
+                    "label": "X / Twitter URL",
+                    "name": "twitter",
+                    "type": "url",
+                    "required": 0,
+                    "placeholder": "https://x.com/",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_email",
+                    "label": "Email Address",
+                    "name": "email",
+                    "type": "email",
+                    "required": 0,
+                    "placeholder": "name@tegghana.com",
                     "parent_repeater": "field_team_members"
                 }
             ]
@@ -47,18 +127,17 @@
             {
                 "param": "options_page",
                 "operator": "==",
-                "value": "site-settings"
+                "value": "site-settings-team"
             }
         ]
     ],
-    "menu_order": 5,
+    "menu_order": 0,
     "position": "normal",
     "style": "default",
     "label_placement": "top",
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "",
-    "show_in_rest": 0,
-    "modified": 1784246400
+    "description": "Team members and page headline shown on the Our Team page.",
+    "show_in_rest": 0
 }

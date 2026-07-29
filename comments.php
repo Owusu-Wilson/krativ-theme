@@ -34,6 +34,6 @@
   <?php endif; ?>
 
   <?php comment_form([
-    'class_submit' => 'rounded-lg bg-brand-red px-8 py-3 font-semibold text-white transition-colors hover:bg-red-700 cursor-pointer',
+    'class_submit' => 'inline-flex items-center gap-2 rounded-full bg-brand-red px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-red-700 cursor-pointer',
   ]); ?>
 </div>

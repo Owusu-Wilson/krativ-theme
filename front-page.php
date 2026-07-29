@@ -20,6 +20,8 @@ $img = [
 ];
 $phone = get_field('phone', 'option') ?: '+233 54 509 5099';
 
+use Krativ\Helpers\Components;
+
 get_header();
 ?>
 
@@ -49,12 +51,13 @@ get_header();
       </p>
 
       <div class="mt-10 flex flex-wrap items-center gap-5">
-        <a href="<?= esc_url(home_url('/contact')) ?>" class="group inline-flex items-center gap-3 rounded-full bg-accent py-4 pr-3 pl-7 font-semibold text-white shadow-lg shadow-accent/30 transition-transform hover:-translate-y-0.5">
-          <?php _e('Request a Quote', 'krativ'); ?>
-          <span class="grid h-9 w-9 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-          </span>
-        </a>
+        <?php Components::button([
+          'url' => home_url('/contact'),
+          'label' => __('Request a Quote', 'krativ'),
+          'variant' => 'primary',
+          'class' => 'shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
+          'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
+        ]); ?>
         <a href="<?= esc_url(home_url('/projects')) ?>" class="text-sm font-semibold tracking-wide text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white">
           <?php _e('See Our Work', 'krativ'); ?>
         </a>
@@ -103,9 +106,12 @@ $services = [
           <?php _e('Full-service engineering, built around precision.', 'krativ'); ?>
         </h2>
       </div>
-      <a href="<?= esc_url(home_url('/services')) ?>" class="hidden flex-shrink-0 items-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-semibold text-primary-dark transition-colors hover:border-accent hover:text-accent md:inline-flex">
-        <?php _e('All Services', 'krativ'); ?>
-      </a>
+      <?php Components::button([
+        'url' => home_url('/services'),
+        'label' => __('All Services', 'krativ'),
+        'variant' => 'outline',
+        'class' => 'hidden flex-shrink-0 md:inline-flex',
+      ]); ?>
     </div>
 
     <div class="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
@@ -162,7 +168,7 @@ $services = [
           <span class="text-sm font-semibold tracking-[0.2em] text-muted uppercase"><?php _e('About Us', 'krativ'); ?></span>
         </div>
         <h2 class="mb-6 text-4xl font-black tracking-tight text-primary-dark md:text-5xl">
-          <?php _e('Engineering excellence, engineered to scale.', 'krativ'); ?>
+          <?php _e('Light Guage Steels, engineered to scale.', 'krativ'); ?>
         </h2>
         <p class="mb-4 text-muted">
           <?php _e('TEG Ghana Limited combines advanced digital technologies with modern construction methods to deliver high-quality engineering and building solutions across Ghana and Africa.', 'krativ'); ?>
@@ -185,12 +191,13 @@ $services = [
           <?php endforeach; ?>
         </div>
 
-        <a href="<?= esc_url(home_url('/about')) ?>" class="inline-flex items-center gap-3 rounded-full bg-navy py-4 pr-3 pl-7 font-semibold text-white transition-transform hover:-translate-y-0.5">
-          <?php _e('More About Us', 'krativ'); ?>
-          <span class="grid h-9 w-9 place-items-center rounded-full bg-white/15">
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-          </span>
-        </a>
+        <?php Components::button([
+          'url' => home_url('/about'),
+          'label' => __('More About Us', 'krativ'),
+          'variant' => 'secondary',
+          'class' => 'hover:-translate-y-0.5 group',
+          'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/15"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
+        ]); ?>
       </div>
     </div>
   </div>
@@ -209,9 +216,12 @@ $services = [
           <?php _e('Recently completed projects.', 'krativ'); ?>
         </h2>
       </div>
-      <a href="<?= esc_url(home_url('/projects')) ?>" class="hidden flex-shrink-0 items-center gap-2 rounded-full border border-line bg-white px-6 py-3 text-sm font-semibold text-primary-dark transition-colors hover:border-accent hover:text-accent md:inline-flex">
-        <?php _e('View All Projects', 'krativ'); ?>
-      </a>
+      <?php Components::button([
+        'url' => home_url('/projects'),
+        'label' => __('View All Projects', 'krativ'),
+        'variant' => 'outline',
+        'class' => 'hidden flex-shrink-0 bg-white md:inline-flex',
+      ]); ?>
     </div>
 
     <?php
@@ -284,12 +294,13 @@ $services = [
       <?php _e('Since 2015, TEG Ghana has delivered smart, reliable, and elegant building solutions across Ghana.', 'krativ'); ?>
     </p>
     <div class="mt-10 flex flex-wrap items-center justify-center gap-5">
-      <a href="<?= esc_url(home_url('/contact')) ?>" class="group inline-flex items-center gap-3 rounded-full bg-accent py-4 pr-3 pl-7 font-semibold text-white shadow-lg shadow-accent/30 transition-transform hover:-translate-y-0.5">
-        <?php _e('Get a Quote', 'krativ'); ?>
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5">
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-        </span>
-      </a>
+      <?php Components::button([
+        'url' => home_url('/contact'),
+        'label' => __('Get a Quote', 'krativ'),
+        'variant' => 'primary',
+        'class' => 'shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
+        'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
+      ]); ?>
       <a href="tel:<?= esc_attr(preg_replace('/[^\d+]/', '', $phone)) ?>" class="text-sm font-semibold tracking-wide text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white">
         <?= esc_html($phone) ?>
       </a>

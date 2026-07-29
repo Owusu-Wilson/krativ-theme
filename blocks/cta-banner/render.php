@@ -37,11 +37,13 @@ $anchor = $args['block']['anchor'] ?? '';
 
           <?php if (!empty($button['url'])): ?>
             <div class="mt-10">
-              <a href="<?= esc_url($button['url']) ?>"
-                 class="inline-flex items-center gap-2 rounded-lg bg-brand-red px-10 py-4 text-base font-semibold text-white transition-all duration-300 hover:bg-red-700 hover:shadow-lg">
-                <?= esc_html($button['title'] ?: 'Get in Touch') ?>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
+              <?php \Krativ\Helpers\Components::button([
+                'url' => $button['url'],
+                'label' => $button['title'] ?: __('Get in Touch', 'krativ'),
+                'variant' => 'brand-red',
+                'class' => 'hover:shadow-lg',
+                'icon' => 'arrow',
+              ]); ?>
             </div>
           <?php endif; ?>
         </div>

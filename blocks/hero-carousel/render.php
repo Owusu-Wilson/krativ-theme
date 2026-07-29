@@ -70,11 +70,13 @@ endif;
           <?php endif; ?>
           <?php if (!empty($button['url'])): ?>
             <div class="mt-10">
-              <a href="<?= esc_url($button['url']) ?>"
-                 <?= !empty($button['target']) ? 'target="' . esc_attr($button['target']) . '"' : '' ?>
-                 class="inline-flex items-center gap-2 rounded-md bg-paper px-7 py-4 text-sm font-semibold text-ink transition-colors hover:bg-white">
-                <?= esc_html($button['title'] ?: __('Learn More', 'krativ')) ?><span aria-hidden="true">&#8599;</span>
-              </a>
+              <?php \Krativ\Helpers\Components::button([
+                'url' => $button['url'],
+                'label' => $button['title'] ?: __('Learn More', 'krativ'),
+                'variant' => 'light',
+                'icon' => 'diagonal',
+                'attrs' => !empty($button['target']) ? ['target' => $button['target']] : [],
+              ]); ?>
             </div>
           <?php endif; ?>
         </div>

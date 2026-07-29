@@ -7,6 +7,11 @@
 
 $img = [
   'hero'      => get_field('hero_image', 'option') ?: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=2000&q=80',
+  // Structural BIM renders used in the hero — drop your files at this path,
+  // or wire up the two ACF fields below via the Options page.
+  'hero_frame_1' => get_field('hero_frame_1', 'option') ?: get_template_directory_uri() . '/assets/img/hero/steel-frame-01.jpg',
+  'hero_frame_2' => get_field('hero_frame_2', 'option') ?: get_template_directory_uri() . '/assets/img/hero/steel-frame-02.jpg',
+  'hero_frame_3' => get_field('hero_frame_3', 'option') ?: get_template_directory_uri() . '/assets/img/hero/steel-frame-03.jpg',
   'about1'    => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=700&q=80',
   'about2'    => 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80',
   'about3'    => 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80',
@@ -18,14 +23,30 @@ $phone = get_field('phone', 'option') ?: '+233 54 509 5099';
 get_header();
 ?>
 
-<!-- ============================ HERO (image carousel) ============================ -->
+<!-- ============================ HERO (structural frame background) ============================ -->
 <?php
 $hero_slides = [
-  $img['hero'],
-  'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
-  'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=2000&q=80',
+  ['src' => $img['hero_frame_1']],
+  ['src' => $img['hero_frame_2']],
+  ['src' => $img['hero_frame_3']],
 ];
 ?>
+<style>
+  /* Hero-scoped structural-frame treatment. Move into your build pipeline when ready. */
+  .hero-frame-img{
+    animation-fill-mode: both;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .hero-frame-img[data-active="true"].hero-frame-assemble{
+      animation: heroAssemble 1.3s cubic-bezier(.2,.7,.2,1) both;
+    }
+  }
+  @keyframes heroAssemble{
+    from{ clip-path: inset(0 0 100% 0); opacity:.4; }
+    to{ clip-path: inset(0 0 0% 0); opacity:1; }
+  }
+
+</style>
 <section class="relative flex min-h-[90vh] items-center overflow-hidden bg-navy text-white"
          x-data="{
            active: 0,
@@ -34,21 +55,28 @@ $hero_slides = [
            start() {
              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
              this.stop();
-             this.timer = setInterval(() => this.active = (this.active + 1) % this.count, 6000);
+             this.timer = setInterval(() => this.active = (this.active + 1) % this.count, 7000);
            },
            stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
            go(i) { this.active = i; this.start(); },
          }"
          x-init="start()" @mouseenter="stop()" @mouseleave="start()">
+
   <div class="absolute inset-0 z-0">
-    <?php foreach ($hero_slides as $i => $src): ?>
-      <img src="<?= esc_url($src) ?>" alt=""
-           class="absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-out"
+    <?php foreach ($hero_slides as $i => $slide): ?>
+      <img src="<?= esc_url($slide['src']) ?>" alt=""
+           class="hero-frame-img absolute inset-0 h-full w-full object-cover object-right transition-opacity duration-1000 ease-out <?= $i === 0 ? 'hero-frame-assemble' : '' ?>"
+           data-active="<?= $i === 0 ? 'true' : 'false' ?>"
            style="opacity: <?= $i === 0 ? '1' : '0' ?>"
            :style="{ opacity: active === <?= $i ?> ? 1 : 0 }"
            loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
     <?php endforeach; ?>
-    <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/30"></div>
+
+    <!-- Overlay: solid navy behind the copy on the left, fading to near-transparent
+         on the right so the structural frame reads clearly. -->
+    <div class="absolute inset-0 bg-gradient-to-r from-navy from-10% via-navy/60 via-45% to-navy/10"></div>
+
+
   </div>
 
   <div class="relative z-10 mx-auto w-full max-w-container-wide px-5 py-24 md:px-8">
@@ -59,12 +87,12 @@ $hero_slides = [
       </div>
 
       <h1 class="hero-rise text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-6xl" style="animation-delay:.15s">
-        <?php _e('Beautiful, elegant buildings', 'krativ'); ?>
-        <span class="gradient-text"><?php _e('engineered in light gauge steel', 'krativ'); ?></span>
+        <?php _e('Built from the frame', 'krativ'); ?>
+        <span class="gradient-text"><?php _e('outward', 'krativ'); ?></span>
       </h1>
 
       <p class="hero-rise mt-6 max-w-xl text-lg leading-relaxed text-white/70" style="animation-delay:.3s">
-        <?php _e('Design, production, and installation of load-bearing light gauge steel structures, roofing, and ceilings — built to international best practices across Ghana.', 'krativ'); ?>
+        <?php _e('Every wall stud, joist and truss is modeled, coded and load-checked before a single sheet of steel is cut — design, production, and installation of light gauge steel structures, roofing, and ceilings, built to international best practices across Ghana.', 'krativ'); ?>
       </p>
 
       <div class="hero-rise mt-10 flex flex-wrap items-center gap-6" style="animation-delay:.45s">

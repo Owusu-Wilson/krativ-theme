@@ -58,6 +58,42 @@
             "preview_size": "medium"
         },
         {
+            "key": "field_hero_frame_1",
+            "label": "Hero Frame Image 1",
+            "name": "hero_frame_1",
+            "type": "image",
+            "instructions": "First structural frame image for the hero slider. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_hero_frame_2",
+            "label": "Hero Frame Image 2",
+            "name": "hero_frame_2",
+            "type": "image",
+            "instructions": "Second structural frame image for the hero slider. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_hero_frame_3",
+            "label": "Hero Frame Image 3",
+            "name": "hero_frame_3",
+            "type": "image",
+            "instructions": "Third structural frame image for the hero slider. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
             "key": "field_standards_tab",
             "label": "Standards & Compliance",
             "name": "",
@@ -196,5 +232,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1784246400
+    "modified": 1784332800
 }

@@ -103,6 +103,11 @@
   color: transparent;
 }
 
+.text-outline {
+  -webkit-text-stroke: 1px var(--color-accent);
+  color: transparent;
+}
+
 .gradient-bg {
   background-image: linear-gradient(135deg, var(--color-grad-start), var(--color-grad-end));
 }

@@ -36,6 +36,14 @@
             "placeholder": "info@example.com"
         },
         {
+            "key": "field_site_phone_secondary",
+            "label": "Secondary Phone",
+            "name": "phone_secondary",
+            "type": "text",
+            "required": 0,
+            "placeholder": "+233 000 000 001"
+        },
+        {
             "key": "field_site_map_embed",
             "label": "Map Embed",
             "name": "map_embed",

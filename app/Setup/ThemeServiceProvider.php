@@ -18,13 +18,25 @@ class ThemeServiceProvider
         add_action('after_setup_theme', [$instance, 'setup']);
         add_action('init', [$instance, 'registerPostTypes']);
         add_action('init', [$instance, 'registerTaxonomies']);
+        add_action('init', [$instance, 'registerProjectCategoryRewriteRules']);
         add_action('init', [$instance, 'registerBlocks']);
+        add_filter('request', [$instance, 'disambiguateProjectCategory']);
         add_action('acf/init', [$instance, 'registerOptionsPages']);
 
         add_filter('block_categories_all', [$instance, 'registerBlockCategory'], 10, 2);
 
         // Populate the header nav menu select field with registered WordPress menus.
         add_filter('acf/load_field/key=field_header_nav_menu', [$instance, 'populateMenuChoices']);
+
+        // Ensure Project Details and Service Details field groups always show
+        // in the normal position (below the content editor), not the sidebar.
+        add_filter('acf/get_field_groups', [$instance, 'enforceNormalPosition']);
+
+        // Also directly force meta box position after all meta boxes are registered.
+        add_action('add_meta_boxes', [$instance, 'moveMetaBoxesToNormal'], 9999);
+
+        // Force ACF metaboxes to normal position via JavaScript in Gutenberg.
+        add_action('admin_footer', [$instance, 'forceNormalPositionJs']);
 
         // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
         // Called during theme load (from functions.php) so those hooks are still upcoming.
@@ -84,5 +96,95 @@ class ThemeServiceProvider
         }
 
         return $field;
+    }
+
+    /**
+     * Force Project Details and Service Details field groups to the normal position.
+     */
+    public function enforceNormalPosition(array $groups): array
+    {
+        $targets = ['group_project_details', 'group_service_details'];
+
+        foreach ($groups as &$group) {
+            if (in_array($group['key'], $targets, true)) {
+                $group['position'] = 'normal';
+            }
+        }
+
+        return $groups;
+    }
+
+    /**
+     * Directly move ACF meta boxes from side to normal if they ended up in the sidebar.
+     */
+    public function moveMetaBoxesToNormal(string $post_type): void
+    {
+        if (!in_array($post_type, ['project', 'service'], true)) {
+            return;
+        }
+
+        global $wp_meta_boxes;
+
+        $targets = [
+            'project' => 'acf-group_project_details',
+            'service' => 'acf-group_service_details',
+        ];
+
+        $id = $targets[$post_type] ?? null;
+        if (!$id) {
+            return;
+        }
+
+        if (isset($wp_meta_boxes[$post_type]['side']['core'][$id])) {
+            $box = $wp_meta_boxes[$post_type]['side']['core'][$id];
+            unset($wp_meta_boxes[$post_type]['side']['core'][$id]);
+            $wp_meta_boxes[$post_type]['normal']['default'][$id] = $box;
+        }
+    }
+
+    /**
+     * Force ACF field panels to normal position in Gutenberg via JavaScript.
+     */
+    public function forceNormalPositionJs(): void
+    {
+        $screen = get_current_screen();
+        if (!$screen || !in_array($screen->post_type, ['project', 'service'], true) || !$screen->is_block_editor()) {
+            return;
+        }
+        ?>
+<script>
+(function() {
+    if (typeof acf === 'undefined' || !acf.data || !acf.data.field_groups) return;
+    var targets = ['group_project_details', 'group_service_details'];
+    acf.data.field_groups.forEach(function(g) {
+        if (targets.indexOf(g.key) !== -1) {
+            g.position = 'normal';
+        }
+    });
+})();
+</script>
+        <?php
+    }
+
+    public function registerProjectCategoryRewriteRules(): void
+    {
+        add_rewrite_rule('projects/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$', 'index.php?project-category=$matches[1]&feed=$matches[2]', 'top');
+        add_rewrite_rule('projects/([^/]+)/embed/?$', 'index.php?project-category=$matches[1]&embed=true', 'top');
+        add_rewrite_rule('projects/([^/]+)/page/?([0-9]{1,})/?$', 'index.php?project-category=$matches[1]&paged=$matches[2]', 'top');
+        add_rewrite_rule('projects/([^/]+)/?$', 'index.php?project-category=$matches[1]', 'top');
+    }
+
+    public function disambiguateProjectCategory(array $query_vars): array
+    {
+        if (!empty($query_vars['project-category'])) {
+            $slug = $query_vars['project-category'];
+            if (!get_term_by('slug', $slug, 'project-category')) {
+                unset($query_vars['project-category']);
+                $query_vars['project'] = $slug;
+                $query_vars['name'] = $slug;
+                $query_vars['post_type'] = 'project';
+            }
+        }
+        return $query_vars;
     }
 }

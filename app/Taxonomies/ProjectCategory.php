@@ -15,7 +15,7 @@ class ProjectCategory extends Taxonomy
             'public'            => true,
             'show_in_rest'      => true,
             'hierarchical'      => true,
-            'rewrite'           => ['slug' => 'projects/category'],
+            'rewrite'           => ['slug' => 'projects', 'with_front' => false],
             'show_admin_column' => true,
             'show_in_graphql'   => true,
             'graphql_single_name' => 'projectCategory',

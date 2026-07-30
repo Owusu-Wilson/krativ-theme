@@ -35,5 +35,13 @@ class OptionsPages
             'parent_slug' => 'site-settings',
             'capability'  => 'manage_options',
         ]);
+
+        acf_add_options_sub_page([
+            'page_title'  => __('Client Logos', 'krativ'),
+            'menu_title'  => __('Clients', 'krativ'),
+            'menu_slug'   => 'site-settings-clients',
+            'parent_slug' => 'site-settings',
+            'capability'  => 'manage_options',
+        ]);
     }
 }

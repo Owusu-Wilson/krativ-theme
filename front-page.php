@@ -197,18 +197,66 @@ $services = [
   </div>
 </section>
 
-<!-- ============================ AUTHORISED PARTNERS ============================ -->
-<section class="border-y border-line bg-paper-soft">
-  <div class="mx-auto max-w-container-wide px-5 py-8 md:px-8">
-    <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-      <p class="text-xs font-semibold tracking-[0.2em] text-muted uppercase"><?php _e('Authorised Representative', 'krativ'); ?></p>
-      <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-2 text-lg font-black tracking-tight text-primary-dark/60">
-        <span>BlueScope&reg;</span>
-        <span>Hiteknova</span>
+<!-- ============================ CLIENTS ============================ -->
+<?php
+$client_logos = get_field('clients', 'option');
+?>
+<?php if (!empty($client_logos)): ?>
+<section class="overflow-hidden bg-paper-soft py-12 md:py-16">
+  <div class="mx-auto max-w-container-wide px-5 md:px-8">
+    <div class="mb-10 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="h-px w-10 bg-accent"></span>
+        <span class="text-sm font-semibold tracking-[0.2em] text-muted uppercase"><?php _e('Trusted by', 'krativ'); ?></span>
       </div>
+
+      <!-- Prev / Next controls -->
+      <div class="flex items-center gap-2"
+           x-data="{
+             scrollByCard(dir) {
+               const track = $refs.tegClientTrack;
+               const card = track.querySelector('.client-card');
+               if (!card) return;
+               const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || 0);
+               track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: 'smooth' });
+             }
+           }">
+        <button type="button" @click="scrollByCard(-1)"
+                aria-label="<?php esc_attr_e('Previous', 'krativ'); ?>"
+                class="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-primary-dark transition-colors hover:border-accent hover:text-accent">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+        <button type="button" @click="scrollByCard(1)"
+                aria-label="<?php esc_attr_e('Next', 'krativ'); ?>"
+                class="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-primary-dark transition-colors hover:border-accent hover:text-accent">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div x-ref="tegClientTrack"
+         id="teg-clients-track"
+         class="flex snap-x snap-mandatory gap-14 overflow-x-auto scroll-smooth pb-2"
+         style="scrollbar-width: none; -ms-overflow-style: none;">
+      <style>#teg-clients-track::-webkit-scrollbar{display:none;}</style>
+<?php foreach ($client_logos as $c):
+        $name = $c['name'] ?? '';
+        $logo = $c['logo'] ?? '';
+        if (!$logo) continue;
+?>
+      <div class="client-card flex w-44 flex-shrink-0 snap-start flex-col items-center gap-6 sm:w-52">
+        <div class="flex h-40 w-full items-center justify-center">
+          <img src="<?= esc_url($logo) ?>" alt="<?= esc_attr($name) ?>"
+               class="max-h-40 w-auto max-w-full object-contain"
+               loading="lazy" />
+        </div>
+        <span class="text-center text-sm font-semibold tracking-wide text-primary-dark"><?= esc_html($name) ?></span>
+      </div>
+<?php endforeach; ?>
     </div>
   </div>
 </section>
+<?php endif; ?>
 
 <!-- ============================ ABOUT ============================ -->
 <!-- Full-width background-image treatment — no side-by-side image

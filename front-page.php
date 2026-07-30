@@ -104,9 +104,8 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
       </div>
 
       <h1 class="text-5xl leading-[1.05] font-black tracking-tight sm:text-6xl lg:text-7xl">
-        <?php _e('We build the', 'krativ'); ?><br />
-        <?php _e('structures Ghana', 'krativ'); ?><br />
-        <?php _e('is built on.', 'krativ'); ?>
+        <?php _e('Steel, Roofs,', 'krativ'); ?><br />
+        <?php _e('and Smarter Buildings', 'krativ'); ?>
       </h1>
 
       <p class="mt-8 max-w-lg text-lg leading-relaxed text-white/70">
@@ -121,9 +120,13 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
           'class'     => 'shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
           'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
         ]); ?>
-        <a href="<?= esc_url(home_url('/projects')) ?>" class="text-sm font-semibold tracking-wide text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white">
-          <?php _e('See Our Work', 'krativ'); ?>
-        </a>
+        <?php Components::button([
+          'url'   => home_url('/projects'),
+          'label' => __('See Our Work', 'krativ'),
+          'base'  => 'inline-flex font-semibold transition-colors duration-300',
+          'size'  => 'clean',
+          'class' => 'text-sm tracking-wide text-white underline decoration-white/40 underline-offset-8 hover:decoration-white',
+        ]); ?>
       </div>
     </div>
   </div>
@@ -187,10 +190,14 @@ $services = [
           <span class="pointer-events-none absolute -top-3 right-0 text-5xl font-black text-line select-none transition-colors group-hover:text-accent/15"><?= esc_html($s[0]) ?></span>
           <h3 class="mb-3 max-w-[85%] text-xl font-bold text-primary-dark"><?= wp_kses($s[1], []) ?></h3>
           <p class="mb-4 text-sm leading-relaxed text-muted"><?= wp_kses($s[2], []) ?></p>
-          <a href="<?= esc_url(home_url('/services')) ?>" class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-            <?php _e('Learn more', 'krativ'); ?>
-            <svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-          </a>
+          <?php Components::button([
+            'url'   => home_url('/services'),
+            'label' => __('Learn more', 'krativ'),
+            'base'  => 'group inline-flex items-center gap-1.5 font-semibold transition-all duration-300',
+            'size'  => 'clean',
+            'class' => 'text-sm text-accent',
+            'icon_html' => '<svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>',
+          ]); ?>
         </div>
       <?php endforeach; ?>
     </div>
@@ -221,16 +228,22 @@ $client_logos = get_field('clients', 'option');
                track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: 'smooth' });
              }
            }">
-        <button type="button" @click="scrollByCard(-1)"
-                aria-label="<?php esc_attr_e('Previous', 'krativ'); ?>"
-                class="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-primary-dark transition-colors hover:border-accent hover:text-accent">
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-        </button>
-        <button type="button" @click="scrollByCard(1)"
-                aria-label="<?php esc_attr_e('Next', 'krativ'); ?>"
-                class="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-primary-dark transition-colors hover:border-accent hover:text-accent">
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
-        </button>
+        <?php Components::button([
+          'url' => '#',
+          'base' => 'grid place-items-center transition-colors duration-300',
+          'size' => 'clean',
+          'class' => 'h-10 w-10 rounded-full border border-line bg-white text-primary-dark hover:border-accent hover:text-accent',
+          'content' => '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>',
+          'attrs' => ['@click' => 'scrollByCard(-1)', 'aria-label' => __('Previous', 'krativ')],
+        ]); ?>
+        <?php Components::button([
+          'url' => '#',
+          'base' => 'grid place-items-center transition-colors duration-300',
+          'size' => 'clean',
+          'class' => 'h-10 w-10 rounded-full border border-line bg-white text-primary-dark hover:border-accent hover:text-accent',
+          'content' => '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>',
+          'attrs' => ['@click' => 'scrollByCard(1)', 'aria-label' => __('Next', 'krativ')],
+        ]); ?>
       </div>
     </div>
 
@@ -245,9 +258,9 @@ $client_logos = get_field('clients', 'option');
         if (!$logo) continue;
 ?>
       <div class="client-card flex w-44 flex-shrink-0 snap-start flex-col items-center gap-6 sm:w-52">
-        <div class="flex h-40 w-full items-center justify-center">
-          <img src="<?= esc_url($logo) ?>" alt="<?= esc_attr($name) ?>"
-               class="max-h-40 w-auto max-w-full object-contain"
+        <div class="flex h-40 w-full items-center justify-center overflow-hidden rounded-none bg-white shadow-md">
+          <img   src="<?= esc_url($logo) ?>" alt="<?= esc_attr($name) ?>"
+               class="h-full w-full object-contain p-4"
                loading="lazy" />
         </div>
         <span class="text-center text-sm font-semibold tracking-wide text-primary-dark"><?= esc_html($name) ?></span>
@@ -357,7 +370,7 @@ if (empty($project_cards)) {
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <?php foreach ($project_cards as $i => $p): ?>
         <a href="<?= esc_url($p['url']) ?>" class="group block">
-          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-navy shadow-sm ring-1 ring-line transition-shadow group-hover:shadow-xl">
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-xs bg-cyan-900 shadow-sm ring-1 ring-line transition-shadow group-hover:shadow-xl">
             <?php if ($p['image']): ?>
               <img src="<?= esc_url($p['image']) ?>" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
             <?php endif; ?>
@@ -408,9 +421,13 @@ if (empty($project_cards)) {
         'class'     => 'shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
         'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
       ]); ?>
-      <a href="tel:<?= esc_attr(preg_replace('/[^\d+]/', '', $phone)) ?>" class="text-sm font-semibold tracking-wide text-white underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white">
-        <?= esc_html($phone) ?>
-      </a>
+      <?php Components::button([
+        'url'   => 'tel:' . preg_replace('/[^\d+]/', '', $phone),
+        'label' => $phone,
+        'base'  => 'inline-flex font-semibold transition-colors duration-300',
+        'size'  => 'clean',
+        'class' => 'text-sm tracking-wide text-white underline decoration-white/40 underline-offset-8 hover:decoration-white',
+      ]); ?>
     </div>
   </div>
 </section>

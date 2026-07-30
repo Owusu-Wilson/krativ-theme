@@ -50,7 +50,7 @@
         <div class="lg:col-span-2">
           <a href="<?= esc_url(home_url('/')) ?>" class="mb-6 flex items-center gap-2.5">
             <?php if (has_custom_logo()): ?>
-              <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-10 w-auto brightness-0 invert', 'loading' => 'lazy', 'alt' => get_bloginfo('name'), 'style' => 'height:2.5rem;width:auto']) ?>
+              <?= wp_get_attachment_image(get_theme_mod('custom_logo'), 'full', false, ['class' => 'max-h-16 w-auto brightness-0 invert', 'loading' => 'lazy', 'alt' => get_bloginfo('name'), 'style' => 'height:4rem;width:auto']) ?>
             <?php else: ?>
               <span class="grid h-9 w-9 place-items-center rounded-xl gradient-bg text-sm font-bold text-white">T</span>
               <span class="text-2xl font-bold"><?php bloginfo('name'); ?><span class="text-accent-cyan">.</span></span>
@@ -61,12 +61,20 @@
             <?php foreach ($render_socials as $social):
               $net = strtolower($social['network'] ?? '');
               if (empty($social['url']) || empty($social_paths[$net])) continue; ?>
-              <a href="<?= esc_url($social['url']); ?>"
-                 aria-label="<?= esc_attr(ucfirst($net)); ?>"
-                 class="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-accent-cyan hover:bg-accent-cyan"
-                 <?= $social['url'] !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '' ?>>
-                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="<?= esc_attr($social_paths[$net]); ?>" /></svg>
-              </a>
+              <?php
+              $social_attrs = ['aria-label' => ucfirst($net)];
+              if ($social['url'] !== '#') {
+                $social_attrs['target'] = '_blank';
+                $social_attrs['rel'] = 'noopener noreferrer';
+              }
+              \Krativ\Helpers\Components::button([
+                'url'     => $social['url'],
+                'base'    => 'grid place-items-center transition-colors duration-300',
+                'size'    => 'clean',
+                'class'   => 'h-10 w-10 rounded-full border border-white/20 text-white hover:border-accent-cyan hover:bg-accent-cyan',
+                'content' => '<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="' . esc_attr($social_paths[$net]) . '" /></svg>',
+                'attrs'   => $social_attrs,
+              ]); ?>
             <?php endforeach; ?>
           </div>
 
@@ -76,10 +84,14 @@
             <input type="hidden" name="action" value="krativ_newsletter" />
             <input type="email" name="email" required placeholder="<?php esc_attr_e('Enter Your Email', 'krativ'); ?>"
                    class="flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:border-accent-cyan focus:outline-none" />
-            <button type="submit" aria-label="<?php esc_attr_e('Subscribe', 'krativ'); ?>"
-                    class="gradient-btn grid h-12 w-12 flex-shrink-0 place-items-center rounded-full text-white">
-              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-            </button>
+            <?php \Krativ\Helpers\Components::button([
+              'url' => '#',
+              'base' => 'grid place-items-center transition-colors duration-300',
+              'size' => 'clean',
+              'class' => 'gradient-btn h-12 w-12 flex-shrink-0 rounded-full text-white',
+              'content' => '<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>',
+              'attrs' => ['aria-label' => __('Subscribe', 'krativ')],
+            ]); ?>
           </form>
         </div>
 

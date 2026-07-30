@@ -59,7 +59,7 @@ class PrimaryMenuWalker extends \Walker_Nav_Menu
             // Top-level item — relative so the dropdown panel anchors to it
             $output .= '<li class="relative group/item flex items-stretch">';
 
-            $link_class  = 'flex items-center gap-1.5 py-2 text-sm font-medium transition-colors duration-150 ';
+            $link_class  = 'flex items-center gap-1.5 py-2 text-base font-medium transition-colors duration-150 ';
             $link_class .= $is_current
                 ? 'text-accent'
                 : 'text-primary-dark hover:text-accent';

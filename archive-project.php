@@ -2,6 +2,8 @@
 /**
  * Projects archive (project CPT, at /projects). Grid of project cards.
  */
+use Krativ\Helpers\Components;
+
 get_header();
 
 get_template_part('template-parts/page-hero', null, [
@@ -21,16 +23,23 @@ get_template_part('template-parts/page-hero', null, [
       : [];
     if (is_array($categories) && !empty($categories)): ?>
       <div class="mb-12 flex flex-wrap gap-3" data-aos="fade-up">
-        <a href="<?= esc_url(get_post_type_archive_link('project')); ?>"
-           class="rounded-full border px-5 py-2 text-sm font-medium transition-colors <?= !is_tax() ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:border-accent hover:text-accent' ?>">
-          <?php _e('All', 'krativ'); ?>
-        </a>
-        <?php foreach ($categories as $cat): ?>
-          <a href="<?= esc_url(get_term_link($cat)); ?>"
-             class="rounded-full border px-5 py-2 text-sm font-medium transition-colors <?= is_tax('project-category', $cat->slug) ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:border-accent hover:text-accent' ?>">
-            <?= esc_html($cat->name); ?>
-          </a>
-        <?php endforeach; ?>
+        <?php
+        $all_active = !is_tax();
+        Components::button([
+          'url'   => get_post_type_archive_link('project'),
+          'label' => __('All', 'krativ'),
+          'size'  => 'sm',
+          'class' => $all_active ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:border-accent hover:text-accent',
+        ]);
+        foreach ($categories as $cat):
+          $cat_active = is_tax('project-category', $cat->slug);
+          Components::button([
+            'url'   => get_term_link($cat),
+            'label' => $cat->name,
+            'size'  => 'sm',
+            'class' => $cat_active ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:border-accent hover:text-accent',
+          ]);
+        endforeach; ?>
       </div>
     <?php endif; ?>
 

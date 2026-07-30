@@ -68,7 +68,7 @@ if ($menu_id) {
         <?php
         echo wp_nav_menu(array_merge($menu_args_base, [
             'container'   => false,
-            'menu_class'  => 'flex items-center gap-6 lg:gap-8 font-medium text-slate-700',
+            'menu_class'  => 'flex items-center gap-6 lg:gap-8  font-medium text-slate-700',
             'items_wrap'  => '<ul id="%1$s" class="%2$s">%3$s</ul>',
             'depth'       => 3,
             'walker'      => new \Krativ\Walkers\PrimaryMenuWalker(),

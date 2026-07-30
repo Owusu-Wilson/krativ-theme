@@ -275,12 +275,22 @@ get_template_part('template-parts/page-hero', null, [
       
       <!-- Carousel Controls -->
       <div class="flex items-center gap-3">
-        <button type="button" class="testimonial-prev w-12 h-12 rounded-full border-2 border-line flex items-center justify-center text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 disabled:opacity-30" aria-label="<?php _e('Previous testimonial', 'krativ'); ?>">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <button type="button" class="testimonial-next w-12 h-12 rounded-full border-2 border-line flex items-center justify-center text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 disabled:opacity-30" aria-label="<?php _e('Next testimonial', 'krativ'); ?>">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </button>
+        <?php \Krativ\Helpers\Components::button([
+          'tag'     => 'button',
+          'base'    => 'flex items-center justify-center transition-all duration-300 disabled:opacity-30',
+          'size'    => 'clean',
+          'class'   => 'testimonial-prev w-12 h-12 rounded-full border-2 border-line text-muted hover:border-accent hover:text-accent hover:bg-accent/5',
+          'content' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>',
+          'attrs'   => ['aria-label' => __('Previous testimonial', 'krativ')],
+        ]); ?>
+        <?php \Krativ\Helpers\Components::button([
+          'tag'     => 'button',
+          'base'    => 'flex items-center justify-center transition-all duration-300 disabled:opacity-30',
+          'size'    => 'clean',
+          'class'   => 'testimonial-next w-12 h-12 rounded-full border-2 border-line text-muted hover:border-accent hover:text-accent hover:bg-accent/5',
+          'content' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>',
+          'attrs'   => ['aria-label' => __('Next testimonial', 'krativ')],
+        ]); ?>
       </div>
     </div>
 

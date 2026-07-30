@@ -20,16 +20,23 @@ get_header();
   $categories = get_terms(['taxonomy' => 'project-category', 'hide_empty' => true]);
   if (!empty($categories)): ?>
     <div class="mb-12 flex flex-wrap gap-3">
-      <a href="<?= esc_url(get_post_type_archive_link('project')); ?>"
-         class="rounded-full border border-brand-medium-gray px-5 py-2 text-sm font-medium transition-all hover:border-brand-navy hover:text-brand-navy <?= !is_tax() ? 'bg-brand-navy text-white border-brand-navy' : 'text-brand-charcoal/60' ?>">
-        <?php _e('All', 'krativ'); ?>
-      </a>
-      <?php foreach ($categories as $cat): ?>
-        <a href="<?= get_term_link($cat); ?>"
-           class="rounded-full border border-brand-medium-gray px-5 py-2 text-sm font-medium transition-all hover:border-brand-navy hover:text-brand-navy <?= is_tax('project-category', $cat->slug) ? 'bg-brand-navy text-white border-brand-navy' : 'text-brand-charcoal/60' ?>">
-          <?= esc_html($cat->name); ?>
-        </a>
-      <?php endforeach; ?>
+      <?php
+      $all_active = !is_tax();
+      \Krativ\Helpers\Components::button([
+        'url'   => get_post_type_archive_link('project'),
+        'label' => __('All', 'krativ'),
+        'size'  => 'sm',
+        'class' => $all_active ? 'bg-brand-navy text-white border-brand-navy' : 'text-brand-charcoal/60 border-brand-medium-gray hover:border-brand-navy hover:text-brand-navy',
+      ]);
+      foreach ($categories as $cat):
+        $cat_active = is_tax('project-category', $cat->slug);
+        \Krativ\Helpers\Components::button([
+          'url'   => get_term_link($cat),
+          'label' => $cat->name,
+          'size'  => 'sm',
+          'class' => $cat_active ? 'bg-brand-navy text-white border-brand-navy' : 'text-brand-charcoal/60 border-brand-medium-gray hover:border-brand-navy hover:text-brand-navy',
+        ]);
+      endforeach; ?>
     </div>
   <?php endif; ?>
 

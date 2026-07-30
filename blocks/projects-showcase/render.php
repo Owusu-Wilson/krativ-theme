@@ -39,15 +39,23 @@ $categories = $show_filter ? get_terms(['taxonomy' => 'project-category', 'hide_
         </div>
         <?php if (!empty($categories)): ?>
           <div class="flex flex-wrap gap-2">
-            <button class="rounded-full border border-brand-medium-gray px-5 py-2 text-sm font-medium text-brand-charcoal/60 transition-all hover:border-brand-navy hover:text-brand-navy"
-                    data-filter="*">
-              <?php _e('All', 'krativ'); ?>
-            </button>
+            <?php \Krativ\Helpers\Components::button([
+              'tag'     => 'button',
+              'label'   => __('All', 'krativ'),
+              'base'    => 'inline-flex items-center justify-center rounded-full font-medium transition-all',
+              'size'    => 'clean',
+              'class'   => 'px-5 py-2 text-sm border border-brand-medium-gray text-brand-charcoal/60 hover:border-brand-navy hover:text-brand-navy',
+              'attrs'   => ['data-filter' => '*'],
+            ]); ?>
             <?php foreach ($categories as $cat): ?>
-              <button class="rounded-full border border-brand-medium-gray px-5 py-2 text-sm font-medium text-brand-charcoal/60 transition-all hover:border-brand-navy hover:text-brand-navy"
-                      data-filter="<?= esc_attr($cat->slug) ?>">
-                <?= esc_html($cat->name) ?>
-              </button>
+              <?php \Krativ\Helpers\Components::button([
+                'tag'     => 'button',
+                'label'   => $cat->name,
+                'base'    => 'inline-flex items-center justify-center rounded-full font-medium transition-all',
+                'size'    => 'clean',
+                'class'   => 'px-5 py-2 text-sm border border-brand-medium-gray text-brand-charcoal/60 hover:border-brand-navy hover:text-brand-navy',
+                'attrs'   => ['data-filter' => esc_attr($cat->slug)],
+              ]); ?>
             <?php endforeach; ?>
           </div>
         <?php endif; ?>

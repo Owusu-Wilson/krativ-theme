@@ -22,11 +22,14 @@ while (have_posts()): the_post();
       <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/85 to-navy/50"></div>
 
       <div class="relative z-10 mx-auto max-w-container-wide px-5 pb-16 pt-28 md:px-8 md:pb-20 md:pt-36">
-        <a href="<?= esc_url(get_post_type_archive_link('project')) ?>"
-           class="inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white">
-          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
-          <?php _e('All Projects', 'krativ'); ?>
-        </a>
+        <?php \Krativ\Helpers\Components::button([
+          'url'   => get_post_type_archive_link('project'),
+          'label' => __('All Projects', 'krativ'),
+          'base'  => 'inline-flex items-center gap-2 font-medium transition-colors duration-300',
+          'size'  => 'clean',
+          'class' => 'text-sm text-white/80 hover:text-white',
+          'icon'  => 'arrow-left',
+        ]); ?>
         <h1 class="mt-6 max-w-3xl text-4xl font-bold leading-tight md:text-6xl"><?php the_title(); ?></h1>
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-white/80">
           <?php if ($project_type): ?><span class="font-medium"><?= esc_html($project_type) ?></span><?php endif; ?>
@@ -70,10 +73,14 @@ while (have_posts()): the_post();
                      @click="open = false" @keydown.escape.window="open = false"
                      class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4">
                   <img :src="src" alt="" class="max-h-[90vh] max-w-full rounded-lg object-contain" @click.stop />
-                  <button type="button" @click="open = false" aria-label="<?php esc_attr_e('Close', 'krativ'); ?>"
-                          class="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
-                  </button>
+                  <?php \Krativ\Helpers\Components::button([
+                    'url' => '#',
+                    'base' => 'grid place-items-center transition-colors duration-300',
+                    'size' => 'clean',
+                    'class' => 'absolute right-5 top-5 h-11 w-11 rounded-full bg-white/15 text-white hover:bg-white/25',
+                    'content' => '<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>',
+                    'attrs' => ['@click' => 'open = false', 'aria-label' => __('Close', 'krativ')],
+                  ]); ?>
                 </div>
               </div>
             <?php endif; ?>

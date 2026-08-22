@@ -553,6 +553,65 @@
             "return_format": "url"
         },
         {
+            "key": "field_footer_tab",
+            "label": "Footer",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_footer_msg",
+            "label": "",
+            "name": "",
+            "type": "message",
+            "message": "Control the footer columns section by section. Quick Links and Services are fully editable — leave a repeater empty to fall back to the default links (Quick Links) or the Service CPT (Services). Services are rendered in 2 columns (max 8 shown, 4 per column).",
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_footer_quick_links",
+            "label": "Quick Links",
+            "name": "footer_quick_links",
+            "type": "repeater",
+            "instructions": "Links shown under Quick Link. Leave empty to use the default Home / About / Services / Projects / Blog list.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add Quick Link",
+            "sub_fields": [
+                {
+                    "key": "field_footer_ql_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Pick a page or enter a custom URL. Title is the label.",
+                    "required": 1,
+                    "return_format": "array",
+                    "parent_repeater": "field_footer_quick_links"
+                }
+            ]
+        },
+        {
+            "key": "field_footer_services_links",
+            "label": "Services Links",
+            "name": "footer_services_links",
+            "type": "repeater",
+            "instructions": "Links shown under Services. Leave empty to auto-populate from the Service CPT (ordered by menu_order). Shown in 2 columns, 4 per column.",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add Service Link",
+            "sub_fields": [
+                {
+                    "key": "field_footer_sl_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "instructions": "Link to a service page or any URL. Title is the label.",
+                    "required": 1,
+                    "return_format": "array",
+                    "parent_repeater": "field_footer_services_links"
+                }
+            ]
+        },
+        {
             "key": "field_design_tab",
             "label": "Design",
             "name": "",
@@ -626,6 +685,7 @@
                 "dm-sans": "DM Sans",
                 "poppins": "Poppins",
                 "space-grotesk": "Space Grotesk",
+                "geist": "Geist",
                 "system": "System default"
             },
             "default_value": "plus-jakarta",
@@ -645,6 +705,7 @@
                 "dm-sans": "DM Sans",
                 "poppins": "Poppins",
                 "space-grotesk": "Space Grotesk",
+                "geist": "Geist",
                 "system": "System default"
             },
             "default_value": "plus-jakarta",

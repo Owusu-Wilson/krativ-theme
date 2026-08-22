@@ -6,36 +6,75 @@
   $phone   = get_field('phone', 'option') ?: '+233 545 095 099';
   $socials = get_field('social_links', 'option');
 
-  $quick_links = [
-    ['Home', home_url('/')],
-    ['About Us', home_url('/about')],
-    ['Services', home_url('/services')],
-    ['Projects', home_url('/projects')],
-    ['Blog', home_url('/blog')],
-  ];
-  $service_links = [];
-  $service_query = new WP_Query([
-    'post_type'      => 'service',
-    'posts_per_page' => -1,
-    'post_status'    => 'publish',
-    'orderby'        => 'menu_order title',
-    'order'          => 'ASC',
-    'no_found_rows'  => true,
-  ]);
-  if ($service_query->have_posts()) {
-    while ($service_query->have_posts()) {
-      $service_query->the_post();
-      $service_links[] = [
-        'label' => get_the_title(),
-        'url'   => get_permalink(),
-      ];
+  // Quick Links — editable per section via Theme Settings → Footer.
+  $quick_links = [];
+  $ql_raw = function_exists('get_field') ? get_field('footer_quick_links', 'option') : null;
+  if (is_array($ql_raw) && !empty($ql_raw)) {
+    foreach ($ql_raw as $row) {
+      $link = $row['link'] ?? null;
+      if (is_array($link) && !empty($link['url'])) {
+        $quick_links[] = [
+          $link['title'] ?: __('Untitled', 'krativ'),
+          $link['url'],
+          $link['target'] ?? '',
+        ];
+      }
     }
-    wp_reset_postdata();
+  }
+  if (empty($quick_links)) {
+    $quick_links = [
+      ['Home', home_url('/'), ''],
+      ['About Us', home_url('/about'), ''],
+      ['Services', home_url('/services'), ''],
+      ['Projects', home_url('/projects'), ''],
+      
+    ];
+  }
+
+  // Services — editable per section via Theme Settings → Footer. Falls back to CPT.
+  $service_links = [];
+  $sl_raw = function_exists('get_field') ? get_field('footer_services_links', 'option') : null;
+  if (is_array($sl_raw) && !empty($sl_raw)) {
+    foreach ($sl_raw as $row) {
+      $link = $row['link'] ?? null;
+      if (is_array($link) && !empty($link['url'])) {
+        $service_links[] = [
+          'label'  => $link['title'] ?: __('Untitled', 'krativ'),
+          'url'    => $link['url'],
+          'target' => $link['target'] ?? '',
+        ];
+      }
+    }
+  }
+  if (empty($service_links)) {
+    $service_query = new WP_Query([
+      'post_type'      => 'service',
+      'posts_per_page' => 8,
+      'post_status'    => 'publish',
+      'orderby'        => 'menu_order title',
+      'order'          => 'ASC',
+      'no_found_rows'  => true,
+    ]);
+    if ($service_query->have_posts()) {
+      while ($service_query->have_posts()) {
+        $service_query->the_post();
+        $service_links[] = [
+          'label'  => get_the_title(),
+          'url'    => get_permalink(),
+          'target' => '',
+        ];
+      }
+      wp_reset_postdata();
+    }
   }
   if (empty($service_links)) {
     // Synced with front-page / archive fallback via single source of truth.
-    $service_links = \Krativ\Helpers\Services::forFooterFallback();
+    $service_links = array_map(function ($item) {
+      return ['label' => $item['label'], 'url' => $item['url'], 'target' => ''];
+    }, \Krativ\Helpers\Services::forFooterFallback());
   }
+  // Enforce 2-column limit: max 8 services (4 per column).
+  $service_links = array_slice($service_links, 0, 8);
 
   // Brand icon paths keyed by network.
   $social_paths = [
@@ -66,7 +105,7 @@
 
     <div class="relative z-10">
     <div class="mx-auto max-w-container-wide px-5 py-12 md:px-8 md:py-16">
-      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-6">
 
         <!-- Logo, socials & newsletter -->
         <div class="lg:col-span-2">
@@ -111,18 +150,24 @@
         <div>
           <h3 class="mb-6 font-bold text-white"><?php _e('Quick Link', 'krativ'); ?></h3>
           <ul class="space-y-3 text-sm">
-            <?php foreach ($quick_links as [$label, $url]): ?>
-              <li><a href="<?= esc_url($url) ?>" class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html($label) ?></a></li>
+            <?php foreach ($quick_links as $ql):
+              [$label, $url, $target] = array_pad($ql, 3, '');
+              $ql_attrs = $target === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : '';
+            ?>
+              <li><a href="<?= esc_url($url) ?>"<?= $ql_attrs ?> class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html($label) ?></a></li>
             <?php endforeach; ?>
           </ul>
         </div>
 
-        <!-- Services -->
-        <div>
+        <!-- Services — 2 columns (max 8, 4 per column) -->
+        <div class="lg:col-span-2">
           <h3 class="mb-6 font-bold text-white"><?php _e('Services', 'krativ'); ?></h3>
-          <ul class="space-y-3 text-sm">
-            <?php foreach ($service_links as $item): ?>
-              <li><a href="<?= esc_url($item['url']) ?>" class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html($item['label']) ?></a></li>
+          <ul class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+            <?php foreach ($service_links as $item):
+              $s_target = $item['target'] ?? '';
+              $s_attrs = $s_target === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : '';
+            ?>
+              <li><a href="<?= esc_url($item['url']) ?>"<?= $s_attrs ?> class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html($item['label']) ?></a></li>
             <?php endforeach; ?>
           </ul>
         </div>

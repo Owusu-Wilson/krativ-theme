@@ -17,6 +17,10 @@ window.Alpine = Alpine
 Alpine.data('counter', (raw) => ({
   display: String(raw),
   run() {
+    // Respect reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     const match = String(raw).match(/^([\d,]+)(.*)$/)
     if (!match) return
     const target = parseInt(match[1].replace(/,/g, ''), 10)

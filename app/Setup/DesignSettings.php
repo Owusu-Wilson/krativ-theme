@@ -19,6 +19,7 @@ class DesignSettings
         'dm-sans'      => "'DM Sans', ui-sans-serif, system-ui, sans-serif",
         'poppins'      => "'Poppins', ui-sans-serif, system-ui, sans-serif",
         'space-grotesk'=> "'Space Grotesk', ui-sans-serif, system-ui, sans-serif",
+        'geist'        => "'Geist', ui-sans-serif, system-ui, sans-serif",
         'system'       => "ui-sans-serif, system-ui, sans-serif",
     ];
 
@@ -28,6 +29,7 @@ class DesignSettings
         'dm-sans'      => 'DM Sans',
         'poppins'      => 'Poppins',
         'space-grotesk'=> 'Space Grotesk',
+        'geist'        => 'Geist',
     ];
 
     public static function output(): void

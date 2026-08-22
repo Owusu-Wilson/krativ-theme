@@ -22,6 +22,7 @@ class ThemeServiceProvider
         add_action('init', [$instance, 'registerBlocks']);
         add_filter('request', [$instance, 'disambiguateProjectCategory']);
         add_action('acf/init', [$instance, 'registerOptionsPages']);
+        add_action('wp_head', [DesignSettings::class, 'output'], 50);
 
         add_filter('block_categories_all', [$instance, 'registerBlockCategory'], 10, 2);
 

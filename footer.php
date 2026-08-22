@@ -1,4 +1,4 @@
-  </main>
+</main>
 
   <?php
   $address = get_field('address', 'option') ?: __('Accra, Ghana', 'krativ');
@@ -13,13 +13,34 @@
     ['Projects', home_url('/projects')],
     ['Blog', home_url('/blog')],
   ];
-  $service_links = [
-    __('Light Gauge Steel Structures', 'krativ'),
-    __('Roofing & Waterproofing', 'krativ'),
-    __('Force Ceiling Systems', 'krativ'),
-    __('Design Consultancy', 'krativ'),
-    __('Cost Management & QS', 'krativ'),
-  ];
+  $service_links = [];
+  $service_query = new WP_Query([
+    'post_type'      => 'service',
+    'posts_per_page' => -1,
+    'post_status'    => 'publish',
+    'orderby'        => 'menu_order title',
+    'order'          => 'ASC',
+    'no_found_rows'  => true,
+  ]);
+  if ($service_query->have_posts()) {
+    while ($service_query->have_posts()) {
+      $service_query->the_post();
+      $service_links[] = [
+        'label' => get_the_title(),
+        'url'   => get_permalink(),
+      ];
+    }
+    wp_reset_postdata();
+  }
+  if (empty($service_links)) {
+    $service_links = [
+      ['label' => __('Light Gauge Steel Structures', 'krativ'), 'url' => home_url('/services')],
+      ['label' => __('Roofing & Waterproofing', 'krativ'), 'url' => home_url('/services')],
+      ['label' => __('Force Ceiling Systems', 'krativ'), 'url' => home_url('/services')],
+      ['label' => __('Design Consultancy', 'krativ'), 'url' => home_url('/services')],
+      ['label' => __('Cost Management & QS', 'krativ'), 'url' => home_url('/services')],
+    ];
+  }
 
   // Brand icon paths keyed by network.
   $social_paths = [
@@ -28,8 +49,11 @@
     'x'         => 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
     'twitter'   => 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
     'linkedin'  => 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+    'youtube'   => 'M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+    'whatsapp'  => 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-1.102-.982-1.846-2.194-2.062-2.564-.216-.37-.023-.57.163-.754.164-.165.371-.428.556-.642.185-.214.247-.36.37-.601.124-.24.062-.452-.031-.636-.094-.184-.67-1.618-.918-2.216-.242-.582-.487-.502-.67-.511-.173-.008-.371-.01-.57-.01-.199 0-.521.074-.794.372-.273.297-1.045 1.02-1.045 2.49s1.07 2.888 1.22 3.088c.149.2 2.11 3.22 5.11 4.52.714.31 1.27.495 1.704.634.714.226 1.363.194 1.875.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.273-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z',
+    'default'   => 'M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z',
   ];
-  $render_socials = !empty($socials) ? $socials : [
+  $render_socials = is_array($socials) && !empty($socials) ? $socials : [
     ['network' => 'facebook', 'url' => '#'],
     ['network' => 'instagram', 'url' => '#'],
     ['network' => 'x', 'url' => '#'],
@@ -37,13 +61,16 @@
   ];
   ?>
 
-  <footer id="colophon" class="relative overflow-hidden bg-primary-navy text-white">
+  <footer id="colophon" class="relative overflow-hidden text-white">
+    <!-- Background image with dark overlay -->
     <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80" alt=""
          class="absolute inset-0 h-full w-full object-cover opacity-10" loading="lazy" />
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-navy via-primary-navy/95 to-primary-navy/90"></div>
+    
+    <!-- Gradient overlay - vibrant gradient from navy to teal/cyan -->
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-navy via-[#1a365d] to-[#0d9488]"></div>
 
     <div class="relative z-10">
-    <div class="mx-auto max-w-container-wide px-5 py-16 md:px-8">
+    <div class="mx-auto max-w-container-wide px-5 py-12 md:px-8 md:py-16">
       <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
 
         <!-- Logo, socials & newsletter -->
@@ -57,10 +84,15 @@
             <?php endif; ?>
           </a>
 
+          <p class="mb-6 max-w-sm text-sm leading-relaxed text-white/80">
+            <?php _e('Engineering and construction company delivering smart, reliable, and elegant building solutions since 2015.', 'krativ'); ?>
+          </p>
+
           <div class="mb-8 flex gap-3">
             <?php foreach ($render_socials as $social):
               $net = strtolower($social['network'] ?? '');
-              if (empty($social['url']) || empty($social_paths[$net])) continue; ?>
+              if (empty($social['url'])) continue;
+              $icon_path = $social_paths[$net] ?? $social_paths['default']; ?>
               <?php
               $social_attrs = ['aria-label' => ucfirst($net)];
               if ($social['url'] !== '#') {
@@ -71,57 +103,42 @@
                 'url'     => $social['url'],
                 'base'    => 'grid place-items-center transition-colors duration-300',
                 'size'    => 'clean',
-                'class'   => 'h-10 w-10 rounded-full border border-white/20 text-white hover:border-accent-cyan hover:bg-accent-cyan',
-                'content' => '<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="' . esc_attr($social_paths[$net]) . '" /></svg>',
+                'class'   => 'h-10 w-10 rounded-full border border-white/30 text-white hover:border-white hover:bg-white/20',
+                'content' => '<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="' . esc_attr($icon_path) . '" /></svg>',
                 'attrs'   => $social_attrs,
               ]); ?>
             <?php endforeach; ?>
           </div>
 
-          <h3 class="mb-4 font-bold"><?php _e('Subscribe to our newsletter', 'krativ'); ?></h3>
-          <p class="mb-4 max-w-sm text-sm text-white/60"><?php _e('Get updates on our latest projects, systems, and building solutions.', 'krativ'); ?></p>
-          <form action="<?= esc_url(admin_url('admin-post.php')) ?>" method="post" class="flex max-w-sm gap-2">
-            <input type="hidden" name="action" value="krativ_newsletter" />
-            <input type="email" name="email" required placeholder="<?php esc_attr_e('Enter Your Email', 'krativ'); ?>"
-                   class="flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/40 focus:border-accent-cyan focus:outline-none" />
-            <?php \Krativ\Helpers\Components::button([
-              'url' => '#',
-              'base' => 'grid place-items-center transition-colors duration-300',
-              'size' => 'clean',
-              'class' => 'gradient-btn h-12 w-12 flex-shrink-0 rounded-full text-white',
-              'content' => '<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>',
-              'attrs' => ['aria-label' => __('Subscribe', 'krativ')],
-            ]); ?>
-          </form>
         </div>
 
         <!-- Quick Link -->
         <div>
-          <h3 class="mb-6 font-bold"><?php _e('Quick Link', 'krativ'); ?></h3>
+          <h3 class="mb-6 font-bold text-white"><?php _e('Quick Link', 'krativ'); ?></h3>
           <ul class="space-y-3 text-sm">
             <?php foreach ($quick_links as [$label, $url]): ?>
-              <li><a href="<?= esc_url($url) ?>" class="text-white/60 transition-colors hover:text-accent-cyan"><?= esc_html($label) ?></a></li>
+              <li><a href="<?= esc_url($url) ?>" class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html($label) ?></a></li>
             <?php endforeach; ?>
           </ul>
         </div>
 
         <!-- Services -->
         <div>
-          <h3 class="mb-6 font-bold"><?php _e('Services', 'krativ'); ?></h3>
+          <h3 class="mb-6 font-bold text-white"><?php _e('Services', 'krativ'); ?></h3>
           <ul class="space-y-3 text-sm">
             <?php foreach ($service_links as $item): ?>
-              <li><a href="<?= esc_url(home_url('/services')) ?>" class="text-white/60 transition-colors hover:text-accent-cyan"><?= esc_html($item) ?></a></li>
+              <li><a href="<?= esc_url($item['url']) ?>" class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html($item['label']) ?></a></li>
             <?php endforeach; ?>
           </ul>
         </div>
 
         <!-- Contact -->
         <div>
-          <h3 class="mb-6 font-bold"><?php _e('Contact', 'krativ'); ?></h3>
+          <h3 class="mb-6 font-bold text-white"><?php _e('Contact', 'krativ'); ?></h3>
           <ul class="space-y-3 text-sm">
-            <li><a href="tel:<?= esc_attr(preg_replace('/[^\d+]/', '', $phone)) ?>" class="text-white/60 transition-colors hover:text-accent-cyan"><?= esc_html($phone) ?></a></li>
-            <li><a href="mailto:<?= esc_attr(antispambot($email)) ?>" class="text-white/60 transition-colors hover:text-accent-cyan"><?= esc_html(antispambot($email)) ?></a></li>
-            <li><span class="text-white/60"><?= wp_kses_post($address) ?></span></li>
+            <li><a href="tel:<?= esc_attr(preg_replace('/[^\d+]/', '', $phone)) ?>" class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html($phone) ?></a></li>
+            <li><a href="mailto:<?= esc_attr(antispambot($email)) ?>" class="text-white/70 transition-colors hover:text-white hover:underline"><?= esc_html(antispambot($email)) ?></a></li>
+            <li><span class="text-white/70"><?= wp_kses_post($address) ?></span></li>
           </ul>
         </div>
 

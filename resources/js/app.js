@@ -10,25 +10,27 @@ window.Alpine = Alpine
 
 /**
  * Count-up component for stat numbers.
- * Accepts strings like "13+", "100%", "6", or non-numeric like "Nationwide"
- * (non-numeric values are shown unchanged). Runs once when scrolled into view.
+ * Accepts strings like "13+", "100%", "24,600m²+", "6", or non-numeric
+ * like "Nationwide" (non-numeric values are shown unchanged).
+ * Runs once when scrolled into view.
  */
 Alpine.data('counter', (raw) => ({
   display: String(raw),
   run() {
-    const match = String(raw).match(/^(\d+)(.*)$/)
+    const match = String(raw).match(/^([\d,]+)(.*)$/)
     if (!match) return
-    const target = parseInt(match[1], 10)
+    const target = parseInt(match[1].replace(/,/g, ''), 10)
     const suffix = match[2]
+    const format = (n) => n.toLocaleString('en-US') + suffix
     const duration = 1600
     const start = performance.now()
-    this.display = '0' + suffix
+    this.display = format(0)
     const tick = (now) => {
       const p = Math.min((now - start) / duration, 1)
       const eased = 1 - Math.pow(1 - p, 4)
-      this.display = Math.floor(eased * target) + suffix
+      this.display = format(Math.floor(eased * target))
       if (p < 1) requestAnimationFrame(tick)
-      else this.display = target + suffix
+      else this.display = format(target)
     }
     requestAnimationFrame(tick)
   },

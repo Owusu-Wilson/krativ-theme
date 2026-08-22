@@ -167,7 +167,7 @@ while (have_posts()): the_post();
                     ?>
                       <div class="group relative overflow-hidden bg-accent <?= esc_attr($span_class) ?>">
                         <?= wp_get_attachment_image($img_id, 'large', false, [
-                          'class'   => 'h-72 w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:opacity-90',
+                          'class'   => 'h-56 w-full object-cover transition-all duration-700 group-hover:scale-105 group-hover:opacity-90 md:h-72',
                           'loading' => $index < 3 ? 'eager' : 'lazy'
                         ]) ?>
                         <div class="absolute inset-0 bg-accent/0 transition-colors duration-500 group-hover:bg-accent/20"></div>
@@ -303,7 +303,7 @@ while (have_posts()): the_post();
                   <div class="flex items-center justify-center bg-paper border border-line">
                     <img :src="src" 
                          :alt="'Building plan ' + (current * 2 + i + 1)"
-                         class="h-auto max-h-[520px] w-full object-contain p-2" 
+                         class="h-auto max-h-[300px] w-full object-contain p-2 md:max-h-[520px]" 
                          loading="lazy" />
                   </div>
                   <div class="mt-3 flex items-center justify-between">

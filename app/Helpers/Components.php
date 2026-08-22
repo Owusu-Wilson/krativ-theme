@@ -51,11 +51,15 @@ class Components
     $is_link  = !empty($url) && $url !== '#';
     $tag      = $a['tag'] ?? ($is_link ? 'a' : 'button');
 
-    $base     = $a['base'] ?? 'inline-flex items-center gap-2 rounded-full font-semibold transition-all duration-300';
+    $base     = $a['base'] ?? 'inline-flex items-center gap-2 rounded-sm font-semibold transition-all duration-300';
 
     $size_class   = self::$sizes[$size] ?? self::$sizes['md'];
     $variant_class = self::$variants[$variant] ?? '';
-    $all_classes  = trim("$base $size_class $variant_class $class");
+    // .teg-btn hooks into --teg-btn-radius (Theme Settings → Design) so the
+    // roundness level controls every standard button. Icon/'clean' buttons keep
+    // their own circular styling.
+    $radius_class = in_array($size, ['sm', 'md', 'lg'], true) ? ' teg-btn' : '';
+    $all_classes  = trim("$base $size_class $variant_class$radius_class $class");
 
     if ($content !== null) {
       $inner = $content;

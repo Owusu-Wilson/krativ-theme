@@ -1,0 +1,707 @@
+{
+    "key": "group_site_settings",
+    "title": "Site Settings",
+    "fields": [
+        {
+            "key": "field_site_settings_tab_0",
+            "label": "General",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_site_address",
+            "label": "Address",
+            "name": "address",
+            "type": "textarea",
+            "instructions": "Physical address. Line breaks are preserved.",
+            "required": 0,
+            "rows": 3,
+            "new_lines": "br"
+        },
+        {
+            "key": "field_site_phone",
+            "label": "Phone",
+            "name": "phone",
+            "type": "text",
+            "required": 0,
+            "placeholder": "+233 000 000 000"
+        },
+        {
+            "key": "field_site_email",
+            "label": "Email",
+            "name": "email",
+            "type": "email",
+            "required": 0,
+            "placeholder": "info@example.com"
+        },
+        {
+            "key": "field_site_phone_secondary",
+            "label": "Secondary Phone",
+            "name": "phone_secondary",
+            "type": "text",
+            "required": 0,
+            "placeholder": "+233 000 000 001"
+        },
+        {
+            "key": "field_site_map_embed",
+            "label": "Map Embed",
+            "name": "map_embed",
+            "type": "textarea",
+            "instructions": "Optional Google Maps iframe/embed code.",
+            "required": 0,
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_site_settings_tab_1",
+            "label": "Hero",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_hero_image",
+            "label": "Hero Background Image",
+            "name": "hero_image",
+            "type": "image",
+            "instructions": "Upload the background image for the homepage hero section. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_hero_frame_1",
+            "label": "Hero Frame Image 1",
+            "name": "hero_frame_1",
+            "type": "image",
+            "instructions": "First structural frame image for the hero slider. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_hero_frame_2",
+            "label": "Hero Frame Image 2",
+            "name": "hero_frame_2",
+            "type": "image",
+            "instructions": "Second structural frame image for the hero slider. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_hero_frame_3",
+            "label": "Hero Frame Image 3",
+            "name": "hero_frame_3",
+            "type": "image",
+            "instructions": "Third structural frame image for the hero slider. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_site_settings_tab_2",
+            "label": "Standards & Compliance",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_standards_heading",
+            "label": "Section Heading",
+            "name": "standards_heading",
+            "type": "text",
+            "required": 0,
+            "default_value": "Designed to recognised standards"
+        },
+        {
+            "key": "field_standards_description",
+            "label": "Section Description",
+            "name": "standards_description",
+            "type": "textarea",
+            "required": 0,
+            "rows": 3,
+            "default_value": "We design our structures in accordance with Ghana Standards Authority specifications and international cold-formed steel standards."
+        },
+        {
+            "key": "field_standards_list",
+            "label": "Standards",
+            "name": "standards",
+            "type": "repeater",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add Standard",
+            "sub_fields": [
+                {
+                    "key": "field_standard_logo",
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "required": 1,
+                    "return_format": "url",
+                    "library": "all",
+                    "mime_types": "svg,png,jpg,jpeg,webp",
+                    "preview_size": "medium",
+                    "parent_repeater": "field_standards_list"
+                },
+                {
+                    "key": "field_standard_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "required": 1,
+                    "parent_repeater": "field_standards_list"
+                },
+                {
+                    "key": "field_standard_code",
+                    "label": "Code / Reference",
+                    "name": "code",
+                    "type": "text",
+                    "required": 0,
+                    "placeholder": "e.g. GS 1207:2018",
+                    "parent_repeater": "field_standards_list"
+                },
+                {
+                    "key": "field_standard_description",
+                    "label": "Description",
+                    "name": "description",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 2,
+                    "parent_repeater": "field_standards_list"
+                }
+            ]
+        },
+        {
+            "key": "field_site_settings_tab_3",
+            "label": "Social",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_site_social_links",
+            "label": "Social Links",
+            "name": "social_links",
+            "type": "repeater",
+            "required": 0,
+            "layout": "table",
+            "button_label": "Add Social Link",
+            "sub_fields": [
+                {
+                    "key": "field_site_social_network",
+                    "label": "Network",
+                    "name": "network",
+                    "type": "select",
+                    "required": 1,
+                    "choices": {
+                        "facebook": "Facebook",
+                        "x": "X (Twitter)",
+                        "instagram": "Instagram",
+                        "linkedin": "LinkedIn",
+                        "youtube": "YouTube",
+                        "whatsapp": "WhatsApp"
+                    },
+                    "default_value": "facebook",
+                    "return_format": "value",
+                    "ui": 0,
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "parent_repeater": "field_site_social_links"
+                },
+                {
+                    "key": "field_site_social_url",
+                    "label": "URL",
+                    "name": "url",
+                    "type": "url",
+                    "required": 1,
+                    "parent_repeater": "field_site_social_links"
+                }
+            ]
+        },
+        {
+            "key": "field_site_settings_tab_4",
+            "label": "Header",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_header_nav_menu",
+            "label": "Navigation Menu",
+            "name": "header_nav_menu",
+            "type": "select",
+            "instructions": "Select the WordPress menu to display in the header. Menus are managed under Appearance \u2192 Menus.",
+            "required": 0,
+            "choices": [],
+            "default_value": "",
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": "\u2014 Select a menu \u2014",
+            "return_format": "value"
+        },
+        {
+            "key": "field_header_cta_enabled",
+            "label": "Show CTA Button",
+            "name": "header_cta_enabled",
+            "type": "true_false",
+            "instructions": "Toggle the call-to-action button in the header on or off.",
+            "required": 0,
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "Yes",
+            "ui_off_text": "No"
+        },
+        {
+            "key": "field_header_cta_label",
+            "label": "CTA Button Label",
+            "name": "header_cta_label",
+            "type": "text",
+            "instructions": "Text displayed on the call-to-action button.",
+            "required": 0,
+            "default_value": "Book a Call",
+            "placeholder": "e.g. Book a Call",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_header_cta_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_header_cta_url",
+            "label": "CTA Button URL",
+            "name": "header_cta_url",
+            "type": "url",
+            "instructions": "The destination URL for the call-to-action button.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": "https://",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_header_cta_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_header_cta_new_tab",
+            "label": "Open CTA in New Tab",
+            "name": "header_cta_new_tab",
+            "type": "true_false",
+            "instructions": "Open the CTA button link in a new browser tab.",
+            "required": 0,
+            "default_value": 0,
+            "ui": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_header_cta_enabled",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ]
+        },
+        {
+            "key": "field_site_settings_tab_5",
+            "label": "Team",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_team_page_headline",
+            "label": "Team Count Headline",
+            "name": "team_count_headline",
+            "type": "text",
+            "instructions": "Large stat shown on the team page, e.g. \"200+\"",
+            "required": 0,
+            "default_value": "One",
+            "placeholder": "e.g. 200+"
+        },
+        {
+            "key": "field_team_page_tagline",
+            "label": "Team Count Tagline",
+            "name": "team_count_tagline",
+            "type": "text",
+            "instructions": "Bold statement below the stat number.",
+            "required": 0,
+            "default_value": "United team. Shared mission.",
+            "placeholder": "e.g. Awesome team members in Dawork"
+        },
+        {
+            "key": "field_team_members",
+            "label": "Team Members",
+            "name": "team_members",
+            "type": "repeater",
+            "instructions": "Team members shown on the Team page. Add each member's photo, name, role, department, bio, and social links.",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add Team Member",
+            "sub_fields": [
+                {
+                    "key": "field_team_photo",
+                    "label": "Photo",
+                    "name": "photo",
+                    "type": "image",
+                    "required": 0,
+                    "return_format": "array",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "required": 1,
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_title",
+                    "label": "Title / Role",
+                    "name": "title",
+                    "type": "text",
+                    "required": 0,
+                    "placeholder": "e.g. Managing Director",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_department",
+                    "label": "Department",
+                    "name": "department",
+                    "type": "text",
+                    "required": 0,
+                    "placeholder": "e.g. Engineering, Design",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_featured",
+                    "label": "Featured (Large Card)",
+                    "name": "featured",
+                    "type": "true_false",
+                    "instructions": "Featured members appear larger in the top row of the team grid.",
+                    "required": 0,
+                    "default_value": 0,
+                    "ui": 1,
+                    "ui_on_text": "Yes",
+                    "ui_off_text": "No",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_bio",
+                    "label": "Short Bio",
+                    "name": "bio",
+                    "type": "textarea",
+                    "required": 0,
+                    "rows": 3,
+                    "placeholder": "A short sentence about this team member.",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_linkedin",
+                    "label": "LinkedIn URL",
+                    "name": "linkedin",
+                    "type": "url",
+                    "required": 0,
+                    "placeholder": "https://linkedin.com/in/",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_twitter",
+                    "label": "X / Twitter URL",
+                    "name": "twitter",
+                    "type": "url",
+                    "required": 0,
+                    "placeholder": "https://x.com/",
+                    "parent_repeater": "field_team_members"
+                },
+                {
+                    "key": "field_team_email",
+                    "label": "Email Address",
+                    "name": "email",
+                    "type": "email",
+                    "required": 0,
+                    "placeholder": "name@tegghana.com",
+                    "parent_repeater": "field_team_members"
+                }
+            ]
+        },
+        {
+            "key": "field_site_settings_tab_6",
+            "label": "Clients",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_site_clients_list",
+            "label": "Companies Worked With",
+            "name": "clients",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Add companies you have worked with. Their logos will appear in a carousel on the front page.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Add Company",
+            "sub_fields": [
+                {
+                    "key": "field_site_client_name",
+                    "label": "Company Name",
+                    "name": "name",
+                    "type": "text",
+                    "required": 1,
+                    "parent_repeater": "field_site_clients_list"
+                },
+                {
+                    "key": "field_site_client_logo",
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "required": 1,
+                    "return_format": "url",
+                    "library": "all",
+                    "mime_types": "svg,png,jpg,jpeg,webp",
+                    "preview_size": "medium",
+                    "parent_repeater": "field_site_clients_list"
+                }
+            ]
+        },
+        {
+            "key": "field_site_settings_tab_7",
+            "label": "Front Page",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_front_about_bg",
+            "label": "About Background Image",
+            "name": "about_bg",
+            "type": "image",
+            "instructions": "Select the full-width background image for the About section. Recommended size: 2000px wide.",
+            "required": 0,
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_front_about_label",
+            "label": "Section Label",
+            "name": "about_label",
+            "type": "text",
+            "instructions": "Small label shown above the heading.",
+            "required": 0,
+            "default_value": "About Us"
+        },
+        {
+            "key": "field_front_about_title",
+            "label": "Heading",
+            "name": "about_title",
+            "type": "text",
+            "required": 0,
+            "default_value": "Engineering excellence, since 2015."
+        },
+        {
+            "key": "field_front_about_text",
+            "label": "Body Text",
+            "name": "about_text",
+            "type": "textarea",
+            "required": 0,
+            "rows": 4
+        },
+        {
+            "key": "field_front_about_cta_label",
+            "label": "Button Label",
+            "name": "about_cta_label",
+            "type": "text",
+            "required": 0,
+            "default_value": "More About Us"
+        },
+        {
+            "key": "field_front_about_cta_url",
+            "label": "Button Link",
+            "name": "about_cta_url",
+            "type": "link",
+            "required": 0,
+            "return_format": "url"
+        },
+        {
+            "key": "field_design_tab",
+            "label": "Design",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_design_msg_intro",
+            "label": "",
+            "name": "",
+            "type": "message",
+            "message": "Control the global look of the site. Colors drive the design tokens, so changes apply instantly across the whole theme.",
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_design_primary",
+            "label": "Primary / Accent Color",
+            "name": "design_primary_color",
+            "type": "color_picker",
+            "default_value": "#a3211c",
+            "required": 0
+        },
+        {
+            "key": "field_design_primary_hover",
+            "label": "Primary Hover",
+            "name": "design_primary_hover",
+            "type": "color_picker",
+            "default_value": "#7f1f1b",
+            "required": 0
+        },
+        {
+            "key": "field_design_secondary",
+            "label": "Secondary / Dark Color",
+            "name": "design_secondary_color",
+            "type": "color_picker",
+            "default_value": "#4a130f",
+            "required": 0
+        },
+        {
+            "key": "field_design_ink",
+            "label": "Text / Ink Color",
+            "name": "design_ink_color",
+            "type": "color_picker",
+            "default_value": "#1c1512",
+            "required": 0
+        },
+        {
+            "key": "field_design_line",
+            "label": "Border / Line Color",
+            "name": "design_line_color",
+            "type": "color_picker",
+            "default_value": "#ece3e1",
+            "required": 0
+        },
+        {
+            "key": "field_design_msg_fonts",
+            "label": "",
+            "name": "",
+            "type": "message",
+            "message": "Typography \u2014 fonts are loaded from Google Fonts automatically when changed from the default.",
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_design_font_heading",
+            "label": "Heading Font",
+            "name": "design_font_heading",
+            "type": "select",
+            "choices": {
+                "plus-jakarta": "Plus Jakarta Sans (default)",
+                "inter": "Inter",
+                "dm-sans": "DM Sans",
+                "poppins": "Poppins",
+                "space-grotesk": "Space Grotesk",
+                "system": "System default"
+            },
+            "default_value": "plus-jakarta",
+            "return_format": "value",
+            "ui": 1,
+            "multiple": 0,
+            "allow_null": 0
+        },
+        {
+            "key": "field_design_font_body",
+            "label": "Body Font",
+            "name": "design_font_body",
+            "type": "select",
+            "choices": {
+                "plus-jakarta": "Plus Jakarta Sans (default)",
+                "inter": "Inter",
+                "dm-sans": "DM Sans",
+                "poppins": "Poppins",
+                "space-grotesk": "Space Grotesk",
+                "system": "System default"
+            },
+            "default_value": "plus-jakarta",
+            "return_format": "value",
+            "ui": 1,
+            "multiple": 0,
+            "allow_null": 0
+        },
+        {
+            "key": "field_design_msg_buttons",
+            "label": "",
+            "name": "",
+            "type": "message",
+            "message": "Buttons \u2014 roundness level controls the corner radius of every theme button (sm / md / lg).",
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_design_btn_rounded",
+            "label": "Rounded Buttons",
+            "name": "design_button_rounded",
+            "type": "true_false",
+            "instructions": "Turn OFF for sharp, square buttons. Turn ON to apply the roundness level below.",
+            "default_value": 1,
+            "ui": 1,
+            "ui_on_text": "Yes",
+            "ui_off_text": "No"
+        },
+        {
+            "key": "field_design_btn_radius",
+            "label": "Roundness Level (px)",
+            "name": "design_button_radius",
+            "type": "number",
+            "default_value": 8,
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "instructions": "Corner radius applied to all theme buttons, e.g. 4 = slightly rounded, 40 = very rounded.",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "site-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Consolidated Site Settings panel. All global/homepage options live here as tabs.",
+    "show_in_rest": 0,
+    "modified": 1787239247
+}

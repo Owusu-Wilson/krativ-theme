@@ -31,7 +31,7 @@ get_template_part('template-parts/page-hero', null, [
         </div>
         
         <!-- Floating stat card -->
-        <div class="absolute -bottom-8 -right-4 md:right-8 bg-white shadow-xl p-6 z-20 max-w-[200px]" data-aos="zoom-in" data-aos-delay="300">
+        <div class="hidden md:block absolute -bottom-8 -right-4 md:right-8 bg-white shadow-xl p-6 z-20 max-w-[200px]" data-aos="zoom-in" data-aos-delay="300">
           <p class="text-4xl font-bold text-accent">10+</p>
           <p class="text-sm text-muted mt-1 leading-tight"><?php _e('Years of proven excellence in Ghana', 'krativ'); ?></p>
         </div>
@@ -77,8 +77,8 @@ get_template_part('template-parts/page-hero', null, [
   <!-- Background pattern -->
   <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
   
-  <div class="mx-auto max-w-container-wide px-5 py-20 md:px-8 md:py-24 relative z-10" data-aos="fade-up">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
+  <div class="mx-auto max-w-container-wide px-5 py-16 md:px-8 md:py-24 relative z-10" data-aos="fade-up">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:gap-4">
       <?php foreach ([
         ['10+',       'Years of Experience',       'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
         ['50+',       'Projects Completed',        'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],

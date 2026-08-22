@@ -33,8 +33,15 @@ if (empty($hero_images)) {
 }
 
 $img = [
-  'about_bg' => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
+  'about_bg' => get_field('about_bg', 'option') ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
 ];
+if (is_array($img['about_bg'])) {
+  $img['about_bg'] = $img['about_bg']['url'] ?? '';
+}
+$about_label = get_field('about_label', 'option') ?: __('About Us', 'krativ');
+$about_title = get_field('about_title', 'option') ?: __('Engineering excellence, since 2015.', 'krativ');
+$about_text  = get_field('about_text', 'option') ?: __('TEG Ghana Limited is an engineering and construction company providing smart, reliable, and elegant building solutions for residential, commercial, industrial, and development projects — combining advanced digital technologies with modern construction methods to deliver high-quality solutions across Ghana and Africa.', 'krativ');
+$about_cta   = get_field('about_cta_url', 'option') ?: home_url('/about');
 $phone = get_field('phone', 'option') ?: '+233 54 509 5099';
 
 use Krativ\Helpers\Components;
@@ -96,14 +103,14 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
   <div class="absolute inset-0 bg-gradient-to-tr from-navy/95 via-navy/55 to-transparent"></div>
   <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
 
-  <div class="relative mx-auto max-w-container-wide px-5 pt-28 pb-40 md:px-8 md:pt-36 md:pb-48">
+  <div class="relative mx-auto max-w-container-wide px-5 pt-24 pb-32 md:px-8 md:pt-36 md:pb-48">
     <div class="max-w-3xl">
       <div class="mb-6 inline-flex items-center gap-3">
         <span class="h-px w-10 bg-accent"></span>
         <span class="text-sm font-semibold tracking-[0.2em] text-white/80 uppercase"><?php _e('TEG Ghana Limited', 'krativ'); ?></span>
       </div>
 
-      <h1 class="text-5xl leading-[1.05] font-black tracking-tight sm:text-6xl lg:text-7xl">
+      <h1 class="text-[2.5rem] leading-[1.05] font-black tracking-tight xs:text-5xl sm:text-6xl lg:text-7xl">
         <?php _e('Steel, Roofs,', 'krativ'); ?><br />
         <?php _e('and Smarter Buildings', 'krativ'); ?>
       </h1>
@@ -146,7 +153,9 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
       ['6', 'Regions Covered'],
     ] as $stat): ?>
       <div class="bg-white px-6 py-8 text-center md:py-10">
-        <div class="text-3xl font-black text-accent md:text-4xl"><?= esc_html($stat[0]) ?></div>
+        <div class="text-3xl font-black text-accent md:text-4xl" x-data="counter('<?= esc_js($stat[0]) ?>')" x-intersect.once="run()">
+          <span x-text="display"><?= esc_html($stat[0]) ?></span>
+        </div>
         <div class="mt-1 text-xs font-medium tracking-wide text-muted uppercase"><?= esc_html($stat[1]) ?></div>
       </div>
     <?php endforeach; ?>
@@ -164,7 +173,7 @@ $services = [
   ['06', 'Turnkey Design–Build Construction', 'End-to-end residential, commercial, industrial, and institutional building projects from concept to completion.'],
 ];
 ?>
-<section class="bg-white pt-24 pb-20 md:pt-28 md:pb-28">
+<section class="bg-white pt-20 pb-16 md:pt-28 md:pb-28">
   <div class="mx-auto max-w-container-wide px-5 md:px-8">
     <div class="mb-16 flex flex-col items-end justify-between gap-6 md:flex-row">
       <div class="max-w-xl">
@@ -208,8 +217,8 @@ $services = [
 <?php
 $client_logos = get_field('clients', 'option');
 ?>
-<?php if (!empty($client_logos)): ?>
-<section class="overflow-hidden bg-paper-soft py-12 md:py-16">
+<?php if (is_array($client_logos) && !empty($client_logos)): ?>
+<section class="overflow-hidden bg-paper-soft py-10 md:py-16">
   <div class="mx-auto max-w-container-wide px-5 md:px-8">
     <div class="mb-10 flex items-center justify-between gap-6">
       <div class="flex items-center gap-3">
@@ -249,7 +258,7 @@ $client_logos = get_field('clients', 'option');
 
     <div x-ref="tegClientTrack"
          id="teg-clients-track"
-         class="flex snap-x snap-mandatory gap-14 overflow-x-auto scroll-smooth pb-2"
+         class="flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth pb-2 md:gap-14"
          style="scrollbar-width: none; -ms-overflow-style: none;">
       <style>#teg-clients-track::-webkit-scrollbar{display:none;}</style>
 <?php foreach ($client_logos as $c):
@@ -257,8 +266,8 @@ $client_logos = get_field('clients', 'option');
         $logo = $c['logo'] ?? '';
         if (!$logo) continue;
 ?>
-      <div class="client-card flex w-44 flex-shrink-0 snap-start flex-col items-center gap-6 sm:w-52">
-        <div class="flex h-40 w-full items-center justify-center overflow-hidden rounded-none bg-white shadow-md">
+      <div class="client-card flex w-36 flex-shrink-0 snap-start flex-col items-center gap-4 sm:w-44 sm:gap-6 lg:w-52">
+        <div class="flex h-32 w-full items-center justify-center overflow-hidden rounded-none bg-white shadow-md sm:h-40">
           <img   src="<?= esc_url($logo) ?>" alt="<?= esc_attr($name) ?>"
                class="h-full w-full object-contain p-4"
                loading="lazy" />
@@ -278,9 +287,9 @@ $client_logos = get_field('clients', 'option');
      style. Vision/Mission and the expertise list live underneath on a
      plain surface so the section still has rhythm without going back
      to a two-column image layout. -->
-<section class="relative bg-navy py-28 text-white md:py-36">
+<section class="relative bg-navy py-20 text-white md:py-36">
   <div class="absolute inset-0">
-    <img src="<?= esc_url($img['about_bg']) ?>" alt="" class="h-full w-full object-cover" loading="lazy" />
+    <img src="<?= esc_url($img['about_bg']) ?>" alt="<?= esc_attr($about_label) ?>" class="h-full w-full object-cover" loading="lazy" />
   </div>
   <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/40"></div>
   <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent"></div>
@@ -289,18 +298,18 @@ $client_logos = get_field('clients', 'option');
     <div class="max-w-2xl">
       <div class="mb-4 inline-flex items-center gap-3">
         <span class="h-px w-10 bg-accent"></span>
-        <span class="text-sm font-semibold tracking-[0.2em] text-white/70 uppercase"><?php _e('About Us', 'krativ'); ?></span>
+        <span class="text-sm font-semibold tracking-[0.2em] text-white/70 uppercase"><?= esc_html($about_label); ?></span>
       </div>
       <h2 class="text-4xl font-black tracking-tight md:text-5xl">
-        <?php _e('Engineering excellence, since 2015.', 'krativ'); ?>
+        <?= esc_html($about_title); ?>
       </h2>
       <p class="mt-6 text-lg leading-relaxed text-white/75">
-        <?php _e('TEG Ghana Limited is an engineering and construction company providing smart, reliable, and elegant building solutions for residential, commercial, industrial, and development projects — combining advanced digital technologies with modern construction methods to deliver high-quality solutions across Ghana and Africa.', 'krativ'); ?>
+        <?= esc_html($about_text); ?>
       </p>
 
       <?php Components::button([
-        'url'       => home_url('/about'),
-        'label'     => __('More About Us', 'krativ'),
+        'url'       => esc_url($about_cta),
+        'label'     => get_field('about_cta_label', 'option') ?: __('More About Us', 'krativ'),
         'variant'   => 'primary',
         'class'     => 'mt-8 shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
         'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
@@ -347,7 +356,7 @@ if (empty($project_cards)) {
   ];
 }
 ?>
-<section class="bg-paper-soft py-24 md:py-32">
+<section class="bg-paper-soft py-20 md:py-32">
   <div class="mx-auto max-w-container-wide px-5 md:px-8">
     <div class="mb-14 flex flex-col items-end justify-between gap-6 md:flex-row">
       <div class="max-w-xl">
@@ -396,7 +405,7 @@ if (empty($project_cards)) {
 </section>
 
 <!-- ============================ CTA ============================ -->
-<section class="relative overflow-hidden bg-navy py-24 md:py-32">
+<section class="relative overflow-hidden bg-navy py-20 md:py-32">
   <p class="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 text-[14vw] leading-none font-black whitespace-nowrap text-white/[0.04] select-none">
     <?php _e('TEG GHANA', 'krativ'); ?>
   </p>

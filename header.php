@@ -46,7 +46,7 @@ if ($menu_id) {
           x-data="{ open: false }"
           @keydown.escape.window="open = false">
 
-    <div class="mx-auto flex h-24 max-w-container-wide items-center justify-between px-5 md:px-8">
+    <div class="mx-auto flex h-16 max-w-container-wide items-center justify-between px-5 md:px-8 lg:h-24">
 
       <a href="<?= esc_url(home_url('/')) ?>"
          class="flex shrink-0 items-center gap-3 text-primary-dark">
@@ -55,11 +55,11 @@ if ($menu_id) {
                 get_theme_mod('custom_logo'),
                 'full',
                 false,
-                ['class' => 'max-h-24 w-auto object-contain', 'loading' => 'eager', 'alt' => get_bloginfo('name'), 'style' => 'height:5rem;width:auto']
+                ['class' => 'max-h-16 w-auto object-contain lg:max-h-24', 'loading' => 'eager', 'alt' => get_bloginfo('name'), 'style' => 'height:5rem;width:auto']
               ) ?>
         <?php else: ?>
-          <span class="grid h-12 w-12 place-items-center rounded-xl gradient-bg text-xl font-bold text-white">T</span>
-          <span class="text-2xl font-bold text-primary-dark"><?php bloginfo('name'); ?><span class="text-accent-cyan">.</span></span>
+          <span class="grid h-10 w-10 place-items-center rounded-xl gradient-bg text-base font-bold text-white lg:h-12 lg:w-12 lg:text-xl">T</span>
+          <span class="text-xl font-bold text-primary-dark lg:text-2xl"><?php bloginfo('name'); ?><span class="text-accent-cyan">.</span></span>
         <?php endif; ?>
       </a>
 

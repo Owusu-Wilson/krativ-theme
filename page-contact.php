@@ -210,7 +210,7 @@ get_template_part('template-parts/page-hero', null, [
 
     <!-- Map - Now below the two-column layout -->
     <?php if ($map_embed): ?>
-      <div class="mt-20 overflow-hidden rounded-sm border border-line [&_iframe]:block [&_iframe]:h-80 [&_iframe]:w-full">
+      <div class="mt-20 overflow-hidden rounded-sm border border-line [&_iframe]:block [&_iframe]:h-[250px] [&_iframe]:w-full md:[&_iframe]:h-80">
         <?= $map_embed ?>
       </div>
     <?php endif; ?>

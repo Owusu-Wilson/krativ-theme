@@ -33,13 +33,8 @@
     wp_reset_postdata();
   }
   if (empty($service_links)) {
-    $service_links = [
-      ['label' => __('Light Gauge Steel Structures', 'krativ'), 'url' => home_url('/services')],
-      ['label' => __('Roofing & Waterproofing', 'krativ'), 'url' => home_url('/services')],
-      ['label' => __('Force Ceiling Systems', 'krativ'), 'url' => home_url('/services')],
-      ['label' => __('Design Consultancy', 'krativ'), 'url' => home_url('/services')],
-      ['label' => __('Cost Management & QS', 'krativ'), 'url' => home_url('/services')],
-    ];
+    // Synced with front-page / archive fallback via single source of truth.
+    $service_links = \Krativ\Helpers\Services::forFooterFallback();
   }
 
   // Brand icon paths keyed by network.

@@ -14,7 +14,7 @@ class Service extends PostType
             'public'                => true,
             'show_in_rest'          => true,
             'menu_icon'             => 'dashicons-admin-tools',
-            'supports'              => ['title', 'editor', 'thumbnail', 'excerpt'],
+            'supports'              => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
             'has_archive'           => true,
             'rewrite'               => ['slug' => 'services'],
             'show_in_graphql'       => true,

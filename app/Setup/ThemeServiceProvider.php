@@ -39,6 +39,9 @@ class ThemeServiceProvider
         // Force ACF metaboxes to normal position via JavaScript in Gutenberg.
         add_action('admin_footer', [$instance, 'forceNormalPositionJs']);
 
+        // One-time seeder for the 6 canonical services (idempotent, admin-triggerable).
+        ServiceSeeder::registerHooks();
+
         // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
         // Called during theme load (from functions.php) so those hooks are still upcoming.
         AssetRegistrar::register();

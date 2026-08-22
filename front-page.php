@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Front page — TEG Ghana Limited.
  *
@@ -58,27 +59,49 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
 ?>
 
 <?php if ($hero_count > 1): ?>
-<style>
-  /* Pure-CSS hero carousel — no JS dependency, so it always animates
+  <style>
+    /* Pure-CSS hero carousel — no JS dependency, so it always animates
      even if Alpine/JS fails to hydrate on a given page load. */
-  @keyframes tegHeroFade {
-    0%   { opacity: 0; }
-    <?= round(($fade_seconds / $cycle_seconds) * 100, 2) ?>%  { opacity: 1; }
-    <?= round((($slide_seconds - $fade_seconds) / $cycle_seconds) * 100, 2) ?>% { opacity: 1; }
-    <?= round(($slide_seconds / $cycle_seconds) * 100, 2) ?>% { opacity: 0; }
-    100% { opacity: 0; }
-  }
-  .teg-hero-slide {
-    animation-name: tegHeroFade;
-    animation-duration: <?= $cycle_seconds ?>s;
-    animation-iteration-count: infinite;
-    animation-timing-function: ease-in-out;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .teg-hero-slide { animation: none !important; opacity: 1 !important; }
-    .teg-hero-slide:not(:first-child) { display: none; }
-  }
-</style>
+    @keyframes tegHeroFade {
+      0% {
+        opacity: 0;
+      }
+
+      <?= round(($fade_seconds / $cycle_seconds) * 100, 2) ?>% {
+        opacity: 1;
+      }
+
+      <?= round((($slide_seconds - $fade_seconds) / $cycle_seconds) * 100, 2) ?>% {
+        opacity: 1;
+      }
+
+      <?= round(($slide_seconds / $cycle_seconds) * 100, 2) ?>% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .teg-hero-slide {
+      animation-name: tegHeroFade;
+      animation-duration: <?= $cycle_seconds ?>s;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .teg-hero-slide {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+
+      .teg-hero-slide:not(:first-child) {
+        display: none;
+      }
+    }
+  </style>
 <?php endif; ?>
 
 <section class="relative bg-navy text-white">
@@ -87,14 +110,12 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
   <?php foreach ($hero_images as $i => $hero_img): ?>
     <div
       class="absolute inset-0 <?= $hero_count > 1 ? 'teg-hero-slide' : '' ?>"
-      style="<?= $hero_count > 1 ? 'animation-delay:' . round($i * $slide_seconds, 2) . 's; opacity:' . ($i === 0 ? '1' : '0') . ';' : 'opacity:1;' ?>"
-    >
+      style="<?= $hero_count > 1 ? 'animation-delay:' . round($i * $slide_seconds, 2) . 's; opacity:' . ($i === 0 ? '1' : '0') . ';' : 'opacity:1;' ?>">
       <img
         src="<?= esc_url($hero_img) ?>"
         alt=""
         class="h-full w-full object-cover"
-        loading="<?= $i === 0 ? 'eager' : 'lazy' ?>"
-      />
+        loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
     </div>
   <?php endforeach; ?>
 
@@ -146,12 +167,14 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
      relying on the previous section's overflow behaviour. -->
 <div class="relative z-10 mx-auto -mt-20 max-w-container-wide px-5 md:-mt-24 md:px-8">
   <div class="grid grid-cols-2 gap-px overflow-hidden rounded-none bg-line shadow-2xl md:grid-cols-4">
-    <?php foreach ([
-      ['10+', 'Years of Experience'],
-      ['50+', 'Projects Completed'],
-      ['24,600m²+', 'Total Built Area'],
-      ['6', 'Regions Covered'],
-    ] as $stat): ?>
+    <?php foreach (
+      [
+        ['10+', 'Years of Experience'],
+        ['50+', 'Projects Completed'],
+        ['24,600m²+', 'Total Built Area'],
+        ['6', 'Regions Covered'],
+      ] as $stat
+    ): ?>
       <div class="bg-white px-6 py-8 text-center md:py-10">
         <div class="text-3xl font-black text-accent md:text-4xl" x-data="counter('<?= esc_js($stat[0]) ?>')" x-intersect.once="run()">
           <span x-text="display"><?= esc_html($stat[0]) ?></span>
@@ -164,16 +187,35 @@ $cycle_seconds = max($hero_count, 1) * $slide_seconds;
 
 <!-- ============================ SERVICES ============================ -->
 <?php
-$services = [
-  ['01', 'LGS Trusses &amp; Building Systems', 'Design, manufacture and installation of light gauge steel structures for residential, commercial and industrial buildings.'],
-  ['02', 'BlueScope® Roofing Supply &amp; Installation', 'Premium roofing sheets, standing seam systems, and waterproofing solutions engineered for Ghana\'s climate.'],
-  ['03', 'GIS, Drone Surveying &amp; Geospatial Intelligence', 'Topographical surveys, terrain modelling, digital mapping, and engineering survey support using drone technology.'],
-  ['04', 'BIM &amp; Digital Design Solutions', 'Architectural design, structural engineering, 3D visualisation, construction documentation, and shop drawings.'],
-  ['05', 'Hiteknova Machinery &amp; Software', 'Authorised representative for Hiteknova roll forming machines, CNC equipment, and BuildiPro BIM design software.'],
-  ['06', 'Turnkey Design–Build Construction', 'End-to-end residential, commercial, industrial, and institutional building projects from concept to completion.'],
-];
+// Services are now sourced exclusively from the `service` CPT (seeded via ServiceSeeder).
+// No hardcoded fallback — if no services exist the grid will be empty until seeded.
+$service_q = new WP_Query([
+  'post_type'      => 'service',
+  'posts_per_page' => 6,
+  'post_status'    => 'publish',
+  'orderby'        => 'menu_order title',
+  'order'          => 'ASC',
+  'no_found_rows'  => true,
+]);
+$services = [];
+if ($service_q->have_posts()) {
+  $idx = 0;
+  while ($service_q->have_posts()) {
+    $service_q->the_post();
+    $services[] = [
+      'number'      => get_field('number') ?: sprintf('%02d', $idx + 1),
+      'title'       => get_the_title(),
+      'description' => get_field('short_description') ?: get_the_excerpt(),
+      'short_description' => get_field('short_description') ?: get_the_excerpt(),
+      'icon'        => get_field('icon'),
+      'url'         => get_permalink() ?: home_url('/services'),
+    ];
+    $idx++;
+  }
+  wp_reset_postdata();
+}
 ?>
-<section class="bg-white pt-20 pb-16 md:pt-28 md:pb-28">
+<section class="bg-neutral-50 pt-20 pb-16 md:pt-28 md:pb-28">
   <div class="mx-auto max-w-container-wide px-5 md:px-8">
     <div class="mb-16 flex flex-col items-end justify-between gap-6 md:flex-row">
       <div class="max-w-xl">
@@ -193,20 +235,49 @@ $services = [
       ]); ?>
     </div>
 
-    <div class="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       <?php foreach ($services as $s): ?>
-        <div class="group relative border-t border-line pt-6">
-          <span class="pointer-events-none absolute -top-3 right-0 text-5xl font-black text-line select-none transition-colors group-hover:text-accent/15"><?= esc_html($s[0]) ?></span>
-          <h3 class="mb-3 max-w-[85%] text-xl font-bold text-primary-dark"><?= wp_kses($s[1], []) ?></h3>
-          <p class="mb-4 text-sm leading-relaxed text-muted"><?= wp_kses($s[2], []) ?></p>
-          <?php Components::button([
-            'url'   => home_url('/services'),
-            'label' => __('Learn more', 'krativ'),
-            'base'  => 'group inline-flex items-center gap-1.5 font-semibold transition-all duration-300',
-            'size'  => 'clean',
-            'class' => 'text-sm text-accent',
-            'icon_html' => '<svg class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>',
-          ]); ?>
+        <?php
+          $s_number = $s['number'] ?? $s[0] ?? '';
+          $s_title  = $s['title'] ?? $s[1] ?? '';
+          $s_desc   = $s['description'] ?? $s['short_description'] ?? $s[2] ?? '';
+          if (isset($s[2]) && empty($s_desc)) { $s_desc = $s[2]; }
+          $s_icon   = $s['icon'] ?? $s[3] ?? null;
+          $s_url    = $s['url'] ?? home_url('/services');
+        ?>
+        <div class="group flex flex-col rounded-2xl border border-line bg-white p-7  duration-300 hover:shadow-lg hover:bg-accent-teal/20 transition-all">
+          <div class="mb-8 flex items-start justify-between">
+            <span class="text-4xl font-black text-line select-none"><?= esc_html($s_number) ?></span>
+            <?php if (!empty($s_icon) && is_numeric($s_icon)): ?>
+              <span class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white group-hover:border-accent/30">
+                <?= wp_get_attachment_image((int) $s_icon, 'thumbnail', false, ['class' => 'h-6 w-6 object-contain']) ?>
+              </span>
+            <?php elseif (!empty($s_icon) && is_string($s_icon)): ?>
+              <span class="text-primary-dark/80 transition-colors group-hover:text-accent">
+                <?= wp_kses($s_icon, ['svg' => ['class' => [], 'viewbox' => [], 'fill' => [], 'xmlns' => [], 'width' => [], 'height' => []], 'path' => ['d' => [], 'fill' => [], 'stroke' => [], 'stroke-width' => [], 'stroke-linecap' => [], 'stroke-linejoin' => []]]) ?>
+              </span>
+            <?php else: ?>
+              <span class="flex h-10 w-10 items-center justify-center rounded-full border border-line text-primary-dark/60">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v18M3 9h18" />
+                </svg>
+              </span>
+            <?php endif; ?>
+          </div>
+
+          <h3 class="mb-3 text-xl font-bold text-primary-dark"><?= esc_html($s_title) ?></h3>
+          <p class="mb-6 text-sm leading-relaxed text-muted"><?= esc_html($s_desc) ?></p>
+
+          <div class="mt-auto">
+            <?php Components::button([
+              'url'   => esc_url($s_url),
+              'label' => __('Learn more', 'krativ'),
+              'base'  => 'group/link inline-flex items-center gap-1.5 font-semibold hover:text-accent  transition-all duration-300',
+              'size'  => 'clean',
+              'class' => 'text-sm text-primary-dark',
+              'icon_html' => '<svg class="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>',
+            ]); ?>
+          </div>
         </div>
       <?php endforeach; ?>
     </div>
@@ -218,17 +289,17 @@ $services = [
 $client_logos = get_field('clients', 'option');
 ?>
 <?php if (is_array($client_logos) && !empty($client_logos)): ?>
-<section class="overflow-hidden bg-paper-soft py-10 md:py-16">
-  <div class="mx-auto max-w-container-wide px-5 md:px-8">
-    <div class="mb-10 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <span class="h-px w-10 bg-accent"></span>
-        <span class="text-sm font-semibold tracking-[0.2em] text-muted uppercase"><?php _e('Trusted by', 'krativ'); ?></span>
-      </div>
+  <section class="overflow-hidden bg-paper-soft py-10 md:py-16">
+    <div class="mx-auto max-w-container-wide px-5 md:px-8">
+      <div class="mb-10 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <span class="h-px w-10 bg-accent"></span>
+          <span class="text-sm font-semibold tracking-[0.2em] text-muted uppercase"><?php _e('Trusted by', 'krativ'); ?></span>
+        </div>
 
-      <!-- Prev / Next controls -->
-      <div class="flex items-center gap-2"
-           x-data="{
+        <!-- Prev / Next controls -->
+        <div class="flex items-center gap-2"
+          x-data="{
              scrollByCard(dir) {
                const track = $refs.tegClientTrack;
                const card = track.querySelector('.client-card');
@@ -237,47 +308,51 @@ $client_logos = get_field('clients', 'option');
                track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: 'smooth' });
              }
            }">
-        <?php Components::button([
-          'url' => '#',
-          'base' => 'grid place-items-center transition-colors duration-300',
-          'size' => 'clean',
-          'class' => 'h-10 w-10 rounded-full border border-line bg-white text-primary-dark hover:border-accent hover:text-accent',
-          'content' => '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>',
-          'attrs' => ['@click' => 'scrollByCard(-1)', 'aria-label' => __('Previous', 'krativ')],
-        ]); ?>
-        <?php Components::button([
-          'url' => '#',
-          'base' => 'grid place-items-center transition-colors duration-300',
-          'size' => 'clean',
-          'class' => 'h-10 w-10 rounded-full border border-line bg-white text-primary-dark hover:border-accent hover:text-accent',
-          'content' => '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>',
-          'attrs' => ['@click' => 'scrollByCard(1)', 'aria-label' => __('Next', 'krativ')],
-        ]); ?>
-      </div>
-    </div>
-
-    <div x-ref="tegClientTrack"
-         id="teg-clients-track"
-         class="flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth pb-2 md:gap-14"
-         style="scrollbar-width: none; -ms-overflow-style: none;">
-      <style>#teg-clients-track::-webkit-scrollbar{display:none;}</style>
-<?php foreach ($client_logos as $c):
-        $name = $c['name'] ?? '';
-        $logo = $c['logo'] ?? '';
-        if (!$logo) continue;
-?>
-      <div class="client-card flex w-36 flex-shrink-0 snap-start flex-col items-center gap-4 sm:w-44 sm:gap-6 lg:w-52">
-        <div class="flex h-32 w-full items-center justify-center overflow-hidden rounded-none bg-white shadow-md sm:h-40">
-          <img   src="<?= esc_url($logo) ?>" alt="<?= esc_attr($name) ?>"
-               class="h-full w-full object-contain p-4"
-               loading="lazy" />
+          <?php Components::button([
+            'url' => '#',
+            'base' => 'grid place-items-center transition-colors duration-300',
+            'size' => 'clean',
+            'class' => 'h-10 w-10 rounded-full border border-line bg-white text-primary-dark hover:border-accent hover:text-accent',
+            'content' => '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>',
+            'attrs' => ['@click' => 'scrollByCard(-1)', 'aria-label' => __('Previous', 'krativ')],
+          ]); ?>
+          <?php Components::button([
+            'url' => '#',
+            'base' => 'grid place-items-center transition-colors duration-300',
+            'size' => 'clean',
+            'class' => 'h-10 w-10 rounded-full border border-line bg-white text-primary-dark hover:border-accent hover:text-accent',
+            'content' => '<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>',
+            'attrs' => ['@click' => 'scrollByCard(1)', 'aria-label' => __('Next', 'krativ')],
+          ]); ?>
         </div>
-        <span class="text-center text-sm font-semibold tracking-wide text-primary-dark"><?= esc_html($name) ?></span>
       </div>
-<?php endforeach; ?>
+
+      <div x-ref="tegClientTrack"
+        id="teg-clients-track"
+        class="flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth pb-2 md:gap-14"
+        style="scrollbar-width: none; -ms-overflow-style: none;">
+        <style>
+          #teg-clients-track::-webkit-scrollbar {
+            display: none;
+          }
+        </style>
+        <?php foreach ($client_logos as $c):
+          $name = $c['name'] ?? '';
+          $logo = $c['logo'] ?? '';
+          if (!$logo) continue;
+        ?>
+          <div class="client-card flex w-36 flex-shrink-0 snap-start flex-col items-center gap-4 sm:w-44 sm:gap-6 lg:w-52">
+            <div class="flex h-32 w-full items-center justify-center overflow-hidden rounded-none bg-white shadow-md sm:h-40">
+              <img src="<?= esc_url($logo) ?>" alt="<?= esc_attr($name) ?>"
+                class="h-full w-full object-contain p-4"
+                loading="lazy" />
+            </div>
+            <span class="text-center text-sm font-semibold tracking-wide text-primary-dark"><?= esc_html($name) ?></span>
+          </div>
+        <?php endforeach; ?>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 <?php endif; ?>
 
 <!-- ============================ ABOUT ============================ -->
@@ -318,8 +393,8 @@ $client_logos = get_field('clients', 'option');
   </div>
 </section>
 
- 
- 
+
+
 
 <!-- ============================ PROJECTS ============================ -->
 <!-- Rebuilt for a cleaner, more consistent editorial look: uniform card
@@ -387,7 +462,9 @@ if (empty($project_cards)) {
 
             <span class="absolute top-4 left-4 text-xs font-black text-white/60"><?= esc_html(sprintf('%02d', $i + 1)) ?></span>
             <span class="absolute top-4 right-4 grid h-9 w-9 translate-y-1 place-items-center rounded-full bg-white/15 opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-              <svg class="h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+              <svg class="h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </span>
 
             <div class="absolute inset-x-0 bottom-0 p-5">
@@ -430,7 +507,7 @@ if (empty($project_cards)) {
         'class'     => 'shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
         'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
       ]); ?>
-    
+
     </div>
   </div>
 </section>

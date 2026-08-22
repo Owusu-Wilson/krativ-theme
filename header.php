@@ -68,7 +68,7 @@ if ($menu_id) {
         <?php
         echo wp_nav_menu(array_merge($menu_args_base, [
             'container'   => false,
-            'menu_class'  => 'flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-700',
+            'menu_class'  => 'flex items-center gap-6 lg:gap-8  font-medium text-slate-700',
             'items_wrap'  => '<ul id="%1$s" class="%2$s">%3$s</ul>',
             'depth'       => 3,
             'walker'      => new \Krativ\Walkers\PrimaryMenuWalker(),
@@ -78,15 +78,14 @@ if ($menu_id) {
 
       <?php if ($cta_enabled): ?>
         <div class="hidden lg:flex items-center shrink-0">
-          <?php \Krativ\Helpers\Components::button([
-            'url'    => $cta_url,
-            'label'  => $cta_label,
-            'variant'=> 'gradient',
-            'class'  => 'inline-flex items-center justify-center px-6 py-3 font-semibold shadow-md transition-all hover:shadow-lg',
-            'icon'   => 'arrow-right-header',
-            'target' => $cta_new_tab ? '_blank' : '_self',
-            'rel'    => $cta_new_tab ? 'noopener noreferrer' : '',
-          ]); ?>
+            <?php \Krativ\Helpers\Components::button([
+              'url'    => $cta_url,
+              'label'  => $cta_label,
+              'variant'=> 'primary',
+              'class'  => 'inline-flex items-center justify-center',
+              'target' => $cta_new_tab ? '_blank' : '_self',
+              'rel'    => $cta_new_tab ? 'noopener noreferrer' : '',
+            ]); ?>
         </div>
       <?php endif; ?>
 
@@ -127,9 +126,8 @@ if ($menu_id) {
           <?php \Krativ\Helpers\Components::button([
             'url'    => $cta_url,
             'label'  => $cta_label,
-            'variant'=> 'gradient',
-            'class'  => 'w-full justify-center py-3.5 text-center font-semibold shadow-md',
-            'icon'   => 'arrow-right-header',
+            'variant'=> 'primary',
+            'class'  => 'w-full justify-center py-3 text-center',
             'target' => $cta_new_tab ? '_blank' : '_self',
             'rel'    => $cta_new_tab ? 'noopener noreferrer' : '',
           ]); ?>

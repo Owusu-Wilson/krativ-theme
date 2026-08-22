@@ -48,14 +48,10 @@ get_template_part('template-parts/page-hero', null, [
       <?php the_posts_pagination(); ?>
     <?php else: ?>
       <?php
-      $services = [
-        ['Light Gauge Steel Structures', 'Load-bearing building structures manufactured from light gauge steel for residential and commercial projects.'],
-        ['Roofing & Waterproofing', 'Durable roofing sheets and waterproofing systems engineered for Ghana’s climate.'],
-        ['Force Ceiling Systems', 'Precision ceiling systems for a clean, elegant, and durable interior finish.'],
-        ['Design Consultancy', 'Professional architecture and structural engineering advice tailored to each project.'],
-        ['Cost Management & Quantity Surveying', 'Accurate cost planning and quantity surveying to keep every project on budget.'],
-        ['TEG Training ORG', 'Professional training and certification in light gauge steel design and construction.'],
-      ];
+      // Fallback uses the same DB-seeded services as the homepage (via helper fallback).
+      // In production this branch rarely runs because ServiceSeeder populates the CPT,
+      // but it keeps the archive in sync if the DB is empty.
+      $services = \Krativ\Helpers\Services::forArchiveFallback();
       ?>
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <?php foreach ($services as $i => $s): ?>

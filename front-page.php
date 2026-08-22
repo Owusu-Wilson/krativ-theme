@@ -425,18 +425,12 @@ if (empty($project_cards)) {
     <div class="mt-10 flex flex-wrap items-center justify-center gap-5">
       <?php Components::button([
         'url'       => home_url('/contact'),
-        'label'     => __('Get a Quote', 'krativ'),
+        'label'     => __('Make Enquiry', 'krativ'),
         'variant'   => 'primary',
         'class'     => 'shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
         'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
       ]); ?>
-      <?php Components::button([
-        'url'   => 'tel:' . preg_replace('/[^\d+]/', '', $phone),
-        'label' => $phone,
-        'base'  => 'inline-flex font-semibold transition-colors duration-300',
-        'size'  => 'clean',
-        'class' => 'text-sm tracking-wide text-white underline decoration-white/40 underline-offset-8 hover:decoration-white',
-      ]); ?>
+    
     </div>
   </div>
 </section>

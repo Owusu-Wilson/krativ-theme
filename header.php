@@ -20,8 +20,8 @@ $cta_label   = function_exists('get_field') ? (string) get_field('header_cta_lab
 $cta_url     = function_exists('get_field') ? (string) get_field('header_cta_url', 'option')   : '';
 $cta_new_tab = function_exists('get_field') ? (bool) get_field('header_cta_new_tab', 'option') : false;
 
-// Default values explicitly enforcing "Get a Quote" linked to /contact
-if (empty($cta_label)) $cta_label = __('Get a Quote', 'krativ');
+// Default values explicitly enforcing "Make Enquiry" linked to /contact
+if (empty($cta_label)) $cta_label = __('Make Enquiry', 'krativ');
 if (empty($cta_url))   $cta_url   = home_url('/contact');
 
 // Build base menu args
@@ -68,7 +68,7 @@ if ($menu_id) {
         <?php
         echo wp_nav_menu(array_merge($menu_args_base, [
             'container'   => false,
-            'menu_class'  => 'flex items-center gap-6 lg:gap-8  font-medium text-slate-700',
+            'menu_class'  => 'flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-700',
             'items_wrap'  => '<ul id="%1$s" class="%2$s">%3$s</ul>',
             'depth'       => 3,
             'walker'      => new \Krativ\Walkers\PrimaryMenuWalker(),

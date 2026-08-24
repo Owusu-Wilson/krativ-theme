@@ -14,23 +14,23 @@
  * paper-soft, line) — no new custom colors invented.
  */
 
-$hero_frame_fields = [
-  get_field('hero_frame_1', 'option'),
-  get_field('hero_frame_2', 'option'),
-  get_field('hero_frame_3', 'option'),
-];
-$hero_images = [];
-foreach ($hero_frame_fields as $f) {
-  if (is_array($f) && !empty($f['url'])) {
-    $hero_images[] = $f['url'];
-  } elseif (is_string($f) && $f !== '') {
-    $hero_images[] = $f;
+// ── Front-page hero media (Theme Settings → Hero) ────────────────────────────
+$hero_slides = [];
+$acf_slides  = function_exists('get_field') ? get_field('hero_slides', 'option') : [];
+if (is_array($acf_slides)) {
+  foreach ($acf_slides as $row) {
+    $type = ($row['media_type'] ?? 'image') === 'video' ? 'video' : 'image';
+    $src  = $row[$type] ?? '';
+    $src  = is_array($src) ? ($src['url'] ?? '') : (string) $src;
+    if ($src !== '') {
+      $hero_slides[] = ['type' => $type, 'src' => $src];
+    }
   }
 }
-if (empty($hero_images)) {
+if (empty($hero_slides)) {
   $single = get_field('hero_image', 'option');
   $url = is_array($single) ? ($single['url'] ?? '') : (is_string($single) ? $single : '');
-  $hero_images = [$url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80'];
+  $hero_slides = [['type' => 'image', 'src' => $url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80']];
 }
 
 $img = [
@@ -52,120 +52,23 @@ get_header();
 
 <!-- ============================ HERO ============================ -->
 <?php
-$hero_count    = count($hero_images);
-$slide_seconds = 5; // seconds each image is fully visible
-$fade_seconds  = 1.2; // crossfade duration
-$cycle_seconds = max($hero_count, 1) * $slide_seconds;
+// Front page hero style is chosen in Theme Settings → Hero → Front Page Hero Style.
+$front_hero_style  = function_exists('get_field') ? (string) get_field('front_hero_style', 'option') : '';
+$front_hero_styles = apply_filters('krativ_front_hero_styles', ['carousel', 'cinematic']);
+if (!in_array($front_hero_style, (array) $front_hero_styles, true)) {
+  $front_hero_style = 'carousel';
+}
+get_template_part('template-parts/heroes/home-' . $front_hero_style, null, [
+  'slides' => $hero_slides,
+]);
 ?>
-
-<?php if ($hero_count > 1): ?>
-  <style>
-    /* Pure-CSS hero carousel — no JS dependency, so it always animates
-     even if Alpine/JS fails to hydrate on a given page load. */
-    @keyframes tegHeroFade {
-      0% {
-        opacity: 0;
-      }
-
-      <?= round(($fade_seconds / $cycle_seconds) * 100, 2) ?>% {
-        opacity: 1;
-      }
-
-      <?= round((($slide_seconds - $fade_seconds) / $cycle_seconds) * 100, 2) ?>% {
-        opacity: 1;
-      }
-
-      <?= round(($slide_seconds / $cycle_seconds) * 100, 2) ?>% {
-        opacity: 0;
-      }
-
-      100% {
-        opacity: 0;
-      }
-    }
-
-    .teg-hero-slide {
-      animation-name: tegHeroFade;
-      animation-duration: <?= $cycle_seconds ?>s;
-      animation-iteration-count: infinite;
-      animation-timing-function: ease-in-out;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .teg-hero-slide {
-        animation: none !important;
-        opacity: 1 !important;
-      }
-
-      .teg-hero-slide:not(:first-child) {
-        display: none;
-      }
-    }
-  </style>
-<?php endif; ?>
-
-<section class="relative bg-navy text-white">
-
-  <!-- Carousel backgrounds -->
-  <?php foreach ($hero_images as $i => $hero_img): ?>
-    <div
-      class="absolute inset-0 <?= $hero_count > 1 ? 'teg-hero-slide' : '' ?>"
-      style="<?= $hero_count > 1 ? 'animation-delay:' . round($i * $slide_seconds, 2) . 's; opacity:' . ($i === 0 ? '1' : '0') . ';' : 'opacity:1;' ?>">
-      <img
-        src="<?= esc_url($hero_img) ?>"
-        alt=""
-        class="h-full w-full object-cover"
-        loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
-    </div>
-  <?php endforeach; ?>
-
-  <!-- Single overlay: darkest bottom-left (behind the text), fading
-       fully transparent toward the top-right. -->
-  <div class="absolute inset-0 bg-gradient-to-tr from-navy/95 via-navy/55 to-transparent"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
-
-  <div class="relative mx-auto max-w-container-wide px-5 pt-24 pb-32 md:px-8 md:pt-36 md:pb-48">
-    <div class="max-w-3xl">
-      <div class="mb-6 inline-flex items-center gap-3">
-        <span class="h-px w-10 bg-accent"></span>
-        <span class="text-sm font-semibold tracking-[0.2em] text-white/80 uppercase"><?php _e('TEG Ghana Limited', 'krativ'); ?></span>
-      </div>
-
-      <h1 class="text-[2.5rem] leading-[1.05] font-black tracking-tight xs:text-5xl sm:text-6xl lg:text-7xl">
-        <?php _e('Steel, Roofs,', 'krativ'); ?><br />
-        <?php _e('and Smarter Buildings', 'krativ'); ?>
-      </h1>
-
-      <p class="mt-8 max-w-lg text-lg leading-relaxed text-white/70">
-        <?php _e('Since 2015 — light gauge steel, BlueScope roofing, BIM design, and turnkey construction for residential, commercial, and industrial projects across Ghana.', 'krativ'); ?>
-      </p>
-
-      <div class="mt-10 flex flex-wrap items-center gap-5">
-        <?php Components::button([
-          'url'       => home_url('/contact'),
-          'label'     => __('Request a Quote', 'krativ'),
-          'variant'   => 'primary',
-          'class'     => 'shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
-          'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
-        ]); ?>
-        <?php Components::button([
-          'url'   => home_url('/projects'),
-          'label' => __('See Our Work', 'krativ'),
-          'base'  => 'inline-flex font-semibold transition-colors duration-300',
-          'size'  => 'clean',
-          'class' => 'text-sm tracking-wide text-white underline decoration-white/40 underline-offset-8 hover:decoration-white',
-        ]); ?>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- Floating stat card — sits between hero and services. Kept OUTSIDE
      the hero <section> (which uses full-bleed absolute backgrounds) so
      an overflow-hidden on the hero can never clip it. This is a plain
      sibling block, pulled upward with a negative top margin instead of
      relying on the previous section's overflow behaviour. -->
-<div class="relative z-10 mx-auto -mt-20 max-w-container-wide px-5 md:-mt-24 md:px-8">
+<div id="front-stats" class="relative z-10 mx-auto -mt-20 max-w-container-wide px-5 md:-mt-24 md:px-8">
   <div class="grid grid-cols-2 gap-px overflow-hidden rounded-none bg-line shadow-2xl md:grid-cols-4">
     <?php foreach (
       [

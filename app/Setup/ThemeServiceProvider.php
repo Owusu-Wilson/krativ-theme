@@ -42,6 +42,9 @@ class ThemeServiceProvider
         // One-time seeder for the 6 canonical services (idempotent, admin-triggerable).
         ServiceSeeder::registerHooks();
 
+        // Visual thumbnail picker for Theme Settings → Hero → Front Page Hero Style.
+        FrontHeroStyleAdmin::register();
+
         // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
         // Called during theme load (from functions.php) so those hooks are still upcoming.
         AssetRegistrar::register();

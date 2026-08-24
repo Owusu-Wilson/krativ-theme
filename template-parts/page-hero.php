@@ -1,30 +1,14 @@
 <?php
 /**
  * Dark page-header band (ProShield PageHeader style): solid dark overlay,
- * bold white title, subtitle, and a breadcrumb pill.
- * Args: eyebrow, title, subtitle, image (url), breadcrumbs (array of ['label','url']).
+ * bold white title, and subtitle. Breadcrumb rendering lives in
+ * template-parts/breadcrumbs.php.
+ * Args: eyebrow, title, subtitle, image (url).
  */
 $eyebrow  = $args['eyebrow'] ?? '';
 $title    = $args['title'] ?? '';
 $subtitle = $args['subtitle'] ?? '';
 $image    = $args['image'] ?? '';
-
-// Short label for the current breadcrumb — never the long descriptive title.
-$crumb = $args['crumb'] ?? '';
-if ($crumb === '') {
-  if (is_post_type_archive()) {
-    $obj   = get_queried_object();
-    $crumb = $obj->labels->name ?? post_type_archive_title('', false);
-  } elseif (is_singular() || is_page()) {
-    $crumb = get_the_title();
-  } else {
-    $crumb = $title;
-  }
-}
-$breadcrumbs = $args['breadcrumbs'] ?? [
-  ['label' => __('Home', 'krativ'), 'url' => home_url('/')],
-  ['label' => $crumb],
-];
 ?>
 <section class="relative overflow-hidden bg-navy py-20 text-white md:py-28">
   <?php if ($image): ?>
@@ -44,21 +28,11 @@ $breadcrumbs = $args['breadcrumbs'] ?? [
         <?php endif; ?>
       </div>
 
-      <?php if (!empty($breadcrumbs)): ?>
-        <nav class="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-6 py-3 text-sm text-white/80 backdrop-blur-sm" aria-label="<?php esc_attr_e('Breadcrumb', 'krativ'); ?>" data-aos="fade-left">
-          <?php foreach ($breadcrumbs as $i => $crumb):
-            $is_last = $i === count($breadcrumbs) - 1; ?>
-            <?php if (!empty($crumb['url']) && !$is_last): ?>
-              <a href="<?= esc_url($crumb['url']) ?>" class="transition-colors hover:text-white"><?= esc_html($crumb['label']) ?></a>
-            <?php else: ?>
-              <span class="font-medium text-white"><?= esc_html($crumb['label']) ?></span>
-            <?php endif; ?>
-            <?php if (!$is_last): ?>
-              <span class="text-white/40" aria-hidden="true">/</span>
-            <?php endif; ?>
-          <?php endforeach; ?>
-        </nav>
-      <?php endif; ?>
+      <?php get_template_part('template-parts/breadcrumbs', null, [
+        'crumb'       => $args['crumb'] ?? '',
+        'breadcrumbs' => $args['breadcrumbs'] ?? null,
+        'title'       => $title,
+      ]); ?>
     </div>
   </div>
 </section>

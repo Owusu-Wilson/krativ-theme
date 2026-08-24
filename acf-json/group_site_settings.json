@@ -61,11 +61,33 @@
             "placement": "top"
         },
         {
+            "key": "field_front_hero_style",
+            "label": "Front Page Hero Style",
+            "name": "front_hero_style",
+            "type": "radio",
+            "instructions": "Choose the hero section shown on the front page.",
+            "required": 0,
+            "choices": {
+                "carousel": "Carousel \u2014 Crossfading images with left-aligned copy",
+                "cinematic": "Cinematic Slider \u2014 Full-bleed slides, staggered captions, chevron arrows & progress bars"
+            },
+            "other_choice": 0,
+            "save_other_choice": 0,
+            "default_value": "carousel",
+            "layout": "vertical",
+            "return_format": "value",
+            "wrapper": {
+                "width": "",
+                "class": "krativ-front-hero-picker",
+                "id": ""
+            }
+        },
+        {
             "key": "field_hero_image",
             "label": "Hero Background Image",
             "name": "hero_image",
             "type": "image",
-            "instructions": "Upload the background image for the homepage hero section. Recommended size: 2000px wide.",
+            "instructions": "Fallback background image for the homepage hero, used when no slides below are set.",
             "required": 0,
             "return_format": "url",
             "library": "all",
@@ -73,40 +95,74 @@
             "preview_size": "medium"
         },
         {
-            "key": "field_hero_frame_1",
-            "label": "Hero Frame Image 1",
-            "name": "hero_frame_1",
-            "type": "image",
-            "instructions": "First structural frame image for the hero slider. Recommended size: 2000px wide.",
+            "key": "field_hero_slides",
+            "label": "Hero Slides",
+            "name": "hero_slides",
+            "type": "repeater",
+            "instructions": "Slides for the front-page hero carousel/cinematic sections. Each slide can be an image or a self-hosted video.",
             "required": 0,
-            "return_format": "url",
-            "library": "all",
-            "mime_types": "jpg,jpeg,png,webp",
-            "preview_size": "medium"
-        },
-        {
-            "key": "field_hero_frame_2",
-            "label": "Hero Frame Image 2",
-            "name": "hero_frame_2",
-            "type": "image",
-            "instructions": "Second structural frame image for the hero slider. Recommended size: 2000px wide.",
-            "required": 0,
-            "return_format": "url",
-            "library": "all",
-            "mime_types": "jpg,jpeg,png,webp",
-            "preview_size": "medium"
-        },
-        {
-            "key": "field_hero_frame_3",
-            "label": "Hero Frame Image 3",
-            "name": "hero_frame_3",
-            "type": "image",
-            "instructions": "Third structural frame image for the hero slider. Recommended size: 2000px wide.",
-            "required": 0,
-            "return_format": "url",
-            "library": "all",
-            "mime_types": "jpg,jpeg,png,webp",
-            "preview_size": "medium"
+            "layout": "block",
+            "button_label": "Add Slide",
+            "sub_fields": [
+                {
+                    "key": "field_hero_slide_type",
+                    "label": "Media Type",
+                    "name": "media_type",
+                    "type": "select",
+                    "required": 1,
+                    "choices": {
+                        "image": "Image",
+                        "video": "Video"
+                    },
+                    "default_value": "image",
+                    "return_format": "value",
+                    "ui": 1,
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_image",
+                    "label": "Image",
+                    "name": "image",
+                    "type": "image",
+                    "instructions": "Recommended size: 2400px wide.",
+                    "required": 0,
+                    "return_format": "url",
+                    "library": "all",
+                    "mime_types": "jpg,jpeg,png,webp",
+                    "preview_size": "medium",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_hero_slide_type",
+                                "operator": "==",
+                                "value": "image"
+                            }
+                        ]
+                    ],
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_video",
+                    "label": "Video File (MP4/WebM)",
+                    "name": "video",
+                    "type": "file",
+                    "instructions": "Self-hosted video, muted and looping. Recommended: 1080p MP4 under 10MB.",
+                    "required": 0,
+                    "return_format": "url",
+                    "library": "all",
+                    "mime_types": "mp4,webm",
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_hero_slide_type",
+                                "operator": "==",
+                                "value": "video"
+                            }
+                        ]
+                    ],
+                    "parent_repeater": "field_hero_slides"
+                }
+            ]
         },
         {
             "key": "field_site_settings_tab_2",

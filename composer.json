@@ -1,6 +1,12 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
     "name": "krativ/krativ",
+    "authors": [
+        {
+            "name": "Owusu Wilson",
+            "email": "info@owusuwilson.com"
+        }
+    ],
     "description": "Krativ - Premium Engineering WordPress Theme",
     "type": "project",
     "license": "MIT",

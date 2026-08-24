@@ -315,12 +315,12 @@ $partners = [
     <div class="mx-auto max-w-container-wide px-5 py-20 md:px-8 md:py-24">
         <div class="flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left" data-aos="fade-up">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-widest text-white/60"><?php _e('Join Our Team', 'krativ'); ?></p>
+                <p class="text-sm font-semibold uppercase tracking-widest text-white/60"><?php _e('Start your Project', 'krativ'); ?></p>
                 <h2 class="mt-3 text-3xl font-bold leading-tight md:text-4xl">
                     <?php _e('Want to build something great with us?', 'krativ'); ?>
                 </h2>
                 <p class="mt-3 max-w-xl text-white/70">
-                    <?php _e("We're always looking for passionate engineers, designers, and builders to join the TEG Ghana team.", 'krativ'); ?>
+                    <?php _e("We're always ready to bring your dreams into an engineered reality.", 'krativ'); ?>
                 </p>
             </div>
             <?php \Krativ\Helpers\Components::button([

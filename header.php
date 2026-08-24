@@ -46,7 +46,7 @@ if ($menu_id) {
        Not sticky/fixed: sits in normal document flow above the nav, so it
        scrolls away naturally while the nav below (sticky top-0) locks to
        the top the moment this bar has scrolled past. -->
-  <div id="topbar" class="hidden bg-primary-dark text-white lg:block">
+  <div id="topbar" class="hidden bg-accent text-white lg:block">
     <div class="mx-auto flex h-10 max-w-container-wide items-center justify-between px-5 text-xs md:px-8">
       <div class="flex items-center gap-6">
         <span class="flex items-center gap-2">

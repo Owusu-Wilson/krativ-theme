@@ -38,8 +38,47 @@ $captions = [
 ];
 
 $slide_count   = count($media);
-$slide_seconds = 6;
+$slide_seconds = max(2, (int) ($args['duration'] ?? 6));
 ?>
+
+<style>
+  /* Split & Assemble entrance — the image is cut into 4 pieces that fly
+     apart while hidden and assemble when the slide activates.
+     dir-h: horizontal bands · dir-v: vertical strips · dir-d: diagonal wedges */
+  .teg-split .shard {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity .6s ease, transform .9s cubic-bezier(.22, .9, .3, 1);
+  }
+  .teg-split .shard img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .dir-h .shard:nth-child(1) { clip-path: inset(0 0 75% 0);   transform: translateY(-70px) scale(1.04); }
+  .dir-h .shard:nth-child(2) { clip-path: inset(25% 0 50% 0); transform: translateY(70px) scale(1.04); }
+  .dir-h .shard:nth-child(3) { clip-path: inset(50% 0 25% 0); transform: translateY(-70px) scale(1.04); }
+  .dir-h .shard:nth-child(4) { clip-path: inset(75% 0 0 0);   transform: translateY(70px) scale(1.04); }
+
+  .dir-v .shard:nth-child(1) { clip-path: inset(0 75% 0 0);   transform: translateX(-70px) scale(1.04); }
+  .dir-v .shard:nth-child(2) { clip-path: inset(0 50% 0 25%); transform: translateX(70px) scale(1.04); }
+  .dir-v .shard:nth-child(3) { clip-path: inset(0 25% 0 50%); transform: translateX(-70px) scale(1.04); }
+  .dir-v .shard:nth-child(4) { clip-path: inset(0 0 0 75%);   transform: translateX(70px) scale(1.04); }
+
+  .dir-d .shard:nth-child(1) { clip-path: polygon(0 0, 100% 0, 50% 50%);    transform: translate(-60px, -80px) scale(1.04); }
+  .dir-d .shard:nth-child(2) { clip-path: polygon(100% 0, 100% 100%, 50% 50%); transform: translate(80px, -60px) scale(1.04); }
+  .dir-d .shard:nth-child(3) { clip-path: polygon(100% 100%, 0 100%, 50% 50%); transform: translate(60px, 80px) scale(1.04); }
+  .dir-d .shard:nth-child(4) { clip-path: polygon(0 100%, 0 0, 50% 50%);    transform: translate(-80px, 60px) scale(1.04); }
+
+  .teg-slide.is-active .teg-split .shard { opacity: 1; transform: none; }
+  .teg-slide.is-active .shard:nth-child(1) { transition-delay: .05s; }
+  .teg-slide.is-active .shard:nth-child(2) { transition-delay: .15s; }
+  .teg-slide.is-active .shard:nth-child(3) { transition-delay: .25s; }
+  .teg-slide.is-active .shard:nth-child(4) { transition-delay: .35s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .teg-split .shard { transition: none; transform: none; opacity: 1; }
+  }
+</style>
 
 <section
   class="relative flex min-h-[max(480px,calc(100svh-15rem))] flex-col justify-center overflow-hidden bg-navy text-white lg:min-h-[max(520px,calc(100svh-9.5rem))]"
@@ -54,17 +93,30 @@ $slide_seconds = 6;
       this.timer = setInterval(() => { this.active = (this.active + 1) % this.total; }, <?= $slide_seconds * 1000 ?>);
     }
   }"
-  x-init="restart()"
+  x-init="
+    // Static markup ships with slide 1 active (no-JS first paint). Once
+    // Alpine boots, strip those seed classes so :class bindings own the state.
+    $el.querySelectorAll('.teg-slide').forEach((el) => {
+      el.classList.remove('is-active', 'opacity-100', 'opacity-0', 'z-[1]', 'z-0');
+    });
+    restart();
+  "
 >
 
   <!-- Backgrounds: all present in the DOM at all times, opacity-driven.
-       First one is opacity-100 by default via plain class — works with zero JS. -->
+       First one is visible by default via plain class — works with zero JS.
+       Videos autoplay muted and loop; images may use the split entrance. -->
   <?php foreach ($media as $i => $m):
     $is_video = ($m['type'] ?? 'image') === 'video';
+    $dir      = [
+      'split-horizontal' => 'dir-h',
+      'split-vertical'   => 'dir-v',
+      'split-diagonal'   => 'dir-d',
+    ][$m['anim'] ?? ''] ?? null;
     ?>
     <div
-      class="absolute inset-0 transition-opacity duration-1000 ease-in-out <?= $i === 0 ? 'opacity-100' : 'opacity-0' ?>"
-      :class="active === <?= $i ?> ? 'opacity-100 z-[1]' : 'opacity-0 z-0'"
+      class="teg-slide absolute inset-0 transition-opacity duration-1000 ease-in-out <?= $i === 0 ? 'is-active opacity-100' : 'opacity-0' ?>"
+      :class="active === <?= $i ?> ? 'is-active opacity-100 z-[1]' : 'opacity-0 z-0'"
     >
       <?php if ($is_video): ?>
         <video
@@ -75,6 +127,14 @@ $slide_seconds = 6;
           tabindex="-1" aria-hidden="true"
           x-effect="active === <?= $i ?> ? ($el.play().catch(() => {})) : $el.pause()"
         ></video>
+      <?php elseif ($dir): ?>
+        <div class="teg-split <?= $dir ?> absolute inset-0 overflow-hidden" aria-hidden="true">
+          <?php for ($k = 0; $k < 4; $k++): ?>
+            <div class="shard">
+              <img src="<?= esc_url($m['src']) ?>" alt="" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
+            </div>
+          <?php endfor; ?>
+        </div>
       <?php else: ?>
         <img src="<?= esc_url($m['src']) ?>" alt="" class="h-full w-full object-cover" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
       <?php endif; ?>
@@ -85,12 +145,12 @@ $slide_seconds = 6;
   <div class="absolute inset-0 z-[2] bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
 
   <!-- Prev / Next arrows -->
-  <button @click="prev()" aria-label="<?php esc_attr_e('Previous slide', 'krativ'); ?>" class="group absolute top-1/2 left-4 z-20 hidden -translate-y-1/2 md:left-8 md:block">
+  <button @click="prev()" aria-label="<?php esc_attr_e('Previous slide', 'krativ'); ?>" class="group absolute top-1/2 left-4 z-20 hidden -translate-y-1/2 cursor-pointer md:left-8 md:block">
     <svg class="h-8 w-8 text-white/50 transition-colors group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
     </svg>
   </button>
-  <button @click="next()" aria-label="<?php esc_attr_e('Next slide', 'krativ'); ?>" class="group absolute top-1/2 right-4 z-20 hidden -translate-y-1/2 md:right-8 md:block">
+  <button @click="next()" aria-label="<?php esc_attr_e('Next slide', 'krativ'); ?>" class="group absolute top-1/2 right-4 z-20 hidden -translate-y-1/2 cursor-pointer md:right-8 md:block">
     <svg class="h-8 w-8 text-white/50 transition-colors group-hover:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
     </svg>

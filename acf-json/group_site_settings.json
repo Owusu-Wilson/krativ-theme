@@ -161,8 +161,47 @@
                         ]
                     ],
                     "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_anim",
+                    "label": "Entrance Animation",
+                    "name": "entrance_animation",
+                    "type": "select",
+                    "instructions": "Image slides only \u2014 video slides always use a smooth crossfade.",
+                    "required": 0,
+                    "choices": {
+                        "fade": "Fade (current)",
+                        "split-horizontal": "Split & Assemble \u2014 Horizontal",
+                        "split-vertical": "Split & Assemble \u2014 Vertical",
+                        "split-diagonal": "Split & Assemble \u2014 Diagonal"
+                    },
+                    "default_value": "fade",
+                    "return_format": "value",
+                    "ui": 1,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_hero_slide_type",
+                                "operator": "==",
+                                "value": "image"
+                            }
+                        ]
+                    ],
+                    "parent_repeater": "field_hero_slides"
                 }
             ]
+        },
+        {
+            "key": "field_hero_slide_duration",
+            "label": "Slide Stay Time (seconds)",
+            "name": "slide_duration",
+            "type": "number",
+            "instructions": "How long each hero slide stays fully visible before auto-playing to the next. All slides loop continuously.",
+            "required": 0,
+            "default_value": 6,
+            "min": 2,
+            "max": 30,
+            "step": 1
         },
         {
             "key": "field_site_settings_tab_2",

@@ -37,7 +37,7 @@ $captions = [
 ];
 
 $slide_count   = count($media);
-$slide_seconds = 6;
+$slide_seconds = max(2, (int) ($args['duration'] ?? 6));
 $ctas          = [
   ['label' => __('Get Your Estimate', 'krativ'), 'url' => home_url('/contact'), 'variant' => 'primary'],
   ['label' => __('View Services', 'krativ'), 'url' => home_url('/services'), 'variant' => 'outline'],
@@ -58,13 +58,48 @@ $ctas          = [
   .teg-cap > *:nth-child(3) { transition-delay: .41s; }
   .teg-cap > *:nth-child(4) { transition-delay: .54s; }
 
-  /* Slow settle-zoom on the active slide's photo */
-  .teg-slide img { transform: scale(1.07); transition: transform 6s ease-out; }
-  .teg-slide.is-active img { transform: scale(1); }
+  /* Slow settle-zoom on the active slide's plain photo (split slides
+     animate their own shards instead). */
+  .teg-slide > img { transform: scale(1.07); transition: transform 6s ease-out; }
+  .teg-slide.is-active > img { transform: scale(1); }
+
+  /* Split & Assemble entrance — image cut into 4 pieces that fly apart
+     while hidden and assemble when the slide activates.
+     dir-h: horizontal bands · dir-v: vertical strips · dir-d: diagonal wedges */
+  .teg-split .shard {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity .6s ease, transform .9s cubic-bezier(.22, .9, .3, 1);
+  }
+  .teg-split .shard img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .dir-h .shard:nth-child(1) { clip-path: inset(0 0 75% 0);   transform: translateY(-70px) scale(1.04); }
+  .dir-h .shard:nth-child(2) { clip-path: inset(25% 0 50% 0); transform: translateY(70px) scale(1.04); }
+  .dir-h .shard:nth-child(3) { clip-path: inset(50% 0 25% 0); transform: translateY(-70px) scale(1.04); }
+  .dir-h .shard:nth-child(4) { clip-path: inset(75% 0 0 0);   transform: translateY(70px) scale(1.04); }
+
+  .dir-v .shard:nth-child(1) { clip-path: inset(0 75% 0 0);   transform: translateX(-70px) scale(1.04); }
+  .dir-v .shard:nth-child(2) { clip-path: inset(0 50% 0 25%); transform: translateX(70px) scale(1.04); }
+  .dir-v .shard:nth-child(3) { clip-path: inset(0 25% 0 50%); transform: translateX(-70px) scale(1.04); }
+  .dir-v .shard:nth-child(4) { clip-path: inset(0 0 0 75%);   transform: translateX(70px) scale(1.04); }
+
+  .dir-d .shard:nth-child(1) { clip-path: polygon(0 0, 100% 0, 50% 50%);    transform: translate(-60px, -80px) scale(1.04); }
+  .dir-d .shard:nth-child(2) { clip-path: polygon(100% 0, 100% 100%, 50% 50%); transform: translate(80px, -60px) scale(1.04); }
+  .dir-d .shard:nth-child(3) { clip-path: polygon(100% 100%, 0 100%, 50% 50%); transform: translate(60px, 80px) scale(1.04); }
+  .dir-d .shard:nth-child(4) { clip-path: polygon(0 100%, 0 0, 50% 50%);    transform: translate(-80px, 60px) scale(1.04); }
+
+  .teg-slide.is-active .teg-split .shard { opacity: 1; transform: none; }
+  .teg-slide.is-active .shard:nth-child(1) { transition-delay: .05s; }
+  .teg-slide.is-active .shard:nth-child(2) { transition-delay: .15s; }
+  .teg-slide.is-active .shard:nth-child(3) { transition-delay: .25s; }
+  .teg-slide.is-active .shard:nth-child(4) { transition-delay: .35s; }
 
   @media (prefers-reduced-motion: reduce) {
     .teg-cap > * { transition: none; opacity: 1; transform: none; }
-    .teg-slide img { transition: none; transform: none; }
+    .teg-slide img, .teg-split .shard { transition: none; transform: none; }
+    .teg-split .shard { opacity: 1; }
   }
 </style>
 
@@ -100,6 +135,11 @@ $ctas          = [
     $overlay = $i % 2 === 0
       ? 'bg-gradient-to-r from-navy/95 via-navy/55 to-transparent'
       : 'bg-gradient-to-l from-navy/95 via-navy/55 to-transparent';
+    $dir     = [
+      'split-horizontal' => 'dir-h',
+      'split-vertical'   => 'dir-v',
+      'split-diagonal'   => 'dir-d',
+    ][$m['anim'] ?? ''] ?? null;
     ?>
     <!-- Slide background -->
     <div
@@ -116,6 +156,14 @@ $ctas          = [
           tabindex="-1" aria-hidden="true"
           x-effect="active === <?= $i ?> ? ($el.play().catch(() => {})) : $el.pause()"
         ></video>
+      <?php elseif ($dir): ?>
+        <div class="teg-split <?= $dir ?> absolute inset-0 overflow-hidden" aria-hidden="true">
+          <?php for ($k = 0; $k < 4; $k++): ?>
+            <div class="shard">
+              <img src="<?= esc_url($m['src']) ?>" alt="" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
+            </div>
+          <?php endfor; ?>
+        </div>
       <?php else: ?>
         <img src="<?= esc_url($m['src']) ?>" alt="" class="h-full w-full object-cover" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
       <?php endif; ?>
@@ -170,12 +218,12 @@ $ctas          = [
     <?php endforeach; ?>
   </div>
 
-  <!-- Edge chevron arrows (Kallyas znSlickNav): translucent, slide inward on hover -->
+  <!-- Edge chevron arrows (Kallyas znSlickNav): translucent, brighten on hover -->
   <button
     type="button"
     @click="prev()"
     aria-label="<?php esc_attr_e('Previous slide', 'krativ'); ?>"
-    class="absolute top-1/2 left-4 z-20 hidden -translate-y-1/2 opacity-40 transition-all duration-300 hover:left-2 hover:opacity-100 md:block lg:left-8"
+    class="absolute top-1/2 left-4 z-20 hidden -translate-y-1/2 cursor-pointer opacity-40 transition-opacity duration-300 hover:opacity-100 md:block lg:left-8"
   >
     <svg class="h-11 w-11 text-white" fill="none" viewBox="0 0 256 256" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="184,16 72,128 184,240"></polyline>
@@ -185,7 +233,7 @@ $ctas          = [
     type="button"
     @click="next()"
     aria-label="<?php esc_attr_e('Next slide', 'krativ'); ?>"
-    class="absolute top-1/2 right-4 z-20 hidden -translate-y-1/2 opacity-40 transition-all duration-300 hover:right-2 hover:opacity-100 md:block lg:right-8"
+    class="absolute top-1/2 right-4 z-20 hidden -translate-y-1/2 cursor-pointer opacity-40 transition-opacity duration-300 hover:opacity-100 md:block lg:right-8"
   >
     <svg class="h-11 w-11 text-white" fill="none" viewBox="0 0 256 256" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="72,16 184,128 72,240"></polyline>

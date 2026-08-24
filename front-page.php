@@ -23,15 +23,27 @@ if (is_array($acf_slides)) {
     $src  = $row[$type] ?? '';
     $src  = is_array($src) ? ($src['url'] ?? '') : (string) $src;
     if ($src !== '') {
-      $hero_slides[] = ['type' => $type, 'src' => $src];
+      // Legacy values ('split') map to the horizontal variant.
+      $anim = match ($row['entrance_animation'] ?? 'fade') {
+        'split', 'split-horizontal' => 'split-horizontal',
+        'split-vertical'            => 'split-vertical',
+        'split-diagonal'            => 'split-diagonal',
+        default                     => 'fade',
+      };
+      $hero_slides[] = [
+        'type' => $type,
+        'src'  => $src,
+        'anim' => $anim,
+      ];
     }
   }
 }
 if (empty($hero_slides)) {
   $single = get_field('hero_image', 'option');
   $url = is_array($single) ? ($single['url'] ?? '') : (is_string($single) ? $single : '');
-  $hero_slides = [['type' => 'image', 'src' => $url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80']];
+  $hero_slides = [['type' => 'image', 'src' => $url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80', 'anim' => 'fade']];
 }
+$hero_duration = max(2, (int) get_field('slide_duration', 'option') ?: 6);
 
 $img = [
   'about_bg' => get_field('about_bg', 'option') ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
@@ -59,7 +71,8 @@ if (!in_array($front_hero_style, (array) $front_hero_styles, true)) {
   $front_hero_style = 'carousel';
 }
 get_template_part('template-parts/heroes/home-' . $front_hero_style, null, [
-  'slides' => $hero_slides,
+  'slides'   => $hero_slides,
+  'duration' => $hero_duration,
 ]);
 ?>
 

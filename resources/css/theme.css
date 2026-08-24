@@ -57,6 +57,9 @@
   --container-container-narrow: 820px;
   --container-container-default: 1200px;
   --container-container-wide: 1360px;
+  /* Main header only — extends slightly past the page-content demarcation
+     (40px each side) for an overhang effect. */
+  --container-container-header: 1700px;
 
   --spacing-section: 7rem;
   --spacing-section-sm: 4.5rem;

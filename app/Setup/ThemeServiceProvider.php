@@ -48,6 +48,9 @@ class ThemeServiceProvider
         // Dedicated Hero Slides management page (Krativ → Hero Slides).
         HeroSlidesManager::register();
 
+        // Contact form storage + Krativ → Messages page.
+        ContactMessages::register();
+
         // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
         // Called during theme load (from functions.php) so those hooks are still upcoming.
         AssetRegistrar::register();

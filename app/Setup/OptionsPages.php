@@ -74,7 +74,7 @@ class OptionsPages
             [
                 'label' => __('Hero Slides', 'krativ'), 'value' => $slides,
                 'desc'  => __('Media set for the front-page hero carousel.', 'krativ'),
-                'link'  => $settingsUrl, 'linkLabel' => __('Configure slides', 'krativ'),
+                'link'  => admin_url('admin.php?page=krativ-hero-slides'), 'linkLabel' => __('Configure slides', 'krativ'),
             ],
             [
                 'label' => __('Team Members', 'krativ'), 'value' => $team,

@@ -141,7 +141,7 @@ $slide_seconds = max(2, (int) ($args['duration'] ?? 6));
     </div>
   <?php endforeach; ?>
 
-  <div class="absolute inset-0 z-[2] bg-gradient-to-tr from-navy/95 via-navy/55 to-transparent"></div>
+  <div class="absolute inset-0 z-[2] bg-gradient-to-r from-navy/95 via-navy/45 to-transparent"></div>
   <div class="absolute inset-0 z-[2] bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
 
   <!-- Prev / Next arrows -->
@@ -156,52 +156,78 @@ $slide_seconds = max(2, (int) ($args['duration'] ?? 6));
     </svg>
   </button>
 
-  <!-- Slide content: same pattern — slide 0 visible by default, no JS required -->
+  <!-- Slide content: same pattern — slide 0 visible by default, no JS required.
+       Copy comes from Theme Settings → Hero → Hero Slides; presets fill blanks. -->
   <div class="relative z-10 mx-auto max-w-container-wide px-5 pt-24 pb-32 md:px-8 md:pt-36 md:pb-48">
-    <?php foreach ($media as $i => $m): $cap = $captions[$i % count($captions)]; ?>
+    <?php
+    $resolve_cta = static function ($cta, string $fallbackLabel) {
+        return !empty($cta['url'])
+          ? ['label' => ($cta['label'] ?? '') !== '' ? $cta['label'] : $fallbackLabel, 'url' => $cta['url']]
+          : null;
+    };
+    ?>
+    <?php foreach ($media as $i => $m):
+      $preset = $captions[$i % count($captions)];
+      $pick   = static function (string $key) use ($m, $preset) {
+          return ($m[$key] ?? '') !== '' ? $m[$key] : ($preset[$key] ?? '');
+      };
+      $cta1 = $resolve_cta($m['cta_1'] ?? null, __('Make Enquiries', 'krativ'));
+      $cta2 = $resolve_cta($m['cta_2'] ?? null, __('View Services', 'krativ'));
+      ?>
       <div
         class="transition-opacity duration-700 <?= $i === 0 ? 'opacity-100' : 'hidden opacity-0' ?>"
         :class="active === <?= $i ?> ? 'block opacity-100' : 'hidden opacity-0'"
       >
 
-        <?php if (($cap['variant'] ?? 'clean') === 'bars'): ?>
+        <?php if (($preset['variant'] ?? 'clean') === 'bars'): ?>
           <!-- "Bars" variant -->
+          <?php $bar_cta = $cta1 ?: $preset['cta']; ?>
           <div class="max-w-2xl space-y-1">
             <p class="inline-block bg-black/40 px-5 py-3 text-sm font-semibold tracking-[0.15em] text-white/90 uppercase backdrop-blur-sm">
-              <?= esc_html($cap['eyebrow']) ?>
+              <?= esc_html($pick('eyebrow')) ?>
             </p>
             <div class="flex flex-wrap items-stretch">
               <h1 class="bg-black/40 px-5 py-4 text-2xl font-bold text-white backdrop-blur-sm sm:text-3xl md:text-4xl">
-                <?= esc_html($cap['heading']) ?>
+                <?= esc_html($pick('heading_pre') !== '' ? $pick('heading_pre') : $preset['heading']) ?>
               </h1>
-              <a href="<?= esc_url($cap['cta']['url']) ?>" class="flex items-center bg-accent px-6 text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-accent-hover">
-                <?= esc_html($cap['cta']['label']) ?>
+              <a href="<?= esc_url($bar_cta['url']) ?>" class="flex items-center bg-accent px-6 text-sm font-bold tracking-wide text-white uppercase transition-colors hover:bg-accent-hover">
+                <?= esc_html($bar_cta['label']) ?>
               </a>
             </div>
             <p class="inline-block bg-black/30 px-5 py-3 text-sm text-white/80 backdrop-blur-sm">
-              <?= esc_html($cap['subtext']) ?>
+              <?= esc_html($pick('subtext')) ?>
             </p>
           </div>
 
         <?php else: ?>
           <!-- "Clean" variant -->
           <div class="max-w-3xl">
-            <div class="mb-6 inline-flex items-center gap-3">
-              <span class="h-px w-10 bg-accent"></span>
-              <span class="text-sm font-semibold tracking-[0.2em] text-white/80 uppercase"><?= esc_html($cap['eyebrow']) ?></span>
-            </div>
+            <?php if ($pick('eyebrow') !== ''): ?>
+              <div class="mb-6 inline-flex items-center gap-3">
+                <span class="h-px w-10 bg-accent"></span>
+                <span class="text-sm font-semibold tracking-[0.2em] text-white/80 uppercase"><?= esc_html($pick('eyebrow')) ?></span>
+              </div>
+            <?php endif; ?>
 
             <h1 class="text-[2.5rem] leading-[1.05] font-black tracking-tight sm:text-6xl lg:text-7xl">
-              <?= esc_html($cap['heading_pre']) ?><br />
-              <span class="font-medium italic"><?= esc_html($cap['heading_bold']) ?></span>
+              <?= esc_html($pick('heading_pre')) ?><br />
+              <span class="font-medium"><?= esc_html($pick('heading_bold')) ?></span>
             </h1>
 
-            <p class="mt-8 max-w-lg text-lg leading-relaxed text-white/70">
-              <?= esc_html($cap['subtext']) ?>
-            </p>
+            <?php if ($pick('subtext') !== ''): ?>
+              <p class="mt-8 max-w-lg text-lg leading-relaxed text-white/70">
+                <?= esc_html($pick('subtext')) ?>
+              </p>
+            <?php endif; ?>
 
+            <?php
+            $buttons = [];
+            if ($cta1) { $buttons[] = ['label' => $cta1['label'], 'url' => $cta1['url'], 'variant' => 'primary']; }
+            if ($cta2) { $buttons[] = ['label' => $cta2['label'], 'url' => $cta2['url'], 'variant' => 'outline']; }
+            if (!$buttons) { $buttons = $preset['buttons']; }
+            ?>
             <div class="mt-10 flex flex-wrap items-center gap-5">
-              <?php foreach ($cap['buttons'] as $btn): ?>
+              <?php foreach ($buttons as $btn): ?>
                 <?php Components::button([
                   'url'       => $btn['url'],
                   'label'     => $btn['label'],

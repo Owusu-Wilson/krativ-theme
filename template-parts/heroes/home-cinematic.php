@@ -20,28 +20,54 @@ if (empty($media)) {
 // Caption presets, cycled across slides (Kallyas-style per-slide content).
 $captions = [
   [
-    'eyebrow' => __('TEG Ghana Limited', 'krativ'),
-    'title'   => __('We Provide Effective Roofing Solutions', 'krativ'),
-    'subtext' => __('Our team is dedicated to delivering top-tier roofing solutions, focused on quality craftsmanship and client satisfaction.', 'krativ'),
+    'eyebrow'      => __('TEG Ghana Limited', 'krativ'),
+    'heading_pre'  => __('We Provide Effective', 'krativ'),
+    'heading_bold' => __('Roofing Solutions', 'krativ'),
+    'subtext'      => __('Our team is dedicated to delivering top-tier roofing solutions, focused on quality craftsmanship and client satisfaction.', 'krativ'),
   ],
   [
-    'eyebrow' => __('Steel • Roofing • Construction', 'krativ'),
-    'title'   => __('A Trusted Partner That Will Build Your Vision', 'krativ'),
-    'subtext' => __('Since 2015 — light gauge steel, BlueScope roofing, BIM design, and turnkey construction across Ghana.', 'krativ'),
+    'eyebrow'      => __('Steel • Roofing • Construction', 'krativ'),
+    'heading_pre'  => __('A Trusted Partner That', 'krativ'),
+    'heading_bold' => __('Will Build Your Vision', 'krativ'),
+    'subtext'      => __('Since 2015 — light gauge steel, BlueScope roofing, BIM design, and turnkey construction across Ghana.', 'krativ'),
   ],
   [
-    'eyebrow' => __('Engineering Excellence', 'krativ'),
-    'title'   => __('Built to Last, Designed to Impress', 'krativ'),
-    'subtext' => __('Structural design, manufacturing, and installation delivered under one roof.', 'krativ'),
+    'eyebrow'      => __('Engineering Excellence', 'krativ'),
+    'heading_pre'  => __('Built to Last,', 'krativ'),
+    'heading_bold' => __('Designed to Impress', 'krativ'),
+    'subtext'      => __('Structural design, manufacturing, and installation delivered under one roof.', 'krativ'),
   ],
 ];
 
 $slide_count   = count($media);
 $slide_seconds = max(2, (int) ($args['duration'] ?? 6));
-$ctas          = [
-  ['label' => __('Get Your Estimate', 'krativ'), 'url' => home_url('/contact'), 'variant' => 'primary'],
+$default_ctas  = [
+  ['label' => __('Make Enquiries', 'krativ'), 'url' => home_url('/contact'), 'variant' => 'primary'],
   ['label' => __('View Services', 'krativ'), 'url' => home_url('/services'), 'variant' => 'outline'],
 ];
+// Per-slide copy from Theme Settings, falling back to the presets above.
+$resolve_slide = static function (array $m, array $preset) use ($default_ctas): array {
+    $pick = static function (string $key) use ($m, $preset) {
+        return ($m[$key] ?? '') !== '' ? $m[$key] : ($preset[$key] ?? '');
+    };
+    $cta = static function ($link, string $fallbackLabel) {
+        if (!empty($link['url'])) {
+            return ['label' => ($link['label'] ?? '') !== '' ? $link['label'] : $fallbackLabel, 'url' => $link['url']];
+        }
+        return null;
+    };
+    $c1 = $cta($m['cta_1'] ?? null, $default_ctas[0]['label']);
+    $c2 = $cta($m['cta_2'] ?? null, $default_ctas[1]['label']);
+    if ($c1) { $c1['variant'] = 'primary'; }
+    if ($c2) { $c2['variant'] = 'outline'; }
+    return [
+      'eyebrow'      => $pick('eyebrow'),
+      'heading_pre'  => $pick('heading_pre'),
+      'heading_bold' => $pick('heading_bold'),
+      'subtext'      => $pick('subtext'),
+      'ctas'         => array_values(array_filter([$c1, $c2])) ?: $default_ctas,
+    ];
+};
 ?>
 
 <style>
@@ -132,9 +158,8 @@ $ctas          = [
 >
 
   <?php foreach ($media as $i => $m):
-    $overlay = $i % 2 === 0
-      ? 'bg-gradient-to-r from-navy/95 via-navy/55 to-transparent'
-      : 'bg-gradient-to-l from-navy/95 via-navy/55 to-transparent';
+    // Overlay fades left→right: strong behind the text, revealing the image
+    // toward the right edge of the frame.
     $dir     = [
       'split-horizontal' => 'dir-h',
       'split-vertical'   => 'dir-v',
@@ -167,14 +192,14 @@ $ctas          = [
       <?php else: ?>
         <img src="<?= esc_url($m['src']) ?>" alt="" class="h-full w-full object-cover" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
       <?php endif; ?>
-      <div class="absolute inset-0 <?= $overlay ?>"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/45 to-transparent"></div>
     </div>
   <?php endforeach; ?>
 
   <!-- Captions -->
   <div class="relative z-10 mx-auto flex w-full max-w-container-wide flex-1 items-center px-5 py-16 md:px-8 md:py-20">
     <?php foreach ($media as $i => $m):
-      $cap      = $captions[$i % count($captions)];
+      $cap      = $resolve_slide($m, $captions[$i % count($captions)]);
       $from_dir = $i % 2 === 0 ? 'fromleft' : 'fromright';
       ?>
       <div
@@ -187,7 +212,10 @@ $ctas          = [
         </div>
 
         <h1 class="max-w-3xl text-[2.5rem] leading-[1.08] font-black tracking-tight sm:text-5xl lg:text-6xl">
-          <?= esc_html($cap['title']) ?>
+          <?= esc_html($cap['heading_pre']) ?>
+          <?php if (($cap['heading_bold'] ?? '') !== ''): ?>
+            <br /><span class="font-medium"><?= esc_html($cap['heading_bold']) ?></span>
+          <?php endif; ?>
         </h1>
 
         <!-- Kallyas separator line: hairlines with an accent segment -->
@@ -202,7 +230,7 @@ $ctas          = [
         </p>
 
         <div class="mt-9 flex flex-wrap items-center gap-4">
-          <?php foreach ($ctas as $btn): ?>
+          <?php foreach ($cap['ctas'] as $btn): ?>
             <?php Components::button([
               'url'       => $btn['url'],
               'label'     => $btn['label'],

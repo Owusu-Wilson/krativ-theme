@@ -188,6 +188,64 @@
                         ]
                     ],
                     "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_eyebrow",
+                    "label": "Eyebrow Text",
+                    "name": "eyebrow",
+                    "type": "text",
+                    "instructions": "Small kicker line shown above the headline.",
+                    "required": 0,
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_heading_pre",
+                    "label": "Headline",
+                    "name": "heading_pre",
+                    "type": "text",
+                    "instructions": "First line of the slide headline.",
+                    "required": 0,
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_heading_bold",
+                    "label": "Headline Accent",
+                    "name": "heading_bold",
+                    "type": "text",
+                    "instructions": "Second line of the headline, styled as the italic accent.",
+                    "required": 0,
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_subtext",
+                    "label": "Subtext",
+                    "name": "subtext",
+                    "type": "textarea",
+                    "instructions": "Supporting paragraph below the headline.",
+                    "required": 0,
+                    "rows": 3,
+                    "new_lines": "",
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_cta_1",
+                    "label": "Button 1 (Primary)",
+                    "name": "cta_1",
+                    "type": "link",
+                    "instructions": "Primary action button. Title becomes the button label.",
+                    "required": 0,
+                    "return_format": "array",
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
+                    "key": "field_hero_slide_cta_2",
+                    "label": "Button 2 (Secondary)",
+                    "name": "cta_2",
+                    "type": "link",
+                    "instructions": "Secondary action button. Title becomes the button label.",
+                    "required": 0,
+                    "return_format": "array",
+                    "parent_repeater": "field_hero_slides"
                 }
             ]
         },

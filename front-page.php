@@ -15,6 +15,12 @@
  */
 
 // ── Front-page hero media (Theme Settings → Hero) ────────────────────────────
+$hero_cta = static function ($link): array {
+    $label = is_array($link) ? trim((string) ($link['title'] ?? '')) : '';
+    $url   = is_array($link) ? (string) ($link['url'] ?? '') : '';
+    return ['label' => $label, 'url' => $url];
+};
+
 $hero_slides = [];
 $acf_slides  = function_exists('get_field') ? get_field('hero_slides', 'option') : [];
 if (is_array($acf_slides)) {
@@ -31,9 +37,15 @@ if (is_array($acf_slides)) {
         default                     => 'fade',
       };
       $hero_slides[] = [
-        'type' => $type,
-        'src'  => $src,
-        'anim' => $anim,
+        'type'         => $type,
+        'src'          => $src,
+        'anim'         => $anim,
+        'eyebrow'      => trim((string) ($row['eyebrow'] ?? '')),
+        'heading_pre'  => trim((string) ($row['heading_pre'] ?? '')),
+        'heading_bold' => trim((string) ($row['heading_bold'] ?? '')),
+        'subtext'      => trim((string) ($row['subtext'] ?? '')),
+        'cta_1'        => $hero_cta($row['cta_1'] ?? null),
+        'cta_2'        => $hero_cta($row['cta_2'] ?? null),
       ];
     }
   }
@@ -41,7 +53,11 @@ if (is_array($acf_slides)) {
 if (empty($hero_slides)) {
   $single = get_field('hero_image', 'option');
   $url = is_array($single) ? ($single['url'] ?? '') : (is_string($single) ? $single : '');
-  $hero_slides = [['type' => 'image', 'src' => $url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80', 'anim' => 'fade']];
+  $hero_slides = [[
+    'type' => 'image', 'src' => $url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
+    'anim' => 'fade', 'eyebrow' => '', 'heading_pre' => '', 'heading_bold' => '', 'subtext' => '',
+    'cta_1' => ['label' => '', 'url' => ''], 'cta_2' => ['label' => '', 'url' => ''],
+  ]];
 }
 $hero_duration = max(2, (int) get_field('slide_duration', 'option') ?: 6);
 

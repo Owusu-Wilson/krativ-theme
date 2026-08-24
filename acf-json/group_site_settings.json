@@ -1,6 +1,6 @@
 {
     "key": "group_site_settings",
-    "title": "Site Settings",
+    "title": "Krativ Settings",
     "fields": [
         {
             "key": "field_site_settings_tab_0",
@@ -846,7 +846,7 @@
             {
                 "param": "options_page",
                 "operator": "==",
-                "value": "site-settings"
+                "value": "krativ-settings"
             }
         ]
     ],

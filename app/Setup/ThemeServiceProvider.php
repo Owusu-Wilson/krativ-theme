@@ -45,6 +45,9 @@ class ThemeServiceProvider
         // Visual thumbnail picker for Theme Settings → Hero → Front Page Hero Style.
         FrontHeroStyleAdmin::register();
 
+        // Vertical sidebar-tab UI for the Hero Slides repeater (Krativ → Settings).
+        HeroSlidesAdminUi::register();
+
         // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
         // Called during theme load (from functions.php) so those hooks are still upcoming.
         AssetRegistrar::register();

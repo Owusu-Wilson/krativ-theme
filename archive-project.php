@@ -30,7 +30,7 @@ get_template_part('template-parts/page-hero', null, [
           'url'   => get_post_type_archive_link('project'),
           'label' => __('All', 'krativ'),
           'size'  => 'sm',
-          'class' => $all_active ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:border-accent hover:text-accent',
+          'class' => $all_active ? 'border border-accent bg-accent text-white' : 'border border-line text-muted hover:border-accent hover:text-accent',
         ]);
         foreach ($categories as $cat):
           $cat_active = is_tax('project-category', $cat->slug);
@@ -38,7 +38,7 @@ get_template_part('template-parts/page-hero', null, [
             'url'   => get_term_link($cat),
             'label' => $cat->name,
             'size'  => 'sm',
-            'class' => $cat_active ? 'border-accent bg-accent text-white' : 'border-line text-muted hover:border-accent hover:text-accent',
+            'class' => $cat_active ? 'border border-accent bg-accent text-white' : 'border border-line text-muted hover:border-accent hover:text-accent',
           ]);
         endforeach; ?>
       </div>

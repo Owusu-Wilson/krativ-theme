@@ -8,7 +8,7 @@ get_header();
 
 get_template_part('template-parts/page-hero', null, [
   'page_slug' => 'projects',
-  'eyebrow'   => __('Our Work', 'krativ'),
+  'eyebrow'   => __('', 'krativ'),
   'title'     => post_type_archive_title('', false) ?: __('Projects', 'krativ'),
   'subtitle'  => __('A selection of light gauge steel structures, roofing, and ceiling projects delivered across Ghana.', 'krativ'),
   'image'     => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',

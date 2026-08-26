@@ -23,6 +23,7 @@ class ThemeServiceProvider
         add_filter('request', [$instance, 'disambiguateProjectCategory']);
         add_action('acf/init', [$instance, 'registerOptionsPages']);
         add_action('wp_head', [DesignSettings::class, 'output'], 50);
+        add_action('pre_get_posts', [$instance, 'setPostsPerPage']);
 
         add_filter('block_categories_all', [$instance, 'registerBlockCategory'], 10, 2);
 
@@ -199,5 +200,16 @@ class ThemeServiceProvider
             }
         }
         return $query_vars;
+    }
+
+    public function setPostsPerPage(\WP_Query $query): void
+    {
+        if (is_admin() || !$query->is_main_query()) {
+            return;
+        }
+
+        if ($query->is_post_type_archive('project')) {
+            $query->set('posts_per_page', 9);
+        }
     }
 }

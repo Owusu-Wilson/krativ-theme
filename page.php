@@ -2,7 +2,8 @@
 
 <?php while (have_posts()): the_post(); ?>
   <?php get_template_part('template-parts/page-hero', null, [
-    'title' => get_the_title(),
+    'page_slug' => get_post_field('post_name', get_the_ID()),
+    'title'     => get_the_title(),
   ]); ?>
 
   <article id="post-<?php the_ID(); ?>" <?php post_class('bg-paper'); ?>>

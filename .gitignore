@@ -6,3 +6,9 @@
 /.nova
 /.vscode
 /.zed
+
+# FTP deploy secrets & state
+.deploy.env
+.deploy-commit
+.khs-debug.json
+deploy.sh

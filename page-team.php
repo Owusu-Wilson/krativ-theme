@@ -7,10 +7,11 @@
 get_header();
 
 get_template_part('template-parts/page-hero', null, [
-    'eyebrow'  => __('Our Team', 'krativ'),
-    'title'    => __('The people behind TEG Ghana', 'krativ'),
-    'subtitle' => __('A multidisciplinary team designing, engineering, and installing light gauge steel across Ghana.', 'krativ'),
-    'image'    => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=2000&q=80',
+    'page_slug' => 'team',
+    'eyebrow'   => __('Our Team', 'krativ'),
+    'title'     => __('The people behind TEG Ghana', 'krativ'),
+    'subtitle'  => __('A multidisciplinary team designing, engineering, and installing light gauge steel across Ghana.', 'krativ'),
+    'image'     => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=2000&q=80',
 ]);
 
 // Pull all team data from options

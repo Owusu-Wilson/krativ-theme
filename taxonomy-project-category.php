@@ -8,10 +8,11 @@ get_header();
 
 $term = get_queried_object();
 get_template_part('template-parts/page-hero', null, [
-  'eyebrow'  => __('Our Work', 'krativ'),
-  'title'    => $term ? $term->name : __('Projects', 'krativ'),
-  'subtitle' => $term && $term->description ? $term->description : sprintf(__('Projects in the &ldquo;%s&rdquo; category.', 'krativ'), $term->name),
-  'image'    => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
+  'page_slug' => 'project-category',
+  'eyebrow'   => __('Our Work', 'krativ'),
+  'title'     => $term ? $term->name : __('Projects', 'krativ'),
+  'subtitle'  => $term && $term->description ? $term->description : sprintf(__('Projects in the &ldquo;%s&rdquo; category.', 'krativ'), $term->name),
+  'image'     => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
 ]);
 ?>
 

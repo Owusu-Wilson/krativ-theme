@@ -6,10 +6,11 @@
 get_header();
 
 get_template_part('template-parts/page-hero', null, [
-    'eyebrow'  => __('About Us', 'krativ'),
-    'title'    => __('Design, Engineering &amp; Technology Solutions for Modern Construction', 'krativ'),
-    'subtitle' => __('TEG Ghana Limited — an engineering and construction company delivering smart, reliable building solutions across Ghana since 2015.', 'krativ'),
-    'image'    => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
+    'page_slug' => 'about',
+    'eyebrow'   => __('About Us', 'krativ'),
+    'title'     => __('Design, Engineering &amp; Technology Solutions for Modern Construction', 'krativ'),
+    'subtitle'  => __('TEG Ghana Limited — an engineering and construction company delivering smart, reliable building solutions across Ghana since 2015.', 'krativ'),
+    'image'     => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
 ]);
 ?>
 
@@ -158,7 +159,7 @@ get_template_part('template-parts/page-hero', null, [
 </section>
 
 <!-- ============================================================
-     4. VISION / MISSION / COMMITMENT — editorial overlay panel
+     4. VISION / MISSION — editorial overlay panel
      ============================================================ -->
 <section class="relative overflow-hidden bg-primary-navy text-white">
   <img src="https://images.unsplash.com/photo-1541976590-713941681591?w=2000&q=80"
@@ -167,31 +168,28 @@ get_template_part('template-parts/page-hero', null, [
   <div class="absolute inset-0 bg-gradient-to-b from-primary-navy via-primary-navy/95 to-primary-navy"></div>
 
   <div class="relative mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
-    <div class="grid gap-12 lg:grid-cols-[1fr_2fr]">
+    <div class="grid gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-10 items-stretch">
 
       <!-- Vision -->
       <div class="relative" data-aos="fade-up">
-        <span class="pointer-events-none absolute -left-2 -top-10 select-none text-[7rem] font-bold leading-none text-white/5 md:text-[9rem]">01</span>
-        <p class="relative text-lg font-semibold uppercase tracking-widest text-accent-teal"><?php _e('Vision', 'krativ'); ?></p>
-        <p class="relative mt-4 text-2xl font-medium leading-snug md:text-[1.75rem]">
+        <span class="inline-block bg-white rounded-sm px-4 py-2 text-lg font-semibold uppercase tracking-widest text-accent-teal"><?php _e('Vision', 'krativ'); ?></span>
+        <p class="mt-6 text-2xl font-medium leading-snug md:text-[1.75rem]">
           <?php _e('To be a leading engineering and construction technology company delivering innovative and sustainable solutions across Africa.', 'krativ'); ?>
         </p>
       </div>
 
-      <!-- Divider -->
-      <div class="hidden border-l border-white/15 lg:block"></div>
+      <!-- Vertical divider (desktop only) -->
+      <div class="hidden lg:block h-full w-px bg-white" aria-hidden="true"></div>
 
       <!-- Mission -->
-      <div class="relative -mt-2 lg:col-start-2 lg:row-start-1 lg:pl-14" data-aos="fade-up" data-aos-delay="100">
-        <span class="pointer-events-none absolute -left-4 -top-10 select-none text-[7rem] font-bold leading-none text-white/5 md:text-[9rem] lg:left-6">02</span>
-        <p class="relative text-lg font-semibold uppercase tracking-widest text-accent-teal"><?php _e('Mission', 'krativ'); ?></p>
-        <p class="relative mt-4 text-2xl font-medium leading-snug md:text-[1.75rem]">
+      <div class="relative" data-aos="fade-up" data-aos-delay="100">
+        <span class="inline-block bg-white rounded-sm px-4 py-2 text-lg font-semibold uppercase tracking-widest text-accent-teal"><?php _e('Mission', 'krativ'); ?></span>
+        <p class="mt-6 text-2xl font-medium leading-snug md:text-[1.75rem]">
           <?php _e('To provide world-class engineering, digital construction, and building technology solutions through innovation, quality, professionalism, and integrity.', 'krativ'); ?>
         </p>
       </div>
     </div>
 
-   
   </div>
 </section>
  
@@ -260,7 +258,7 @@ get_template_part('template-parts/page-hero', null, [
 
 
 <!-- ============================================================
-     7. TESTIMONIALS — carousel with navigation
+     7. TESTIMONIALS — infinite auto-scrolling carousel
      ============================================================ -->
 <section class="bg-paper overflow-hidden">
   <div class="mx-auto max-w-container-wide px-5 py-24 md:px-8 md:py-32">
@@ -275,28 +273,18 @@ get_template_part('template-parts/page-hero', null, [
       
       <!-- Carousel Controls -->
       <div class="flex items-center gap-3">
-        <?php \Krativ\Helpers\Components::button([
-          'tag'     => 'button',
-          'base'    => 'flex items-center justify-center transition-all duration-300 disabled:opacity-30',
-          'size'    => 'clean',
-          'class'   => 'testimonial-prev w-12 h-12 rounded-full border-2 border-line text-muted hover:border-accent hover:text-accent hover:bg-accent/5',
-          'content' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>',
-          'attrs'   => ['aria-label' => __('Previous testimonial', 'krativ')],
-        ]); ?>
-        <?php \Krativ\Helpers\Components::button([
-          'tag'     => 'button',
-          'base'    => 'flex items-center justify-center transition-all duration-300 disabled:opacity-30',
-          'size'    => 'clean',
-          'class'   => 'testimonial-next w-12 h-12 rounded-full border-2 border-line text-muted hover:border-accent hover:text-accent hover:bg-accent/5',
-          'content' => '<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>',
-          'attrs'   => ['aria-label' => __('Next testimonial', 'krativ')],
-        ]); ?>
+        <button class="testimonial-prev flex items-center justify-center w-12 h-12 rounded-full border-2 border-line text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300" aria-label="Previous testimonial">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button class="testimonial-next flex items-center justify-center w-12 h-12 rounded-full border-2 border-line text-muted hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300" aria-label="Next testimonial">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
     </div>
 
     <!-- Carousel Container -->
-    <div class="testimonial-carousel relative" data-aos="fade-up" data-aos-delay="100">
-      <div class="testimonial-track flex transition-transform duration-500 ease-out will-change-transform">
+    <div class="testimonial-carousel relative overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+      <div class="testimonial-track flex">
         <?php
         $testimonials = [
           [
@@ -330,9 +318,11 @@ get_template_part('template-parts/page-hero', null, [
             'rating' => 5,
           ],
         ];
-        foreach ($testimonials as $t):
+        // Render slides twice for seamless loop
+        for ($loop = 0; $loop < 2; $loop++):
+          foreach ($testimonials as $t):
         ?>
-          <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 flex-shrink-0 px-3 first:pl-0 last:pr-0">
+          <div class="testimonial-slide flex-shrink-0 px-3" style="width: 33.333%;">
             <div class="h-full bg-white p-8 md:p-10 border border-line hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
               <!-- Stars -->
               <div class="flex gap-1 mb-6">
@@ -358,13 +348,11 @@ get_template_part('template-parts/page-hero', null, [
               </div>
             </div>
           </div>
-        <?php endforeach; ?>
+        <?php
+          endforeach;
+        endfor;
+        ?>
       </div>
-    </div>
-
-    <!-- Dots Indicator -->
-    <div class="flex justify-center gap-2 mt-8 testimonial-dots">
-      <!-- Populated by JS -->
     </div>
 
   </div>
@@ -373,92 +361,89 @@ get_template_part('template-parts/page-hero', null, [
 <script>
 (function() {
   const track = document.querySelector('.testimonial-track');
-  const slides = document.querySelectorAll('.testimonial-slide');
+  const carousel = document.querySelector('.testimonial-carousel');
   const prevBtn = document.querySelector('.testimonial-prev');
   const nextBtn = document.querySelector('.testimonial-next');
-  const dotsContainer = document.querySelector('.testimonial-dots');
   
-  if (!track || slides.length === 0) return;
+  if (!track) return;
   
+  const slides = track.querySelectorAll('.testimonial-slide');
+  const totalSlides = slides.length / 2; // Half because we duplicated
   let currentIndex = 0;
-  let slidesPerView = 1;
+  let autoScrollTimer = null;
+  const scrollDuration = 500; // ms for smooth transition
   
-  function getSlidesPerView() {
-    if (window.innerWidth >= 1024) return 3;
-    if (window.innerWidth >= 768) return 2;
-    return 1;
+  function getSlideWidth() {
+    return slides[0].offsetWidth;
   }
   
-  function updateSlidesPerView() {
-    slidesPerView = getSlidesPerView();
-    updateCarousel();
-    generateDots();
+  function updatePosition(animate = true) {
+    const slideWidth = getSlideWidth();
+    const offset = -(currentIndex * slideWidth);
+    
+    if (animate) {
+      track.style.transition = `transform ${scrollDuration}ms ease-out`;
+    } else {
+      track.style.transition = 'none';
+    }
+    track.style.transform = `translateX(${offset}px)`;
   }
   
-  function updateCarousel() {
-    const slideWidth = slides[0].offsetWidth;
-    track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-    
-    // Update buttons
-    if (prevBtn) prevBtn.disabled = currentIndex === 0;
-    if (nextBtn) nextBtn.disabled = currentIndex >= slides.length - slidesPerView;
-    
-    // Update dots
-    const dots = dotsContainer.querySelectorAll('button');
-    dots.forEach((dot, i) => {
-      if (i === currentIndex) {
-        dot.classList.add('bg-accent', 'w-8');
-        dot.classList.remove('bg-line', 'w-2');
+  function startAutoScroll() {
+    stopAutoScroll();
+    autoScrollTimer = setInterval(() => {
+      currentIndex++;
+      if (currentIndex >= totalSlides) {
+        // Reset without animation
+        currentIndex = 0;
+        updatePosition(false);
+        // Force reflow then animate to index 1
+        track.offsetHeight;
+        currentIndex = 1;
+        updatePosition(true);
       } else {
-        dot.classList.remove('bg-accent', 'w-8');
-        dot.classList.add('bg-line', 'w-2');
+        updatePosition(true);
       }
-    });
+    }, 3000);
   }
   
-  function generateDots() {
-    if (!dotsContainer) return;
-    dotsContainer.innerHTML = '';
-    const maxIndex = Math.max(0, slides.length - slidesPerView);
-    for (let i = 0; i <= maxIndex; i++) {
-      const dot = document.createElement('button');
-      dot.className = 'h-2 rounded-full transition-all duration-300 ' + (i === currentIndex ? 'bg-accent w-8' : 'bg-line w-2');
-      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-      dot.addEventListener('click', () => {
-        currentIndex = i;
-        updateCarousel();
-      });
-      dotsContainer.appendChild(dot);
+  function stopAutoScroll() {
+    if (autoScrollTimer) {
+      clearInterval(autoScrollTimer);
+      autoScrollTimer = null;
     }
   }
   
+  // Pause on hover
+  if (carousel) {
+    carousel.addEventListener('mouseenter', stopAutoScroll);
+    carousel.addEventListener('mouseleave', startAutoScroll);
+  }
+  
+  // Arrow button navigation
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      if (currentIndex > 0) {
-        currentIndex--;
-        updateCarousel();
+      stopAutoScroll();
+      currentIndex--;
+      if (currentIndex < 0) {
+        currentIndex = totalSlides - 1;
       }
+      updatePosition(true);
+      startAutoScroll();
     });
   }
   
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      if (currentIndex < slides.length - slidesPerView) {
-        currentIndex++;
-        updateCarousel();
+      stopAutoScroll();
+      currentIndex++;
+      if (currentIndex >= totalSlides) {
+        currentIndex = 0;
       }
+      updatePosition(true);
+      startAutoScroll();
     });
   }
-  
-  window.addEventListener('resize', () => {
-    const newSlidesPerView = getSlidesPerView();
-    if (newSlidesPerView !== slidesPerView) {
-      currentIndex = Math.min(currentIndex, Math.max(0, slides.length - newSlidesPerView));
-      updateSlidesPerView();
-    } else {
-      updateCarousel();
-    }
-  });
   
   // Touch support
   let startX = 0;
@@ -467,10 +452,7 @@ get_template_part('template-parts/page-hero', null, [
   track.addEventListener('touchstart', (e) => {
     startX = e.touches[0].clientX;
     isDragging = true;
-  }, { passive: true });
-  
-  track.addEventListener('touchmove', () => {
-    if (!isDragging) return;
+    stopAutoScroll();
   }, { passive: true });
   
   track.addEventListener('touchend', (e) => {
@@ -480,17 +462,21 @@ get_template_part('template-parts/page-hero', null, [
     const diff = startX - endX;
     
     if (Math.abs(diff) > 50) {
-      if (diff > 0 && currentIndex < slides.length - slidesPerView) {
+      if (diff > 0) {
         currentIndex++;
-      } else if (diff < 0 && currentIndex > 0) {
+        if (currentIndex >= totalSlides) currentIndex = 0;
+      } else {
         currentIndex--;
+        if (currentIndex < 0) currentIndex = totalSlides - 1;
       }
-      updateCarousel();
+      updatePosition(true);
     }
+    startAutoScroll();
   }, { passive: true });
   
   // Init
-  updateSlidesPerView();
+  updatePosition(false);
+  startAutoScroll();
 })();
 </script>
 

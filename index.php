@@ -1,8 +1,9 @@
 <?php get_header(); ?>
 
 <?php get_template_part('template-parts/page-hero', null, [
-  'eyebrow'  => __('Journal', 'krativ'),
-  'title'    => __('Field notes & industry insight', 'krativ'),
+  'page_slug' => 'blog',
+  'eyebrow'   => __('Journal', 'krativ'),
+  'title'     => __('Field notes & industry insight', 'krativ'),
 ]); ?>
 
 <section class="bg-paper">

@@ -3,12 +3,27 @@
  * Dark page-header band (ProShield PageHeader style): solid dark overlay,
  * bold white title, and subtitle. Breadcrumb rendering lives in
  * template-parts/breadcrumbs.php.
- * Args: eyebrow, title, subtitle, image (url).
+ * Args: eyebrow, title, subtitle, image (url), page_slug (string).
  */
-$eyebrow  = $args['eyebrow'] ?? '';
-$title    = $args['title'] ?? '';
-$subtitle = $args['subtitle'] ?? '';
-$image    = $args['image'] ?? '';
+$page_slug = $args['page_slug'] ?? '';
+$eyebrow   = $args['eyebrow'] ?? '';
+$title     = $args['title'] ?? '';
+$subtitle  = $args['subtitle'] ?? '';
+$image     = $args['image'] ?? '';
+
+// Check ACF Page Headers settings for overrides
+if ($page_slug && function_exists('get_field')) {
+    $page_headers = get_field('page_headers', 'option') ?: [];
+    foreach ($page_headers as $header) {
+        if (isset($header['page_slug']) && $header['page_slug'] === $page_slug) {
+            $eyebrow   = $header['eyebrow'] ?? $eyebrow;
+            $title     = $header['title'] ?? $title;
+            $subtitle  = $header['subtitle'] ?? $subtitle;
+            $image     = $header['background_image'] ?? $image;
+            break;
+        }
+    }
+}
 ?>
 <section class="relative overflow-hidden bg-navy py-20 text-white md:py-28">
   <?php if ($image): ?>

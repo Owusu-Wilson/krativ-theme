@@ -84,10 +84,11 @@ $contact_icons = [
 ];
 
 get_template_part('template-parts/page-hero', null, [
-  'eyebrow'  => __('', 'krativ'),
-  'title'    => __('Contact Us', 'krativ'),
-  'subtitle' => __('We are always ready to help you and answer your questions', 'krativ'),
-  'image'    => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
+  'page_slug' => 'contact',
+  'eyebrow'   => __('', 'krativ'),
+  'title'     => __('Contact Us', 'krativ'),
+  'subtitle'  => __('We are always ready to help you and answer your questions', 'krativ'),
+  'image'     => 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2000&q=80',
 ]);
 ?>
 

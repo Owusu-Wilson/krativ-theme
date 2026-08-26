@@ -85,12 +85,13 @@ while (have_posts()): the_post();
 
       <div class="relative z-10 mx-auto max-w-container-wide px-5 pb-16 pt-28 md:px-8 md:pb-20 md:pt-36">
 <?php \Krativ\Helpers\Components::button([
-'url'   => get_post_type_archive_link('project'),
-'label' => __('All Projects', 'krativ'),
-'base'  => 'inline-flex items-center gap-2 font-medium transition-colors duration-300',
-'size'  => 'clean',
-'class' => 'text-sm text-white/80 hover:text-white',
-'icon'  => 'arrow-left',
+'url'      => get_post_type_archive_link('project'),
+'label'    => __('All Projects', 'krativ'),
+'base'     => 'inline-flex items-center gap-2 font-medium transition-colors duration-300',
+'size'     => 'clean',
+'class'    => 'text-sm text-white/80 hover:text-white',
+'icon'     => 'arrow-left',
+'icon_pos' => 'left',
         ]); ?>
         <h1 class="mt-6 max-w-3xl text-4xl font-bold leading-tight md:text-6xl"><?php the_title(); ?></h1>
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-white/80">
@@ -202,7 +203,7 @@ while (have_posts()): the_post();
               <!-- Related Projects -->
               <?php if (!empty($related_ids)): ?>
                 <div class="border border-line bg-white">
-                  <div class="border-b border-line bg-accent px-5 py-3">
+                  <div class="border-b border-line bg-blue-950 px-5 py-3">
                     <h2 class="text-[10px] font-bold uppercase tracking-widest text-white/80">
                       <?= __('Related Projects', 'krativ') ?>
                     </h2>
@@ -247,7 +248,7 @@ while (have_posts()): the_post();
               <?php endif; ?>
 
               <!-- CTA -->
-              <div class="border border-accent bg-accent p-6 text-center">
+              <div class="border border-accent bg-blue-950 p-6 text-center">
                 <h3 class="text-lg font-bold text-white"><?= __('Ready to Build?', 'krativ') ?></h3>
                 <p class="mt-2 text-sm text-white/80 leading-relaxed">
                   <?= __('Let\'s discuss your next project and bring your vision to life.', 'krativ') ?>

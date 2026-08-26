@@ -38,15 +38,7 @@ while (have_posts()): the_post();
       <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/85 to-navy/50"></div>
 
       <div class="relative z-10 mx-auto max-w-container-wide px-5 pb-16 pt-28 md:px-8 md:pb-20 md:pt-36">
-<?php \Krativ\Helpers\Components::button([
-'url'   => get_post_type_archive_link('service'),
-'label' => __('All Services', 'krativ'),
-'base'  => 'inline-flex items-center gap-2 font-medium transition-colors duration-300',
-'size'  => 'clean',
-'class' => 'text-sm text-white/80 hover:text-white',
-'icon'  => 'arrow-left',
-        ]); ?>
-        <div class="mt-6 flex items-center gap-4">
+        <div class="flex items-center gap-4">
           <?php if ($icon): ?>
             <?= wp_get_attachment_image($icon, 'thumbnail', false, ['class' => 'h-14 w-14 object-contain', 'alt' => '']); ?>
           <?php endif; ?>
@@ -138,7 +130,7 @@ while (have_posts()): the_post();
               <!-- Other Services — no images, same panel style as single-project.php Related Projects -->
               <?php if (!empty($other_service_ids)): ?>
                 <div class="border border-line bg-white">
-                  <div class="border-b border-line bg-accent px-5 py-3">
+                  <div class="border-b border-line bg-blue-950 px-5 py-3">
                     <h2 class="text-xs font-bold uppercase tracking-widest text-white/80"><?= __('Other Services', 'krativ') ?></h2>
                   </div>
                   <ul class="divide-y divide-line">
@@ -180,7 +172,7 @@ while (have_posts()): the_post();
               <?php endif; ?>
 
               <!-- CTA -->
-              <div class="border border-accent bg-accent p-6 text-center">
+              <div class="border border-accent bg-blue-950 p-6 text-center">
                 <h3 class="text-xl font-bold text-white md:text-2xl"><?= __('Interested in this Service?', 'krativ') ?></h3>
                 <p class="mt-2 text-sm leading-relaxed text-white/80">
                   <?= __('Get in touch with our team for a quote or to discuss your requirements.', 'krativ') ?>

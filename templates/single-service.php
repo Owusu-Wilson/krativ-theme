@@ -38,15 +38,7 @@ while (have_posts()): the_post();
       <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/85 to-navy/50"></div>
 
       <div class="relative z-10 mx-auto max-w-container-wide px-5 pb-16 pt-28 md:px-8 md:pb-20 md:pt-36">
-<?php \Krativ\Helpers\Components::button([
-'url'   => get_post_type_archive_link('service'),
-'label' => __('All Services', 'krativ'),
-'base'  => 'inline-flex items-center gap-2 font-medium transition-colors duration-300',
-'size'  => 'clean',
-'class' => 'text-sm text-white/80 hover:text-white',
-'icon'  => 'arrow-left',
-        ]); ?>
-        <div class="mt-6 flex items-center gap-4">
+        <div class="flex items-center gap-4">
           <?php if ($icon): ?>
             <?= wp_get_attachment_image($icon, 'thumbnail', false, ['class' => 'h-14 w-14 object-contain', 'alt' => '']); ?>
           <?php endif; ?>

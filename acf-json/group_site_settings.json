@@ -765,6 +765,87 @@
             ]
         },
         {
+            "key": "field_page_headers_tab",
+            "label": "Page Headers",
+            "name": "",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_page_headers_intro",
+            "label": "",
+            "name": "",
+            "type": "message",
+            "message": "Customize the hero header section for each page. Leave fields empty to use the default values hardcoded in the template.",
+            "new_lines": "wpautop"
+        },
+        {
+            "key": "field_page_headers_repeater",
+            "label": "Page Headers",
+            "name": "page_headers",
+            "type": "repeater",
+            "instructions": "Add header customizations for each page. The page slug must match exactly (e.g., 'about', 'contact', 'team', 'blog').",
+            "required": 0,
+            "layout": "block",
+            "button_label": "Add Page Header",
+            "sub_fields": [
+                {
+                    "key": "field_page_header_slug",
+                    "label": "Page Slug",
+                    "name": "page_slug",
+                    "type": "text",
+                    "instructions": "Enter the page slug exactly as it appears in the URL (e.g., 'about', 'contact', 'team', 'blog').",
+                    "required": 1,
+                    "placeholder": "e.g. about",
+                    "parent_repeater": "field_page_headers_repeater"
+                },
+                {
+                    "key": "field_page_header_image",
+                    "label": "Background Image",
+                    "name": "background_image",
+                    "type": "image",
+                    "instructions": "Replace the default background image for this page's hero section. Recommended size: 2000px wide.",
+                    "required": 0,
+                    "return_format": "url",
+                    "library": "all",
+                    "mime_types": "jpg,jpeg,png,webp",
+                    "preview_size": "medium",
+                    "parent_repeater": "field_page_headers_repeater"
+                },
+                {
+                    "key": "field_page_header_eyebrow",
+                    "label": "Eyebrow Text",
+                    "name": "eyebrow",
+                    "type": "text",
+                    "instructions": "Small label shown above the main title (e.g., 'About Us', 'Contact').",
+                    "required": 0,
+                    "placeholder": "e.g. About Us",
+                    "parent_repeater": "field_page_headers_repeater"
+                },
+                {
+                    "key": "field_page_header_title",
+                    "label": "Title",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Main heading text displayed in the hero section.",
+                    "required": 0,
+                    "placeholder": "e.g. Design, Engineering & Technology Solutions",
+                    "parent_repeater": "field_page_headers_repeater"
+                },
+                {
+                    "key": "field_page_header_subtitle",
+                    "label": "Subtitle",
+                    "name": "subtitle",
+                    "type": "textarea",
+                    "instructions": "Supporting text shown below the title.",
+                    "required": 0,
+                    "rows": 2,
+                    "placeholder": "e.g. TEG Ghana Limited — engineering and construction company...",
+                    "parent_repeater": "field_page_headers_repeater"
+                }
+            ]
+        },
+        {
             "key": "field_design_tab",
             "label": "Design",
             "name": "",

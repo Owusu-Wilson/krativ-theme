@@ -5,9 +5,10 @@
 get_header();
 
 get_template_part('template-parts/page-hero', null, [
-  'eyebrow'  => __('Journal', 'krativ'),
-  'title'    => __('Field notes & industry insight', 'krativ'),
-  'subtitle' => __('Updates from our projects, thinking on light gauge steel, and the practices shaping modern construction in Ghana.', 'krativ'),
+  'page_slug' => 'blog',
+  'eyebrow'   => __('Journal', 'krativ'),
+  'title'     => __('Field notes & industry insight', 'krativ'),
+  'subtitle'  => __('Updates from our projects, thinking on light gauge steel, and the practices shaping modern construction in Ghana.', 'krativ'),
 ]);
 
 $journal = new WP_Query([

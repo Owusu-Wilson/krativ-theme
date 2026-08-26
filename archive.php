@@ -1,9 +1,10 @@
 <?php get_header(); ?>
 
 <?php get_template_part('template-parts/page-hero', null, [
-  'eyebrow'  => __('Archive', 'krativ'),
-  'title'    => wp_strip_all_tags(get_the_archive_title()),
-  'subtitle' => wp_strip_all_tags(get_the_archive_description()),
+  'page_slug' => 'archive',
+  'eyebrow'   => __('Archive', 'krativ'),
+  'title'     => wp_strip_all_tags(get_the_archive_title()),
+  'subtitle'  => wp_strip_all_tags(get_the_archive_description()),
 ]); ?>
 
 <section class="bg-paper">

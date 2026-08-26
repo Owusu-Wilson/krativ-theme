@@ -6,10 +6,11 @@
 get_header();
 
 get_template_part('template-parts/page-hero', null, [
-  'eyebrow'  => __('Products & Services', 'krativ'),
-  'title'    => __('Products, systems & professional services', 'krativ'),
-  'subtitle' => __('From structural design and light gauge steel manufacturing to roofing, ceilings, cost management, and training.', 'krativ'),
-  'image'    => 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=2000&q=80',
+  'page_slug' => 'services',
+  'eyebrow'   => __('Products & Services', 'krativ'),
+  'title'     => __('Products, systems & professional services', 'krativ'),
+  'subtitle'  => __('From structural design and light gauge steel manufacturing to roofing, ceilings, cost management, and training.', 'krativ'),
+  'image'     => 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=2000&q=80',
 ]);
 ?>
 

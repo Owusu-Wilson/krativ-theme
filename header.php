@@ -12,6 +12,21 @@
 
 <?php wp_body_open(); ?>
 
+<!-- Page Loader -->
+<div id="site-loader" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-paper transition-opacity duration-500">
+  <div class="loader"></div>
+</div>
+<script>
+(function(){
+  var loader = document.getElementById('site-loader');
+  if (!loader) return;
+  window.addEventListener('load', function(){
+    loader.style.opacity = '0';
+    setTimeout(function(){ loader.remove(); }, 500);
+  });
+})();
+</script>
+
 <?php
 // ── ACF header options ────────────────────────────────────────────────────────
 $menu_id     = function_exists('get_field') ? (int) get_field('header_nav_menu', 'option')     : 0;

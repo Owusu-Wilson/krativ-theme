@@ -54,19 +54,6 @@ class Services
     }
 
     /**
-     * For front-page.php: [number, title, description] numeric arrays.
-     *
-     * @return array<int, array{0:string,1:string,2:string}>
-     */
-    public static function forFrontPage(): array
-    {
-        return array_map(
-            fn (array $s) => [$s['number'], $s['title'], $s['description']],
-            self::defaults()
-        );
-    }
-
-    /**
      * For archive-service.php fallback: [title, description] pairs.
      *
      * @return array<int, array{0:string,1:string}>

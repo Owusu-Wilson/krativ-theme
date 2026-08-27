@@ -7,7 +7,7 @@ use Krativ\PostTypes\Project;
 use Krativ\PostTypes\Service;
 use Krativ\Setup\OptionsPages;
 use Krativ\Taxonomies\ProjectCategory;
-use Krativ\Taxonomies\ServiceType;
+
 
 class ThemeServiceProvider
 {
@@ -24,6 +24,9 @@ class ThemeServiceProvider
         add_action('acf/init', [$instance, 'registerOptionsPages']);
         add_action('wp_head', [DesignSettings::class, 'output'], 50);
         add_action('pre_get_posts', [$instance, 'setPostsPerPage']);
+        add_filter('manage_service_posts_columns', [$instance, 'addThumbnailColumn']);
+        add_action('manage_service_posts_custom_column', [$instance, 'renderThumbnailColumn'], 10, 2);
+        add_action('admin_head', [$instance, 'serviceThumbnailColumnWidth']);
 
         add_filter('block_categories_all', [$instance, 'registerBlockCategory'], 10, 2);
 
@@ -76,7 +79,6 @@ class ThemeServiceProvider
     public function registerTaxonomies(): void
     {
         (new ProjectCategory())->register();
-        (new ServiceType())->register();
     }
 
     public function registerBlocks(): void
@@ -211,5 +213,36 @@ class ThemeServiceProvider
         if ($query->is_post_type_archive('project')) {
             $query->set('posts_per_page', 9);
         }
+    }
+
+    public function addThumbnailColumn(array $columns): array
+    {
+        $new = [];
+        foreach ($columns as $key => $label) {
+            $new[$key] = $label;
+            if ($key === 'cb') {
+                $new['thumbnail'] = __('Featured Image', 'krativ');
+            }
+        }
+        return $new;
+    }
+
+    public function renderThumbnailColumn(string $column, int $post_id): void
+    {
+        if ($column !== 'thumbnail') {
+            return;
+        }
+        if (has_post_thumbnail($post_id)) {
+            echo get_the_post_thumbnail($post_id, [120, 120]);
+        }
+    }
+
+    public function serviceThumbnailColumnWidth(): void
+    {
+        $screen = get_current_screen();
+        if (!$screen || $screen->post_type !== 'service' || $screen->base !== 'edit') {
+            return;
+        }
+        echo '<style>.column-thumbnail{width:140px!important}</style>';
     }
 }

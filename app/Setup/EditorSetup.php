@@ -29,7 +29,6 @@ class EditorSetup
 
         register_nav_menus([
             'primary' => __('Primary Menu', 'krativ'),
-            'footer'  => __('Footer Menu', 'krativ'),
         ]);
     }
 }

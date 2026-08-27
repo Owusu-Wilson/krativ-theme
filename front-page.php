@@ -349,7 +349,7 @@ if ($project_q->have_posts()) {
       'url'      => get_permalink(),
       'image'    => get_the_post_thumbnail_url(get_the_ID(), 'large') ?: '',
       'cat'      => ($terms && !is_wp_error($terms)) ? $terms[0]->name : (get_field('project_type') ?: __('Project', 'krativ')),
-      'location' => get_field('project_location') ?: '',
+      'location' => get_field('location') ?: '',
     ];
   }
   wp_reset_postdata();

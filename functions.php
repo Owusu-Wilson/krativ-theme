@@ -12,4 +12,3 @@ if (is_file(__DIR__ . '/vendor/autoload.php')) {
 
 require_once __DIR__ . '/app/Helpers/Components.php';
 require_once __DIR__ . '/app/Helpers/TeamIcons.php';
-require_once __DIR__ . '/inc/acf-services.php';

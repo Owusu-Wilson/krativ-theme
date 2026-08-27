@@ -103,11 +103,6 @@
   color: transparent;
 }
 
-.text-outline {
-  -webkit-text-stroke: 1px var(--color-accent);
-  color: transparent;
-}
-
 .gradient-bg {
   background-image: linear-gradient(135deg, var(--color-grad-start), var(--color-grad-end));
 }
@@ -119,22 +114,4 @@
 
 .gradient-btn:hover {
   opacity: 0.9;
-}
-
-/* ---- Hero entrance (plays on load, staggered via inline animation-delay) ---- */
-@keyframes heroRise {
-  from { opacity: 0; transform: translateY(26px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.hero-rise {
-  opacity: 0;
-  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-rise {
-    animation: none;
-    opacity: 1;
-  }
 }

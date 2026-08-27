@@ -298,6 +298,4 @@ get_template_part('template-parts/page-hero', null, [
     </div>
 </section>
 
-<?php get_footer(); ?></section>
-
 <?php get_footer(); ?>

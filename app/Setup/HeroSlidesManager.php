@@ -340,11 +340,6 @@ class HeroSlidesManager
         panes().forEach(function(p, pi) { p.classList.toggle('is-current', pi === i); });
     }
 
-    function currentPane() {
-        var i = [...listEl.querySelectorAll('.khs-item')].findIndex(function(x) { return x.classList.contains('is-active'); });
-        return panes()[Math.max(i, 0)] || null;
-    }
-
     /* ── media library ─────────────────────────────── */
     function openMedia(btn) {
         var pane = btn.closest('.khs-pane');

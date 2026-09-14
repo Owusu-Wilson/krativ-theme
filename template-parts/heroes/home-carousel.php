@@ -141,8 +141,7 @@ $slide_seconds = max(2, (int) ($args['duration'] ?? 6));
     </div>
   <?php endforeach; ?>
 
-  <div class="absolute inset-0 z-[2] bg-gradient-to-r from-navy/95 via-navy/45 to-transparent"></div>
-  <div class="absolute inset-0 z-[2] bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+  <div class="absolute inset-0 z-[2] bg-black/60"></div>
 
   <!-- Prev / Next arrows -->
   <button @click="prev()" aria-label="<?php esc_attr_e('Previous slide', 'krativ'); ?>" class="group absolute top-1/2 left-4 z-20 hidden -translate-y-1/2 cursor-pointer md:left-8 md:block">

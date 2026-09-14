@@ -221,9 +221,9 @@ get_template_part('template-parts/page-hero', null, [
         'icon' => 'M3 21h18M4 21V8l8-5 8 5v13M9 21v-6h6v6',
       ],
       [
-        'name' => 'BlueScope Steel Technical',
+        'name' => 'BlueScope Steel Roofing Solutions',
         'code' => 'BlueScope® Specs',
-        'desc' => 'Authorised installer and supplier operating under BlueScope Steel\'s technical specifications for roofing systems, fixing details, and warranty requirements.',
+        'desc' => 'Supply and installation of BlueScope Steel roofing products and related roofing systems, with installation carried out in accordance with applicable manufacturer recommendations, project specifications, and relevant roofing standards. Services include product supply, roofing installation, fixing details, maintenance guidance, and support in relation to applicable product warranty requirements.',
         'icon' => 'M4 6h16M4 12h16M4 18h7',
       ],
       [

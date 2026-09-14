@@ -192,7 +192,7 @@ $resolve_slide = static function (array $m, array $preset) use ($default_ctas): 
       <?php else: ?>
         <img src="<?= esc_url($m['src']) ?>" alt="" class="h-full w-full object-cover" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" />
       <?php endif; ?>
-      <div class="absolute inset-0 bg-black/60"></div>
+      <div class="absolute inset-0 z-[2] bg-black/60"></div>
     </div>
   <?php endforeach; ?>
 

@@ -432,7 +432,7 @@
             "label": "Team Members",
             "name": "team_members",
             "type": "repeater",
-            "instructions": "Team members shown on the Team page. Add each member's photo, name, role, affiliation, bio, and social links.",
+            "instructions": "Team members shown on the Team page. Add each member's photo, name, role, expertise, bio, and social links.",
             "required": 0,
             "layout": "block",
             "button_label": "Add Team Member",
@@ -467,7 +467,7 @@
                 },
                 {
                     "key": "field_team_department",
-                    "label": "Affiliation",
+                    "label": "Expertise",
                     "name": "department",
                     "type": "text",
                     "required": 0,

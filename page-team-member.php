@@ -95,7 +95,7 @@ get_template_part('template-parts/page-hero', null, [
             <!-- Right: details flowing below the header -->
             <div data-aos="fade-left" data-aos-delay="100">
 
-                <!-- Role & affiliation as a labelled profile panel -->
+                <!-- Role & expertise as a labelled profile panel -->
                 <?php if ($role || $department): ?>
                     <dl class="grid gap-6 border-l-2 border-accent bg-paper-soft p-6 sm:grid-cols-2 sm:gap-8 sm:p-8">
                         <?php if ($role): ?>
@@ -106,7 +106,7 @@ get_template_part('template-parts/page-hero', null, [
                         <?php endif; ?>
                         <?php if ($department): ?>
                             <div>
-                                <dt class="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted"><?php _e('Affiliation', 'krativ'); ?></dt>
+                                <dt class="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted"><?php _e('Expertise', 'krativ'); ?></dt>
                                 <dd class="text-base font-semibold leading-snug text-primary-dark"><?= esc_html($department) ?></dd>
                             </div>
                         <?php endif; ?>

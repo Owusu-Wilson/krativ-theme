@@ -433,8 +433,8 @@ class TeamMembersManager
       <input class="ktm-input" type="text" name="members[<?= esc_attr($i) ?>][title]" value="<?= $val('title') ?>" data-role="title" placeholder="<?php esc_attr_e('e.g. Managing Director', 'krativ') ?>">
     </div>
     <div class="ktm-field">
-      <span class="ktm-label"><?php esc_html_e('Affiliation', 'krativ'); ?></span>
-      <input class="ktm-input" type="text" name="members[<?= esc_attr($i) ?>][department]" value="<?= $val('department') ?>" placeholder="<?php esc_attr_e('e.g. TEG Ghana, Partner Institute', 'krativ') ?>">
+      <span class="ktm-label"><?php esc_html_e('Expertise', 'krativ'); ?></span>
+      <input class="ktm-input" type="text" name="members[<?= esc_attr($i) ?>][department]" value="<?= $val('department') ?>" placeholder="<?php esc_attr_e('e.g. Structural engineering, Urban design', 'krativ') ?>">
     </div>
     <div class="ktm-field">
       <span class="ktm-label"><?php esc_html_e('Display', 'krativ'); ?></span>

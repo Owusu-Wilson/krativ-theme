@@ -51,3 +51,49 @@ document.addEventListener('DOMContentLoaded', function () {
 })
 
 Alpine.start()
+
+// Mixed-media hero. Manual navigation avoids unsolicited slide changes and extra player UI.
+const hero = document.querySelector('[data-teg-carousel]')
+if (hero) {
+  const slides = [...hero.querySelectorAll('[data-teg-slide]')]
+  const navigation = hero.querySelector('[data-teg-navigation]')
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let active = 0
+  const syncVideo = () => {
+    slides.forEach((slide, index) => {
+      const video = slide.querySelector('video')
+      if (!video) return
+      if (index === active && !document.hidden && !motion.matches && !navigator.connection?.saveData) {
+        video.play().catch(() => {})
+      } else video.pause()
+    })
+  }
+  const show = (next) => {
+    active = (next + slides.length) % slides.length
+    slides.forEach((slide, index) => {
+      slide.hidden = index !== active
+      slide.inert = index !== active
+    })
+    hero.querySelectorAll('[data-teg-dot]').forEach((dot, index) => {
+      dot.setAttribute('aria-current', String(index === active))
+    })
+    syncVideo()
+  }
+  if (navigation) {
+    navigation.hidden = false
+    hero.querySelectorAll('[data-teg-dot]').forEach((dot, index) => {
+      dot.addEventListener('click', () => show(index))
+    })
+    hero.querySelector('[data-teg-prev]').addEventListener('click', () => show(active - 1))
+    hero.querySelector('[data-teg-next]').addEventListener('click', () => show(active + 1))
+    navigation.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault()
+        show(active + (event.key === 'ArrowLeft' ? -1 : 1))
+      }
+    })
+  }
+  document.addEventListener('visibilitychange', syncVideo)
+  motion.addEventListener('change', syncVideo)
+  syncVideo()
+}

@@ -1,13 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "krativ/krativ",
+    "name": "slabsgh/tegcustom",
     "authors": [
         {
             "name": "Owusu Wilson",
             "email": "info@owusuwilson.com"
         }
     ],
-    "description": "Krativ - Premium Engineering WordPress Theme",
+    "description": "Teg Custom - Premium Engineering WordPress Theme",
     "type": "project",
     "license": "MIT",
     "autoload": {

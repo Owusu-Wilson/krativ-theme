@@ -57,7 +57,7 @@ class ContactMessages
         if ($valid) {
             return $valid;
         }
-        $general = function_exists('get_field') ? (string) get_field('email', 'option') : '';
+        $general = function_exists('get_field') ? (string) teg_field('email', 'option') : '';
         return [$general !== '' ? $general : (string) get_option('admin_email')];
     }
 

@@ -61,7 +61,7 @@ get_header();
             <h2 class="text-xl font-semibold text-brand-charcoal">
               <a href="<?php the_permalink(); ?>" class="after:absolute after:inset-0"><?php the_title(); ?></a>
             </h2>
-            <?php if ($location = get_field('location')): ?>
+            <?php if ($location = teg_field('location')): ?>
               <p class="mt-2 text-sm text-brand-charcoal/50"><?= esc_html($location); ?></p>
             <?php endif; ?>
           </div>

@@ -12,3 +12,4 @@
 .deploy-commit
 .khs-debug.json
 deploy.sh
+/graphify-out

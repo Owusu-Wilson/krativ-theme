@@ -7,12 +7,12 @@ get_header();
 
 while (have_posts()): the_post();
 
-  $client = get_field('client');
-  $location = get_field('location');
-  $completion_date = get_field('completion_date');
-  $project_type = get_field('project_type');
-  $services_provided = get_field('services_provided');
-  $gallery = get_field('gallery');
+  $client = teg_field('client');
+  $location = teg_field('location');
+  $completion_date = teg_field('completion_date');
+  $project_type = teg_field('project_type');
+  $services_provided = teg_field('services_provided');
+  $gallery = teg_field('gallery');
   ?>
 
   <article <?php post_class(); ?>>

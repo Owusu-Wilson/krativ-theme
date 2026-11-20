@@ -68,8 +68,8 @@
             "instructions": "Choose the hero section shown on the front page.",
             "required": 0,
             "choices": {
-                "carousel": "Carousel \u2014 Crossfading images with left-aligned copy",
-                "cinematic": "Cinematic Slider \u2014 Full-bleed slides, staggered captions, chevron arrows & progress bars"
+                "carousel": "Carousel — Crossfading images with left-aligned copy",
+                "cinematic": "Cinematic Slider — Full-bleed slides, staggered captions, chevron arrows & progress bars"
             },
             "other_choice": 0,
             "save_other_choice": 0,
@@ -167,13 +167,13 @@
                     "label": "Entrance Animation",
                     "name": "entrance_animation",
                     "type": "select",
-                    "instructions": "Image slides only \u2014 video slides always use a smooth crossfade.",
+                    "instructions": "Image slides only — video slides always use a smooth crossfade.",
                     "required": 0,
                     "choices": {
                         "fade": "Fade (current)",
-                        "split-horizontal": "Split & Assemble \u2014 Horizontal",
-                        "split-vertical": "Split & Assemble \u2014 Vertical",
-                        "split-diagonal": "Split & Assemble \u2014 Diagonal"
+                        "split-horizontal": "Split & Assemble — Horizontal",
+                        "split-vertical": "Split & Assemble — Vertical",
+                        "split-diagonal": "Split & Assemble — Diagonal"
                     },
                     "default_value": "fade",
                     "return_format": "value",
@@ -320,7 +320,7 @@
             "label": "Navigation Menu",
             "name": "header_nav_menu",
             "type": "select",
-            "instructions": "Select the WordPress menu to display in the header. Menus are managed under Appearance \u2192 Menus.",
+            "instructions": "Select the WordPress menu to display in the header. Menus are managed under Appearance → Menus.",
             "required": 0,
             "choices": [],
             "default_value": "",
@@ -328,7 +328,7 @@
             "multiple": 0,
             "ui": 1,
             "ajax": 0,
-            "placeholder": "\u2014 Select a menu \u2014",
+            "placeholder": "— Select a menu —",
             "return_format": "value"
         },
         {
@@ -432,7 +432,7 @@
             "label": "Team Members",
             "name": "team_members",
             "type": "repeater",
-            "instructions": "Team members shown on the Team page. Add each member's photo, name, role, department, bio, and social links.",
+            "instructions": "Team members shown on the Team page. Add each member's photo, name, role, affiliation, bio, and social links.",
             "required": 0,
             "layout": "block",
             "button_label": "Add Team Member",
@@ -467,7 +467,7 @@
                 },
                 {
                     "key": "field_team_department",
-                    "label": "Department",
+                    "label": "Affiliation",
                     "name": "department",
                     "type": "text",
                     "required": 0,
@@ -832,7 +832,7 @@
             "label": "",
             "name": "",
             "type": "message",
-            "message": "Typography \u2014 fonts are loaded from Google Fonts automatically when changed from the default.",
+            "message": "Typography — fonts are loaded from Google Fonts automatically when changed from the default.",
             "new_lines": "wpautop"
         },
         {
@@ -880,7 +880,7 @@
             "label": "",
             "name": "",
             "type": "message",
-            "message": "Buttons \u2014 roundness level controls the corner radius of every theme button (sm / md / lg).",
+            "message": "Buttons — roundness level controls the corner radius of every theme button (sm / md / lg).",
             "new_lines": "wpautop"
         },
         {
@@ -905,6 +905,24 @@
             "step": 1,
             "instructions": "Corner radius applied to all theme buttons, e.g. 4 = slightly rounded, 40 = very rounded.",
             "required": 0
+        },
+        {
+            "key": "field_others_tab",
+            "label": "Others",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_turnstile_secret",
+            "label": "Turnstile Secret Key",
+            "name": "turnstile_secret",
+            "type": "password",
+            "instructions": "Protects the contact form. Paste the secret key for your existing Cloudflare Turnstile widget, then save settings. Leave blank to keep the saved secret; enter a new key to replace it. Stored in the WordPress database. Server configuration takes precedence if present.",
+            "required": 0,
+            "default_value": "",
+            "placeholder": "Paste your Turnstile secret key"
         }
     ],
     "location": [
@@ -925,5 +943,5 @@
     "active": true,
     "description": "Consolidated Site Settings panel. All global/homepage options live here as tabs.",
     "show_in_rest": 0,
-    "modified": 1787239247
+    "modified": 1792857993
 }

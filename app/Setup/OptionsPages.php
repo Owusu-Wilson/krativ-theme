@@ -56,8 +56,8 @@ class OptionsPages
         $author     = $theme->get('Author');
         $projects   = (int) (get_post_type_object('project') ? wp_count_posts('project')->publish : 0);
         $services   = (int) (get_post_type_object('service') ? wp_count_posts('service')->publish : 0);
-        $team       = function_exists('get_field') ? count((array) get_field('team_members', 'option')) : 0;
-        $slides     = function_exists('get_field') ? count((array) get_field('hero_slides', 'option')) : 0;
+        $team       = function_exists('get_field') ? count((array) teg_field('team_members', 'option')) : 0;
+        $slides     = function_exists('get_field') ? count((array) teg_field('hero_slides', 'option')) : 0;
         $settingsUrl = admin_url('admin.php?page=krativ-settings');
 
         $cards = [
@@ -79,7 +79,7 @@ class OptionsPages
             [
                 'label' => __('Team Members', 'krativ'), 'value' => $team,
                 'desc'  => __('Profiles displayed on the Our Team page.', 'krativ'),
-                'link'  => $settingsUrl, 'linkLabel' => __('Edit team', 'krativ'),
+                'link'  => admin_url('admin.php?page=krativ-team-members'), 'linkLabel' => __('Edit team', 'krativ'),
             ],
         ];
 

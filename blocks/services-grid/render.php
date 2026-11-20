@@ -36,7 +36,7 @@ $grid_cols = match ((int) $columns) {
           <?php setup_postdata($post); ?>
 
           <article class="group relative overflow-hidden rounded-xl bg-white p-8 shadow-card transition-all duration-300 hover:shadow-elevated hover:-translate-y-1">
-            <?php if ($icon = get_field('icon', $post->ID)): ?>
+            <?php if ($icon = teg_field('icon', $post->ID)): ?>
               <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-red/10 text-xl">
                 <?= wp_get_attachment_image($icon, 'square', false, ['class' => 'h-6 w-6']) ?>
               </div>

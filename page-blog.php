@@ -1,5 +1,6 @@
 <?php
 /**
+ * Template Name: Journal
  * Journal page (slug "journal"). Lists recent posts in the mining-editorial style.
  */
 get_header();
@@ -7,7 +8,7 @@ get_header();
 get_template_part('template-parts/page-hero', null, [
   'page_slug' => 'blog',
   'eyebrow'   => __('Journal', 'krativ'),
-  'title'     => __('Field notes & industry insight', 'krativ'),
+  'title'     => __('News & Updates', 'krativ'),
   'subtitle'  => __('Updates from our projects, thinking on light gauge steel, and the practices shaping modern construction in Ghana.', 'krativ'),
 ]);
 
@@ -44,12 +45,18 @@ $journal = new WP_Query([
         <?php endwhile; ?>
       </div>
 
-      <div class="mt-16">
-        <?php echo paginate_links([
-          'total'     => $journal->max_num_pages,
-          'prev_text' => '&larr;',
-          'next_text' => '&rarr;',
-        ]); ?>
+      <div class="mt-16 flex justify-center [&_.page-numbers]:mx-1 [&_.page-numbers]:rounded-md [&_.page-numbers]:border [&_.page-numbers]:border-line [&_.page-numbers]:px-4 [&_.page-numbers]:py-2 [&_.page-numbers]:text-sm [&_.current]:border-accent [&_.current]:bg-accent [&_.current]:text-white">
+        <nav class="navigation pagination">
+          <h2 class="screen-reader-text"><?php _e('Posts navigation', 'krativ'); ?></h2>
+          <div class="nav-links">
+            <?php echo paginate_links([
+              'total'     => $journal->max_num_pages,
+              'mid_size'  => 1,
+              'prev_text' => __('Prev', 'krativ'),
+              'next_text' => __('Next', 'krativ'),
+            ]); ?>
+          </div>
+        </nav>
       </div>
     <?php else: ?>
       <div class="rounded-sm border border-dashed border-line py-24 text-center">

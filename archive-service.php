@@ -19,7 +19,7 @@ get_template_part('template-parts/page-hero', null, [
     <?php if (have_posts()): ?>
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <?php while (have_posts()): the_post();
-          $icon = get_field('icon'); ?>
+          $icon = teg_field('icon'); ?>
           <article class="group relative flex min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl bg-ink shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated">
             <?php if (has_post_thumbnail()): ?>
               <?php the_post_thumbnail('large', ['class' => 'absolute inset-0 h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-105', 'loading' => 'lazy', 'alt' => '']); ?>

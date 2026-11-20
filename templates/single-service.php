@@ -7,10 +7,10 @@ get_header();
 
 while (have_posts()): the_post();
   $current_id  = get_the_ID();
-  $icon        = get_field('icon');
-  $benefits    = get_field('benefits');
-  $description = get_field('description');
-  $gallery     = get_field('gallery');
+  $icon        = teg_field('icon');
+  $benefits    = teg_field('benefits');
+  $description = teg_field('description');
+  $gallery     = teg_field('gallery');
 
   // Other services for sidebar — mirrors single-project.php Related Projects pattern, no images.
   $other_service_ids = [];
@@ -138,7 +138,7 @@ while (have_posts()): the_post();
                       <li>
                         <a href="<?= esc_url(get_permalink($sid)) ?>" class="group flex items-start gap-4 p-4 transition-colors hover:bg-paper">
                           <?php
-                            $s_number = get_field('number', $sid);
+                            $s_number = teg_field('number', $sid);
                             if (empty($s_number)) {
                               // Fallback: derive number from menu_order if available
                               $s_number = '';
@@ -152,7 +152,7 @@ while (have_posts()): the_post();
                               <?= esc_html(get_the_title($sid)) ?>
                             </h3>
                             <?php
-                              $s_short = get_field('short_description', $sid);
+                              $s_short = teg_field('short_description', $sid);
                               if (empty($s_short)) {
                                 $s_short = get_the_excerpt($sid);
                               }

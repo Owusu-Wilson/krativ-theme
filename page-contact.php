@@ -10,25 +10,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     nocache_headers();
 }
 
+wp_enqueue_script('krativ-turnstile', 'https://challenges.cloudflare.com/turnstile/v0/api.js', [], null, ['strategy' => 'defer', 'in_footer' => true]);
+
 get_header();
 
 $done      = false; // valid submission recorded
-$error     = null;  // 'expired' | 'fields'
+$error     = null;  // 'expired' | 'fields' | 'verification'
 $attempted = false;
+$values = [];
+foreach (['contact_name', 'contact_email', 'subject', 'message'] as $field) {
+    $values[$field] = isset($_POST[$field]) && is_string($_POST[$field]) ? wp_unslash($_POST[$field]) : '';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['krativ_contact_nonce'])) {
     $attempted = true;
 
-    if (!wp_verify_nonce($_POST['krativ_contact_nonce'], 'krativ_contact')) {
+    if (!is_string($_POST['krativ_contact_nonce']) || !wp_verify_nonce(wp_unslash($_POST['krativ_contact_nonce']), 'krativ_contact')) {
         $error = 'expired';
     } else {
         // NOTE: field names avoid WP-reserved query vars ("name" would hijack routing).
-        $name    = sanitize_text_field($_POST['contact_name'] ?? '');
-        $email   = sanitize_email($_POST['contact_email'] ?? '');
-        $subject = sanitize_text_field($_POST['subject'] ?? '');
-        $message = sanitize_textarea_field($_POST['message'] ?? '');
+        $name    = sanitize_text_field($values['contact_name']);
+        $email   = sanitize_email($values['contact_email']);
+        $subject = sanitize_text_field($values['subject']);
+        $message = sanitize_textarea_field($values['message']);
 
-    if ($name && is_email($email) && $message) {
+    if (!$name || !is_email($email) || !$message) {
+        $error = 'fields';
+    } elseif (!\Krativ\Setup\Turnstile::verify(wp_unslash($_POST['cf-turnstile-response'] ?? ''))) {
+        $error = 'verification';
+    } else {
         $to   = \Krativ\Setup\ContactMessages::recipients();
 
         // Branded HTML notification.
@@ -65,12 +75,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['krativ_contact_nonce'
     }
 }
 
-$address      = get_field('address', 'option');
-$phone        = get_field('phone', 'option');
-$phone2       = get_field('phone_secondary', 'option');
-$email        = get_field('email', 'option');
-$map_embed    = get_field('map_embed', 'option');
-$social_links = get_field('social_links', 'option');
+$address      = teg_field('address', 'option');
+$phone        = teg_field('phone', 'option');
+$phone2       = teg_field('phone_secondary', 'option');
+$email        = teg_field('email', 'option');
+$map_embed    = teg_field('map_embed', 'option');
+$social_links = teg_field('social_links', 'option');
 
 // Icon paths for the "Connect with us" sidebar.
 $contact_icons = [
@@ -173,6 +183,10 @@ get_template_part('template-parts/page-hero', null, [
           <div class="mt-6 rounded-md border border-red-600/30 bg-red-50 px-5 py-4 text-sm text-ink">
             <?php _e('Your session expired while filling the form — please try submitting again.', 'krativ'); ?>
           </div>
+        <?php elseif ($error === 'verification'): ?>
+          <div role="alert" class="mt-6 rounded-md border border-red-600/30 bg-red-50 px-5 py-4 text-sm text-ink">
+            <?php _e('We could not verify your submission. Please complete the security check and try again. If this continues, contact us by email or phone.', 'krativ'); ?>
+          </div>
         <?php elseif ($error === 'fields'): ?>
           <div class="mt-6 rounded-md border border-red-600/30 bg-red-50 px-5 py-4 text-sm text-ink">
             <?php _e('Please fill in your name, a valid email, and a message.', 'krativ'); ?>
@@ -186,7 +200,7 @@ get_template_part('template-parts/page-hero', null, [
             <div>
               <label class="block">
                 <span class="text-sm font-medium text-muted"><?php _e('Full name', 'krativ'); ?> *</span>
-                <input type="text" name="contact_name" required
+                <input type="text" name="contact_name" value="<?= esc_attr($done ? '' : $values['contact_name']) ?>" required
                        class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink">
               </label>
             </div>
@@ -194,7 +208,7 @@ get_template_part('template-parts/page-hero', null, [
             <div>
               <label class="block">
                 <span class="text-sm font-medium text-muted"><?php _e('Email', 'krativ'); ?> *</span>
-                <input type="email" name="contact_email" required
+                <input type="email" name="contact_email" value="<?= esc_attr($done ? '' : $values['contact_email']) ?>" required
                        class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink">
               </label>
             </div>
@@ -203,7 +217,7 @@ get_template_part('template-parts/page-hero', null, [
           <div>
             <label class="block">
               <span class="text-sm font-medium text-muted"><?php _e('Subject', 'krativ'); ?></span>
-              <input type="text" name="subject"
+              <input type="text" name="subject" value="<?= esc_attr($done ? '' : $values['subject']) ?>"
                      class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink">
             </label>
           </div>
@@ -212,10 +226,13 @@ get_template_part('template-parts/page-hero', null, [
             <label class="block">
               <span class="text-sm font-medium text-muted"><?php _e('Message', 'krativ'); ?> *</span>
               <textarea name="message" rows="5" required
-                        class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink"></textarea>
+                        class="mt-2 w-full rounded-sm border border-line bg-paper px-4 py-3 text-ink outline-none transition-colors focus:border-ink"><?= esc_textarea($done ? '' : $values['message']) ?></textarea>
             </label>
           </div>
           
+          <div class="cf-turnstile" data-sitekey="<?= esc_attr(\Krativ\Setup\Turnstile::SITE_KEY) ?>" data-action="contact" data-size="flexible"></div>
+          <noscript><?php esc_html_e('Please enable JavaScript to complete the security check, or contact us by email or phone.', 'krativ'); ?></noscript>
+
           <?php \Krativ\Helpers\Components::button([
             'label' => __('Send a message', 'krativ'),
             'variant' => 'primary',

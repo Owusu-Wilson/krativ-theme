@@ -90,7 +90,7 @@ $categories = $show_filter ? get_terms(['taxonomy' => 'project-category', 'hide_
               </a>
             </h3>
 
-            <?php if ($location = get_field('location', $post->ID)): ?>
+            <?php if ($location = teg_field('location', $post->ID)): ?>
               <p class="mt-2 text-sm text-brand-charcoal/50"><?= esc_html($location) ?></p>
             <?php endif; ?>
           </div>

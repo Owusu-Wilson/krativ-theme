@@ -83,7 +83,7 @@ class ServiceSeeder
             // ACF fields — use field names (requires ACF active, fails gracefully otherwise).
             if (function_exists('update_field')) {
                 // Icon: leave empty (user can upload SVG/icon via admin). Keep existing if already set.
-                $existingIcon = get_field('icon', $postId);
+                $existingIcon = teg_field('icon', $postId);
                 if (empty($existingIcon)) {
                     // Do not set a default; badge will show fallback placeholder on front-end.
                 }
@@ -92,7 +92,7 @@ class ServiceSeeder
                 // Description: full WYSIWYG for single service page — seed with same text
                 // so single-service.php shows content even before editors enrich it.
                 // Only overwrite if empty to preserve manual edits.
-                $existingDesc = get_field('description', $postId);
+                $existingDesc = teg_field('description', $postId);
                 if (empty($existingDesc)) {
                     update_field('description', $desc, $postId);
                 }
@@ -103,11 +103,11 @@ class ServiceSeeder
                 }
                 update_field('number', $number, $postId);
                 // Gallery / related_projects intentionally empty on seed; editors can populate later.
-                $existingGallery = get_field('gallery', $postId);
+                $existingGallery = teg_field('gallery', $postId);
                 if ($existingGallery === false || $existingGallery === null) {
                     update_field('gallery', [], $postId);
                 }
-                $existingRelated = get_field('related_projects', $postId);
+                $existingRelated = teg_field('related_projects', $postId);
                 if ($existingRelated === false || $existingRelated === null) {
                     update_field('related_projects', [], $postId);
                 }
@@ -225,8 +225,8 @@ class ServiceSeeder
             while ($q->have_posts()) {
                 $q->the_post();
                 $id = get_the_ID();
-                $short = function_exists('get_field') ? get_field('short_description', $id) : get_post_meta($id, 'short_description', true);
-                $desc  = function_exists('get_field') ? get_field('description', $id) : get_post_meta($id, 'description', true);
+                $short = function_exists('get_field') ? teg_field('short_description', $id) : get_post_meta($id, 'short_description', true);
+                $desc  = function_exists('get_field') ? teg_field('description', $id) : get_post_meta($id, 'description', true);
                 $content = get_post_field('post_content', $id);
                 if (empty($short) || empty($desc) || empty(trim($content))) {
                     $needsBackfill = true;

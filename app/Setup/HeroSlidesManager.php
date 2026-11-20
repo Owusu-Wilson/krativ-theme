@@ -73,7 +73,7 @@ class HeroSlidesManager
      */
     protected static function getSlides(): array
     {
-        $rows = function_exists('get_field') ? (array) get_field('hero_slides', 'option') : [];
+        $rows = function_exists('get_field') ? (array) teg_field('hero_slides', 'option') : [];
         $out  = [];
         foreach ($rows as $r) {
             $type = ($r['media_type'] ?? 'image') === 'video' ? 'video' : 'image';
@@ -174,7 +174,7 @@ class HeroSlidesManager
         wp_enqueue_media();
 
         $slides   = self::getSlides();
-        $duration = function_exists('get_field') ? (int) get_field(self::DURATION_FIELD, 'option') : 0;
+        $duration = function_exists('get_field') ? (int) teg_field(self::DURATION_FIELD, 'option') : 0;
         $duration = $duration >= 2 ? $duration : 6;
 
         $save_url = admin_url('admin-post.php');

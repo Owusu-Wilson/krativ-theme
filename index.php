@@ -3,7 +3,7 @@
 <?php get_template_part('template-parts/page-hero', null, [
   'page_slug' => 'blog',
   'eyebrow'   => __('Journal', 'krativ'),
-  'title'     => __('Field notes & industry insight', 'krativ'),
+  'title'     => __('News & Updates', 'krativ'),
 ]); ?>
 
 <section class="bg-paper">

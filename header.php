@@ -5,35 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <?php wp_head(); ?>
 </head>
 <body <?php body_class('antialiased bg-paper text-ink font-sans'); ?>>
 
 <?php wp_body_open(); ?>
 
-<!-- Page Loader -->
-<div id="site-loader" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-paper transition-opacity duration-500">
-  <div class="loader"></div>
-</div>
-<script>
-(function(){
-  var loader = document.getElementById('site-loader');
-  if (!loader) return;
-  window.addEventListener('load', function(){
-    loader.style.opacity = '0';
-    setTimeout(function(){ loader.remove(); }, 500);
-  });
-})();
-</script>
-
 <?php
 // ── ACF header options ────────────────────────────────────────────────────────
-$menu_id     = function_exists('get_field') ? (int) get_field('header_nav_menu', 'option')     : 0;
-$cta_enabled = function_exists('get_field') ? (bool) get_field('header_cta_enabled', 'option') : true;
-$cta_label   = function_exists('get_field') ? (string) get_field('header_cta_label', 'option') : '';
-$cta_url     = function_exists('get_field') ? (string) get_field('header_cta_url', 'option')   : '';
-$cta_new_tab = function_exists('get_field') ? (bool) get_field('header_cta_new_tab', 'option') : false;
+$menu_id     = function_exists('get_field') ? (int) teg_field('header_nav_menu', 'option')     : 0;
+$cta_enabled = function_exists('get_field') ? (bool) teg_field('header_cta_enabled', 'option') : true;
+$cta_label   = function_exists('get_field') ? (string) teg_field('header_cta_label', 'option') : '';
+$cta_url     = function_exists('get_field') ? (string) teg_field('header_cta_url', 'option')   : '';
+$cta_new_tab = function_exists('get_field') ? (bool) teg_field('header_cta_new_tab', 'option') : false;
 
 // Default values explicitly enforcing "Make Enquiry" linked to /contact
 if (empty($cta_label)) $cta_label = __('Make Enquiry', 'krativ');
@@ -43,12 +28,12 @@ if (empty($cta_url))   $cta_url   = home_url('/contact');
 $menu_args_base = ['echo' => false, 'fallback_cb' => false];
 
 // ── Topbar data (Theme Settings → General / Social) ──────────────────────────
-$tb_address = function_exists('get_field') ? (string) get_field('address', 'option') : '';
+$tb_address = function_exists('get_field') ? (string) teg_field('address', 'option') : '';
 $tb_address = wp_strip_all_tags(str_replace(['<br />', '<br>', "\n"], ', ', $tb_address));
-$tb_email   = function_exists('get_field') ? (string) get_field('email', 'option') : '';
-$tb_hotline = function_exists('get_field') ? (string) get_field('phone_secondary', 'option') : '';
+$tb_email   = function_exists('get_field') ? (string) teg_field('email', 'option') : '';
+$tb_hotline = function_exists('get_field') ? (string) teg_field('phone_secondary', 'option') : '';
 if ($tb_hotline === '') {
-    $tb_hotline = function_exists('get_field') ? (string) get_field('phone', 'option') : '';
+    $tb_hotline = function_exists('get_field') ? (string) teg_field('phone', 'option') : '';
 }
 $tb_hotline_tel = preg_replace('/[^\d+]/', '', $tb_hotline);
 
@@ -62,7 +47,7 @@ $social_icon_paths = [
     'whatsapp'  => 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-1.102-.982-1.846-2.194-2.062-2.564-.216-.37-.023-.57.163-.754.164-.165.371-.428.556-.642.185-.214.247-.36.37-.601.124-.24.062-.452-.031-.636-.094-.184-.67-1.618-.918-2.216-.242-.582-.487-.502-.67-.511-.173-.008-.371-.01-.57-.01-.199 0-.521.074-.794.372-.273.297-1.045 1.02-1.045 2.49s1.07 2.888 1.22 3.088c.149.2 2.11 3.22 5.11 4.52.714.31 1.27.495 1.704.634.714.226 1.363.194 1.875.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.273-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z',
 ];
 $tb_socials = [];
-foreach ((array) (function_exists('get_field') ? get_field('social_links', 'option') : []) as $s) {
+foreach ((array) (function_exists('get_field') ? teg_field('social_links', 'option') : []) as $s) {
     $n = $s['network'] ?? '';
     $u = $s['url'] ?? '';
     if ($n && $u && isset($social_icon_paths[$n])) {

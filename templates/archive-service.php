@@ -28,7 +28,7 @@ get_header();
           <div class="absolute inset-0 bg-black/20 transition-colors duration-300 group-hover:bg-black/40"></div>
 
           <div class="relative z-10 p-8">
-            <?php if ($icon = get_field('icon')): ?>
+            <?php if ($icon = teg_field('icon')): ?>
               <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm">
                 <?= wp_get_attachment_image($icon, 'square', false, ['class' => 'h-6 w-6 brightness-0 invert']); ?>
               </div>

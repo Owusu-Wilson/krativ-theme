@@ -22,12 +22,22 @@ $hero_cta = static function ($link): array {
 };
 
 $hero_slides = [];
-$acf_slides  = function_exists('get_field') ? get_field('hero_slides', 'option') : [];
+$acf_slides  = function_exists('get_field') ? teg_field('hero_slides', 'option') : [];
 if (is_array($acf_slides)) {
   foreach ($acf_slides as $row) {
     $type = ($row['media_type'] ?? 'image') === 'video' ? 'video' : 'image';
     $src  = $row[$type] ?? '';
     $src  = is_array($src) ? ($src['url'] ?? '') : (string) $src;
+    if ($type === 'image') {
+      $remade = [
+        'steel-frame-02.jpg' => 'steel-frame-02-remade.webp',
+        'steel-frame-01.jpg' => 'steel-frame-01-remade.webp',
+      ];
+      $original_name = basename((string) wp_parse_url($src, PHP_URL_PATH));
+      if (isset($remade[$original_name])) {
+        $src = get_theme_file_uri('assets/images/' . $remade[$original_name]);
+      }
+    }
     if ($src !== '') {
       // Legacy values ('split') map to the horizontal variant.
       $anim = match ($row['entrance_animation'] ?? 'fade') {
@@ -51,7 +61,7 @@ if (is_array($acf_slides)) {
   }
 }
 if (empty($hero_slides)) {
-  $single = get_field('hero_image', 'option');
+  $single = teg_field('hero_image', 'option');
   $url = is_array($single) ? ($single['url'] ?? '') : (is_string($single) ? $single : '');
   $hero_slides = [[
     'type' => 'image', 'src' => $url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
@@ -59,19 +69,19 @@ if (empty($hero_slides)) {
     'cta_1' => ['label' => '', 'url' => ''], 'cta_2' => ['label' => '', 'url' => ''],
   ]];
 }
-$hero_duration = max(2, (int) get_field('slide_duration', 'option') ?: 6);
+$hero_duration = max(2, (int) teg_field('slide_duration', 'option') ?: 6);
 
 $img = [
-  'about_bg' => get_field('about_bg', 'option') ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
+  'about_bg' => teg_field('about_bg', 'option') ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
 ];
 if (is_array($img['about_bg'])) {
   $img['about_bg'] = $img['about_bg']['url'] ?? '';
 }
-$about_label = get_field('about_label', 'option') ?: __('About Us', 'krativ');
-$about_title = get_field('about_title', 'option') ?: __('Engineering excellence, since 2015.', 'krativ');
-$about_text  = get_field('about_text', 'option') ?: __('TEG Ghana Limited is an engineering and construction company providing smart, reliable, and elegant building solutions for residential, commercial, industrial, and development projects — combining advanced digital technologies with modern construction methods to deliver high-quality solutions across Ghana and Africa.', 'krativ');
-$about_cta   = get_field('about_cta_url', 'option') ?: home_url('/about');
-$phone = get_field('phone', 'option') ?: '+233 54 509 5099';
+$about_label = teg_field('about_label', 'option') ?: __('About Us', 'krativ');
+$about_title = teg_field('about_title', 'option') ?: __('Engineering excellence, since 2015.', 'krativ');
+$about_text  = teg_field('about_text', 'option') ?: __('TEG Ghana Limited is an engineering and construction company providing smart, reliable, and elegant building solutions for residential, commercial, industrial, and development projects — combining advanced digital technologies with modern construction methods to deliver high-quality solutions across Ghana and Africa.', 'krativ');
+$about_cta   = teg_field('about_cta_url', 'option') ?: home_url('/about');
+$phone = teg_field('phone', 'option') ?: '+233 54 509 5099';
 
 use Krativ\Helpers\Components;
 
@@ -81,10 +91,13 @@ get_header();
 <!-- ============================ HERO ============================ -->
 <?php
 // Front page hero style is chosen in Theme Settings → Hero → Front Page Hero Style.
-$front_hero_style  = function_exists('get_field') ? (string) get_field('front_hero_style', 'option') : '';
+$front_hero_style  = function_exists('get_field') ? (string) teg_field('front_hero_style', 'option') : '';
 $front_hero_styles = apply_filters('krativ_front_hero_styles', ['carousel', 'cinematic']);
 if (!in_array($front_hero_style, (array) $front_hero_styles, true)) {
   $front_hero_style = 'carousel';
+}
+if (get_theme_mod('teg_hero_layout', 'video') === 'video') {
+  $front_hero_style = 'video';
 }
 get_template_part('template-parts/heroes/home-' . $front_hero_style, null, [
   'slides'   => $hero_slides,
@@ -135,11 +148,11 @@ if ($service_q->have_posts()) {
   while ($service_q->have_posts()) {
     $service_q->the_post();
     $services[] = [
-      'number'      => get_field('number') ?: sprintf('%02d', $idx + 1),
+      'number'      => teg_field('number') ?: sprintf('%02d', $idx + 1),
       'title'       => get_the_title(),
-      'description' => get_field('short_description') ?: get_the_excerpt(),
-      'short_description' => get_field('short_description') ?: get_the_excerpt(),
-      'icon'        => get_field('icon'),
+      'description' => teg_field('short_description') ?: get_the_excerpt(),
+      'short_description' => teg_field('short_description') ?: get_the_excerpt(),
+      'icon'        => teg_field('icon'),
       'url'         => get_permalink() ?: home_url('/services'),
     ];
     $idx++;
@@ -218,7 +231,7 @@ if ($service_q->have_posts()) {
 
 <!-- ============================ CLIENTS ============================ -->
 <?php
-$client_logos = get_field('clients', 'option');
+$client_logos = teg_field('clients', 'option');
 ?>
 <?php if (is_array($client_logos) && !empty($client_logos)): ?>
   <section class="overflow-hidden bg-paper-soft py-10 md:py-16">
@@ -316,7 +329,7 @@ $client_logos = get_field('clients', 'option');
 
       <?php Components::button([
         'url'       => esc_url($about_cta),
-        'label'     => get_field('about_cta_label', 'option') ?: __('More About Us', 'krativ'),
+        'label'     => teg_field('about_cta_label', 'option') ?: __('More About Us', 'krativ'),
         'variant'   => 'primary',
         'class'     => 'mt-8 shadow-lg shadow-accent/30 hover:-translate-y-0.5 group',
         'icon_html' => '<span class="grid h-8 w-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5"><svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg></span>',
@@ -348,8 +361,8 @@ if ($project_q->have_posts()) {
       'title'    => get_the_title(),
       'url'      => get_permalink(),
       'image'    => get_the_post_thumbnail_url(get_the_ID(), 'large') ?: '',
-      'cat'      => ($terms && !is_wp_error($terms)) ? $terms[0]->name : (get_field('project_type') ?: __('Project', 'krativ')),
-      'location' => get_field('location') ?: '',
+      'cat'      => ($terms && !is_wp_error($terms)) ? $terms[0]->name : (teg_field('project_type') ?: __('Project', 'krativ')),
+      'location' => teg_field('location') ?: '',
     ];
   }
   wp_reset_postdata();

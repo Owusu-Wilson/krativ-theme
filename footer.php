@@ -1,14 +1,14 @@
 </main>
 
   <?php
-  $address = get_field('address', 'option') ?: __('Accra, Ghana', 'krativ');
-  $email   = get_field('email', 'option') ?: 'info@tegghana.com';
-  $phone   = get_field('phone', 'option') ?: '+233 545 095 099';
-  $socials = get_field('social_links', 'option');
+  $address = teg_field('address', 'option') ?: __('Accra, Ghana', 'krativ');
+  $email   = teg_field('email', 'option') ?: 'info@tegghana.com';
+  $phone   = teg_field('phone', 'option') ?: '+233 545 095 099';
+  $socials = teg_field('social_links', 'option');
 
   // Quick Links — editable per section via Theme Settings → Footer.
   $quick_links = [];
-  $ql_raw = function_exists('get_field') ? get_field('footer_quick_links', 'option') : null;
+  $ql_raw = function_exists('get_field') ? teg_field('footer_quick_links', 'option') : null;
   if (is_array($ql_raw) && !empty($ql_raw)) {
     foreach ($ql_raw as $row) {
       $link = $row['link'] ?? null;
@@ -27,13 +27,13 @@
       ['About Us', home_url('/about'), ''],
       ['Services', home_url('/services'), ''],
       ['Projects', home_url('/projects'), ''],
-      
+      ['Blog', home_url('/journal'), ''],
     ];
   }
 
   // Services — editable per section via Theme Settings → Footer. Falls back to CPT.
   $service_links = [];
-  $sl_raw = function_exists('get_field') ? get_field('footer_services_links', 'option') : null;
+  $sl_raw = function_exists('get_field') ? teg_field('footer_services_links', 'option') : null;
   if (is_array($sl_raw) && !empty($sl_raw)) {
     foreach ($sl_raw as $row) {
       $link = $row['link'] ?? null;

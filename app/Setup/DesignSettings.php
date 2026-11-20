@@ -48,7 +48,7 @@ class DesignSettings
 
         $root = [];
         foreach ($colors as $field => $vars) {
-            $value = get_field($field, 'option');
+            $value = teg_field($field, 'option');
             if (is_string($value) && preg_match('/^#[0-9a-fA-F]{3,8}$/', $value)) {
                 foreach ($vars as $var) {
                     $root[$var] = $value;
@@ -56,8 +56,8 @@ class DesignSettings
             }
         }
 
-        $heading_font = get_field('design_font_heading', 'option');
-        $body_font    = get_field('design_font_body', 'option');
+        $heading_font = teg_field('design_font_heading', 'option');
+        $body_font    = teg_field('design_font_body', 'option');
 
         if (!empty($heading_font) && isset(self::$font_stacks[$heading_font])) {
             $root['--font-display']     = self::$font_stacks[$heading_font];
@@ -69,8 +69,8 @@ class DesignSettings
             $root['--font-family-sans'] = self::$font_stacks[$body_font];
         }
 
-        $rounded   = get_field('design_button_rounded', 'option');
-        $radius    = get_field('design_button_radius', 'option');
+        $rounded   = teg_field('design_button_rounded', 'option');
+        $radius    = teg_field('design_button_radius', 'option');
         $radius    = is_numeric($radius) ? (float) $radius : 5.0;
         $btn_radius = ($rounded === false || $rounded === 0 || $rounded === '0') ? 0 : $radius;
         $root['--teg-btn-radius'] = round($btn_radius, 2) . 'px';

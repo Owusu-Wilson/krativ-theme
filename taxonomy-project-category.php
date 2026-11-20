@@ -66,7 +66,7 @@ get_template_part('template-parts/page-hero', null, [
               <h2 class="text-xl font-bold text-primary-dark">
                 <a href="<?php the_permalink(); ?>" class="after:absolute after:inset-0"><?php the_title(); ?></a>
               </h2>
-              <?php if ($location = get_field('location')): ?>
+              <?php if ($location = teg_field('location')): ?>
                 <p class="mt-2 flex items-center gap-1.5 text-sm text-muted">
                   <svg class="h-4 w-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                   <?= esc_html($location); ?>

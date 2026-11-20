@@ -19,6 +19,11 @@ class ThemeServiceProvider
         add_action('init', [$instance, 'registerPostTypes']);
         add_action('init', [$instance, 'registerTaxonomies']);
         add_action('init', [$instance, 'registerProjectCategoryRewriteRules']);
+        add_action('init', [$instance, 'registerTeamMemberRewriteRules']);
+        add_filter('query_vars', [$instance, 'addTeamMemberQueryVar']);
+        add_filter('template_include', [$instance, 'teamMemberTemplate']);
+        add_action('after_switch_theme', [self::class, 'flushRewriteRules']);
+        add_action('admin_init', [self::class, 'maybeFlushRewriteRules']);
         add_action('init', [$instance, 'registerBlocks']);
         add_filter('request', [$instance, 'disambiguateProjectCategory']);
         add_action('acf/init', [$instance, 'registerOptionsPages']);
@@ -52,12 +57,20 @@ class ThemeServiceProvider
         // Dedicated Hero Slides management page (Krativ → Hero Slides).
         HeroSlidesManager::register();
 
+        // Dedicated Team Members management page (Krativ → Team Members).
+        TeamMembersManager::register();
+
         // Contact form storage + Krativ → Messages page.
         ContactMessages::register();
+        Turnstile::register();
 
         // Registers the Vite compiler and hooks wp_enqueue_scripts / editor styles.
         // Called during theme load (from functions.php) so those hooks are still upcoming.
         AssetRegistrar::register();
+        Metadata::register();
+
+        // GitHub-based auto-updater — checks Owusu-Wilson/krativ-theme for new releases.
+        GitHubUpdater::register();
     }
 
     public function setup(): void
@@ -202,6 +215,50 @@ class ThemeServiceProvider
             }
         }
         return $query_vars;
+    }
+
+    public function registerTeamMemberRewriteRules(): void
+    {
+        add_rewrite_rule('team/([^/]+)/?$', 'index.php?team_member=$matches[1]', 'top');
+        add_rewrite_rule('team/([^/]+)/feed/(feed|rdf|rss|rss2|atom)/?$', 'index.php?team_member=$matches[1]&feed=$matches[2]', 'top');
+        add_rewrite_rule('team/([^/]+)/embed/?$', 'index.php?team_member=$matches[1]&embed=true', 'top');
+        add_rewrite_rule('team/([^/]+)/page/?([0-9]{1,})/?$', 'index.php?team_member=$matches[1]&paged=$matches[2]', 'top');
+    }
+
+    public function addTeamMemberQueryVar(array $vars): array
+    {
+        $vars[] = 'team_member';
+        return $vars;
+    }
+
+    /**
+     * Rewrite rules are stored in the database, so registering them on `init`
+     * is not enough for an existing install. Flush once when the theme is
+     * activated and self-heal if the rule is missing (e.g. after a deployment
+     * that replaced the theme files without switching themes).
+     */
+    public static function flushRewriteRules(): void
+    {
+        flush_rewrite_rules();
+    }
+
+    public static function maybeFlushRewriteRules(): void
+    {
+        $rules = get_option('rewrite_rules');
+        if (!is_array($rules) || !isset($rules['team/([^/]+)/?$'])) {
+            self::flushRewriteRules();
+        }
+    }
+
+    public function teamMemberTemplate(string $template): string
+    {
+        if (get_query_var('team_member')) {
+            $member_template = locate_template(['page-team-member.php']);
+            if ($member_template) {
+                return $member_template;
+            }
+        }
+        return $template;
     }
 
     public function setPostsPerPage(\WP_Query $query): void

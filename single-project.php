@@ -8,18 +8,18 @@ get_header();
 
 while (have_posts()): the_post();
   $current_id        = get_the_ID();
-  $client            = get_field('client');
-  $location          = get_field('location');
-  $completion_date   = get_field('completion_date');
-  $project_type      = get_field('project_type');
-  $duration          = get_field('duration');
-  $building_size     = get_field('building_size');
-  $region            = get_field('region');
-  $services_provided = get_field('services_provided');
-  $description       = get_field('description');
-  $project_images    = get_field('project_images');
-  $plan_images       = get_field('building_plan_images');
-  $gallery           = get_field('gallery');
+  $client            = teg_field('client');
+  $location          = teg_field('location');
+  $completion_date   = teg_field('completion_date');
+  $project_type      = teg_field('project_type');
+  $duration          = teg_field('duration');
+  $building_size     = teg_field('building_size');
+  $region            = teg_field('region');
+  $services_provided = teg_field('services_provided');
+  $description       = teg_field('description');
+  $project_images    = teg_field('project_images');
+  $plan_images       = teg_field('building_plan_images');
+  $gallery           = teg_field('gallery');
 
   /* ---------------------------------------------------------------------
    * Related projects: prefer same project_type / region, backfill with
@@ -230,7 +230,7 @@ while (have_posts()): the_post();
                               <?= esc_html(get_the_title($rid)) ?>
                             </h3>
                             <?php 
-                              $r_type = get_field('project_type', $rid);
+                              $r_type = teg_field('project_type', $rid);
                               if ($r_type): 
                             ?>
                               <span class="mt-1 block text-xs text-muted uppercase tracking-wide"><?= esc_html($r_type) ?></span>

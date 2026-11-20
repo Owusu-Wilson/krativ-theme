@@ -10,7 +10,7 @@ class Metadata
         add_action('customize_register', [self::class, 'settings']);
         add_action('admin_notices', static function () {
             if (current_user_can('activate_plugins') && !function_exists('get_field')) {
-                echo '<div class="notice notice-warning"><p>' . esc_html__('TEG Custom: activate Advanced Custom Fields to restore your configured content. Default content is being shown meanwhile.', 'krativ') . '</p></div>';
+                echo '<div class="notice notice-warning"><p>' . esc_html__('Krativ: activate Advanced Custom Fields to restore your configured content. Default content is being shown meanwhile.', 'krativ') . '</p></div>';
             }
         });
     }

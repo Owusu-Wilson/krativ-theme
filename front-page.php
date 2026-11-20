@@ -88,6 +88,9 @@ use Krativ\Helpers\Components;
 get_header();
 ?>
 
+<!-- Hero + stats share one viewport-height stage so both fit on screen. -->
+<div class="front-intro">
+
 <!-- ============================ HERO ============================ -->
 <?php
 // Front page hero style is chosen in Theme Settings → Hero → Front Page Hero Style.
@@ -129,6 +132,8 @@ get_template_part('template-parts/heroes/home-' . $front_hero_style, null, [
     <?php endforeach; ?>
   </div>
 </div>
+
+</div><!-- /.front-intro -->
 
 <!-- ============================ SERVICES ============================ -->
 <?php

@@ -196,6 +196,8 @@
 
 </div>
 
+<?php get_template_part('template-parts/whatsapp-float'); ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

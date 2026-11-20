@@ -79,7 +79,6 @@ $address      = teg_field('address', 'option');
 $phone        = teg_field('phone', 'option');
 $phone2       = teg_field('phone_secondary', 'option');
 $email        = teg_field('email', 'option');
-$map_embed    = teg_field('map_embed', 'option');
 $social_links = teg_field('social_links', 'option');
 
 // Icon paths for the "Connect with us" sidebar.
@@ -280,12 +279,19 @@ get_template_part('template-parts/page-hero', null, [
       <?php endif; ?>
     </div>
 
-    <?php if ($map_embed): ?>
-    <!-- Map — full width -->
+    <!-- Map — full width. Hardcoded here because the host WAF blocks embedded
+         HTML submitted through admin forms. -->
     <div class="overflow-hidden rounded-2xl border border-line mb-16 [&_iframe]:block [&_iframe]:w-full [&_iframe]:h-[340px] md:[&_iframe]:h-[440px]" data-aos="fade-up">
-      <?= $map_embed ?>
+      <iframe
+        src="https://www.google.com/maps?q=TEG+Ghana+Ltd.+Office,+MR4M%2BP3G,+Accra&output=embed"
+        width="600"
+        height="700"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
     </div>
-    <?php endif; ?>
 
   </div>
 </section>

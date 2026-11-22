@@ -52,13 +52,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
 Alpine.start()
 
-// Mixed-media hero. Manual navigation avoids unsolicited slide changes and extra player UI.
+// Mixed-media hero. Auto-advances on the saved "Slide Stay Time"; each slide
+// enters with its own saved "Slide Transition". Manual navigation and keyboard
+// focus restart the timer so a visitor never loses the slide they just picked.
 const hero = document.querySelector('[data-teg-carousel]')
 if (hero) {
   const slides = [...hero.querySelectorAll('[data-teg-slide]')]
   const navigation = hero.querySelector('[data-teg-navigation]')
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const stayMs = () => Math.max(2, Number(hero.dataset.duration) || 6) * 1000
+  const transitionMs = 700
   let active = 0
+  let timer = 0
+  let busy = false
+  let paused = false
+
+  const clearTimer = () => {
+    window.clearTimeout(timer)
+    timer = 0
+  }
+  const schedule = () => {
+    clearTimer()
+    if (slides.length < 2 || document.hidden || paused) return
+    timer = window.setTimeout(() => show(active + 1), stayMs())
+  }
   const syncVideo = () => {
     slides.forEach((slide, index) => {
       const video = slide.querySelector('video')
@@ -68,17 +85,55 @@ if (hero) {
       } else video.pause()
     })
   }
-  const show = (next) => {
-    active = (next + slides.length) % slides.length
-    slides.forEach((slide, index) => {
-      slide.hidden = index !== active
-      slide.inert = index !== active
-    })
+  const setDots = () => {
     hero.querySelectorAll('[data-teg-dot]').forEach((dot, index) => {
       dot.setAttribute('aria-current', String(index === active))
     })
-    syncVideo()
   }
+  const finish = (outgoing, incoming) => {
+    outgoing.hidden = true
+    outgoing.inert = true
+    outgoing.classList.remove('is-leaving')
+    incoming.classList.remove('is-entering')
+    delete hero.dataset.transitioning
+    busy = false
+    syncVideo()
+    schedule()
+  }
+  const show = (next) => {
+    if (busy) return
+    const target = (next + slides.length) % slides.length
+    if (target === active) {
+      schedule()
+      return
+    }
+    const previous = active
+    active = target
+    clearTimer()
+    const outgoing = slides[previous]
+    const incoming = slides[active]
+    setDots()
+    if (motion.matches || slides.length < 2) {
+      outgoing.hidden = true
+      outgoing.inert = true
+      incoming.hidden = false
+      incoming.inert = false
+      syncVideo()
+      schedule()
+      return
+    }
+    busy = true
+    hero.dataset.transitioning = 'true'
+    hero.style.setProperty('--teg-transition-ms', transitionMs + 'ms')
+    outgoing.classList.add('is-leaving')
+    incoming.hidden = false
+    incoming.inert = false
+    incoming.classList.remove('is-entering')
+    void incoming.offsetWidth // restart the keyframes on repeat visits
+    incoming.classList.add('is-entering')
+    window.setTimeout(() => finish(outgoing, incoming), transitionMs)
+  }
+
   if (navigation) {
     navigation.hidden = false
     hero.querySelectorAll('[data-teg-dot]').forEach((dot, index) => {
@@ -92,8 +147,22 @@ if (hero) {
         show(active + (event.key === 'ArrowLeft' ? -1 : 1))
       }
     })
+    navigation.addEventListener('mouseenter', () => { paused = true; clearTimer() })
+    navigation.addEventListener('mouseleave', () => { paused = false; schedule() })
   }
-  document.addEventListener('visibilitychange', syncVideo)
+  hero.addEventListener('focusin', () => { paused = true; clearTimer() })
+  hero.addEventListener('focusout', (event) => {
+    if (!hero.contains(event.relatedTarget)) {
+      paused = false
+      schedule()
+    }
+  })
+  document.addEventListener('visibilitychange', () => {
+    syncVideo()
+    if (document.hidden) clearTimer()
+    else schedule()
+  })
   motion.addEventListener('change', syncVideo)
   syncVideo()
+  schedule()
 }

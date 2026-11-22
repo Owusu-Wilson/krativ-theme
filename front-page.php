@@ -46,10 +46,14 @@ if (is_array($acf_slides)) {
         'split-diagonal'            => 'split-diagonal',
         default                     => 'fade',
       };
+      $transition = in_array($row['slide_transition'] ?? '', ['crossfade', 'slide', 'wipe', 'zoom'], true)
+        ? $row['slide_transition']
+        : 'crossfade';
       $hero_slides[] = [
         'type'         => $type,
         'src'          => $src,
         'anim'         => $anim,
+        'transition'   => $transition,
         'eyebrow'      => trim((string) ($row['eyebrow'] ?? '')),
         'heading_pre'  => trim((string) ($row['heading_pre'] ?? '')),
         'heading_bold' => trim((string) ($row['heading_bold'] ?? '')),
@@ -65,7 +69,7 @@ if (empty($hero_slides)) {
   $url = is_array($single) ? ($single['url'] ?? '') : (is_string($single) ? $single : '');
   $hero_slides = [[
     'type' => 'image', 'src' => $url ?: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=2400&q=80',
-    'anim' => 'fade', 'eyebrow' => '', 'heading_pre' => '', 'heading_bold' => '', 'subtext' => '',
+    'anim' => 'fade', 'transition' => 'crossfade', 'eyebrow' => '', 'heading_pre' => '', 'heading_bold' => '', 'subtext' => '',
     'cta_1' => ['label' => '', 'url' => ''], 'cta_2' => ['label' => '', 'url' => ''],
   ]];
 }

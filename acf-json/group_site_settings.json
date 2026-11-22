@@ -190,6 +190,24 @@
                     "parent_repeater": "field_hero_slides"
                 },
                 {
+                    "key": "field_hero_slide_transition",
+                    "label": "Slide Transition",
+                    "name": "slide_transition",
+                    "type": "select",
+                    "instructions": "How this slide enters when the carousel changes to it. Applies to images and videos.",
+                    "required": 0,
+                    "choices": {
+                        "crossfade": "Crossfade (default)",
+                        "slide": "Slide in from right",
+                        "wipe": "Wipe in from left",
+                        "zoom": "Zoom in"
+                    },
+                    "default_value": "crossfade",
+                    "return_format": "value",
+                    "ui": 1,
+                    "parent_repeater": "field_hero_slides"
+                },
+                {
                     "key": "field_hero_slide_eyebrow",
                     "label": "Eyebrow Text",
                     "name": "eyebrow",

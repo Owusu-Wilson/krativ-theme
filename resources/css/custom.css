@@ -226,6 +226,19 @@
 /* Slides share the same stage; the removed footer has no reserved space. */
 .teg-hero-slide{position:relative;isolation:isolate;min-height:inherit}
 .teg-hero-slide[hidden]{display:none}
+/* Slide transitions: the outgoing slide leaves the flow so the incoming slide
+   keeps defining the hero height while both are visible during the hand-off. */
+.teg-hero-slide.is-leaving{position:absolute;inset:0;min-height:0;z-index:1;pointer-events:none;animation:teg-slide-out var(--teg-transition-ms,700ms) ease both}
+.teg-hero-slide.is-entering{z-index:2;animation:teg-slide-fade-in var(--teg-transition-ms,700ms) ease both}
+.teg-transition--slide.is-entering{animation-name:teg-slide-from-right}
+.teg-transition--wipe.is-entering{animation-name:teg-slide-wipe}
+.teg-transition--zoom.is-entering{animation-name:teg-slide-zoom}
+@keyframes teg-slide-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes teg-slide-out{from{opacity:1}to{opacity:0}}
+@keyframes teg-slide-from-right{from{opacity:.35;transform:translateX(8%)}to{opacity:1;transform:translateX(0)}}
+@keyframes teg-slide-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes teg-slide-zoom{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.teg-hero-slide.is-leaving,.teg-hero-slide.is-entering{animation:none}}
 .teg-hero-navigation[hidden]{display:none}
 .teg-hero-arrow{position:absolute;z-index:5;top:50%;transform:translateY(-50%);display:none;padding:0;border:0;background:transparent;color:#ffffff80;cursor:pointer;transition:color .2s}
 .teg-hero-arrow:hover{color:#fff}

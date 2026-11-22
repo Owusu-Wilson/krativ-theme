@@ -22,6 +22,13 @@ class HeroSlidesManager
         'split-diagonal'   => 'Split and assemble, diagonal',
     ];
 
+    protected const TRANSITIONS = [
+        'crossfade' => 'Crossfade (default)',
+        'slide'     => 'Slide in from right',
+        'wipe'      => 'Wipe in from left',
+        'zoom'      => 'Zoom in',
+    ];
+
     public static function register(): void
     {
         add_action('admin_menu', [self::class, 'addPage'], 20);
@@ -113,6 +120,7 @@ class HeroSlidesManager
                 'type'         => $type,
                 'src'          => $src,
                 'anim'         => (string) ($r['entrance_animation'] ?? 'fade'),
+                'transition'   => (string) ($r['slide_transition'] ?? 'crossfade'),
                 'eyebrow'      => (string) ($r['eyebrow'] ?? ''),
                 'heading_pre'  => (string) ($r['heading_pre'] ?? ''),
                 'heading_bold' => (string) ($r['heading_bold'] ?? ''),
@@ -159,11 +167,13 @@ class HeroSlidesManager
                 return (string) preg_replace('/\s+/u', ' ', trim($text($v)));
             };
 
-            $anim = $text($s['anim'] ?? '');
+            $anim       = $text($s['anim'] ?? '');
+            $transition = $text($s['transition'] ?? '');
             $rows[] = [
                 'field_hero_slide_type'         => $type,
                 'field_hero_slide_' . $type     => $media_value,
                 'field_hero_slide_anim'         => isset(self::ANIMS[$anim]) ? $anim : 'fade',
+                'field_hero_slide_transition'   => isset(self::TRANSITIONS[$transition]) ? $transition : 'crossfade',
                 'field_hero_slide_eyebrow'      => $clean_text($s['eyebrow'] ?? ''),
                 'field_hero_slide_heading_pre'  => $clean_text($s['heading_pre'] ?? ''),
                 'field_hero_slide_heading_bold' => $clean_text($s['heading_bold'] ?? ''),
@@ -817,6 +827,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $type = ($slide['type'] ?? 'image') === 'video' ? 'video' : 'image';
         $src  = (string) ($slide['src'] ?? '');
         $anim = (string) ($slide['anim'] ?? 'fade');
+        $transition = (string) ($slide['transition'] ?? 'crossfade');
         $idx  = esc_attr((string) $i);
         $val  = static fn(string $k): string => esc_attr((string) ($slide[$k] ?? ''));
         $cta  = static function (int $n, string $k) use ($slide): string {
@@ -874,6 +885,16 @@ document.addEventListener('DOMContentLoaded', function () {
             <?php endforeach; ?>
           </select>
           <span class="khs-help"><?php esc_html_e('Applies to image slides only.', 'krativ'); ?></span>
+        </label>
+
+        <label class="khs-field">
+          <span class="khs-label"><?php esc_html_e('Slide transition', 'krativ'); ?></span>
+          <select class="khs-select" name="slides[<?= $idx ?>][transition]">
+            <?php foreach (self::TRANSITIONS as $k => $lbl): ?>
+              <option value="<?= esc_attr($k) ?>" <?= selected($transition, $k, false) ?>><?= esc_html($lbl) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <span class="khs-help"><?php esc_html_e('How this slide enters when the carousel moves to it.', 'krativ'); ?></span>
         </label>
       </section>
 

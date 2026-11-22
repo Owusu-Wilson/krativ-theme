@@ -5,7 +5,7 @@ if (!$slides) {
     $slides = [['type' => 'image', 'src' => get_theme_file_uri('assets/images/steel-frame-02-remade.webp')]];
 }
 ?>
-<section class="teg-video-hero" data-teg-carousel aria-label="<?= esc_attr__('TEG Ghana highlights', 'krativ') ?>" aria-roledescription="carousel">
+<section class="teg-video-hero" data-teg-carousel data-duration="<?= (int) ($args['duration'] ?? 6) ?>" aria-label="<?= esc_attr__('TEG Ghana highlights', 'krativ') ?>" aria-roledescription="carousel">
   <?php foreach ($slides as $i => $video):
 $heading_pre = ($video['heading_pre'] ?? '') ?: __('Built on expertise.', 'krativ');
 $heading_end = ($video['heading_bold'] ?? '') ?: __('Engineered to last.', 'krativ');
@@ -14,7 +14,12 @@ $primary = $video['cta_1'] ?? [];
 $secondary = $video['cta_2'] ?? [];
 $poster = get_theme_file_uri('assets/images/hero-project.jpg');
 ?>
-  <div class="teg-hero-slide" data-teg-slide <?= $i ? 'hidden inert' : '' ?> role="group" aria-roledescription="slide" aria-label="<?= esc_attr(sprintf(__('%1$d of %2$d', 'krativ'), $i + 1, count($slides))) ?>">
+  <?php
+  $transition = in_array($video['transition'] ?? '', ['crossfade', 'slide', 'wipe', 'zoom'], true)
+    ? $video['transition']
+    : 'crossfade';
+  ?>
+  <div class="teg-hero-slide teg-transition--<?= esc_attr($transition) ?>" data-teg-slide data-transition="<?= esc_attr($transition) ?>" <?= $i ? 'hidden inert' : '' ?> role="group" aria-roledescription="slide" aria-label="<?= esc_attr(sprintf(__('%1$d of %2$d', 'krativ'), $i + 1, count($slides))) ?>">
     <div class="teg-video-hero__media" aria-hidden="true">
       <?php if (($video['type'] ?? '') === 'video'): ?>
         <video class="teg-video-hero__video" muted loop playsinline preload="none" poster="<?= esc_url($poster) ?>" tabindex="-1"><source src="<?= esc_url($video['src']) ?>"></video>

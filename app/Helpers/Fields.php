@@ -6,6 +6,16 @@ function teg_field($selector, $post_id = false, $format_value = true)
 }
 
 /**
+ * URL of the drone footage shipped with the theme. Bundling it here avoids
+ * needing a media-library upload (which some hosts reject for video files).
+ * Filter the URL if the file is later moved into the media library.
+ */
+function teg_bundled_hero_video_url()
+{
+    return apply_filters('teg_bundled_hero_video_url', get_theme_file_uri('assets/videos/drone-shot.mp4'));
+}
+
+/**
  * Permalink of the page using the "Our Team" template.
  * The listing page can have any slug (e.g. /our-team/), so never hardcode it.
  */

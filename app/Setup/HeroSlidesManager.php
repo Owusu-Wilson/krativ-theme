@@ -231,6 +231,7 @@ class HeroSlidesManager
             'selectImage'         => __('Select image', 'krativ'),
             'selectVideo'         => __('Select video', 'krativ'),
             'useMedia'            => __('Use this file', 'krativ'),
+            'useBundled'          => __('Use bundled drone shot', 'krativ'),
             'headlinePlaceholder' => __('Your headline', 'krativ'),
             'confirmRemove'       => __('Remove this slide? This cannot be undone after you save.', 'krativ'),
             'needsMedia'          => __('Choose an image or video for every slide before saving. Slides without media are marked in the list.', 'krativ'),
@@ -470,6 +471,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!form) { return; }
 
     var i18n    = <?php echo wp_json_encode($i18n, JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+    var bundledVideo = <?php echo wp_json_encode(esc_url_raw(teg_bundled_hero_video_url()), JSON_HEX_TAG | JSON_HEX_AMP); ?>;
     var listEl  = document.getElementById('khs-nav-list');
     var panesEl = document.getElementById('khs-panes');
     var emptyEl = document.getElementById('khs-empty');
@@ -738,6 +740,15 @@ document.addEventListener('DOMContentLoaded', function () {
         frame.open();
     }
 
+    function useBundled(p) {
+        if (typeOf(p) !== 'video') { setType(p, 'video'); }
+        p._srcs.video = bundledVideo;
+        q(p, 'src').value = bundledVideo;
+        syncPane(p);
+        setDirty(true);
+        renderNav();
+    }
+
     function clearMedia(p) {
         p._srcs[typeOf(p)] = '';
         q(p, 'src').value = '';
@@ -755,6 +766,7 @@ document.addEventListener('DOMContentLoaded', function () {
             case 'add':   addSlide(); break;
             case 'type':  p && setType(p, b.dataset.type); break;
             case 'pick':  p && pickMedia(p); break;
+            case 'bundled': p && useBundled(p); break;
             case 'clear': p && clearMedia(p); break;
             case 'up':    p && moveSlide(p, -1); break;
             case 'down':  p && moveSlide(p, 1); break;
@@ -873,6 +885,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <input type="hidden" name="slides[<?= $idx ?>][src]" value="<?= esc_attr($src) ?>" data-role="src">
           <div class="khs-media-btns">
             <button type="button" class="button" data-act="pick" data-role="pick"></button>
+            <button type="button" class="button-link" data-act="bundled" title="<?php esc_attr_e('Use the drone video included with the theme — no upload needed', 'krativ'); ?>"><?php esc_html_e('Use bundled drone shot', 'krativ'); ?></button>
             <button type="button" class="button-link khs-clear" data-act="clear" data-role="clear"><?php esc_html_e('Remove', 'krativ'); ?></button>
           </div>
         </div>

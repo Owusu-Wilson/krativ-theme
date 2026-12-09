@@ -933,11 +933,20 @@
             "endpoint": 0
         },
         {
+            "key": "field_google_analytics_id",
+            "label": "Google Analytics Measurement ID",
+            "name": "google_analytics_id",
+            "type": "text",
+            "instructions": "Your GA4 Measurement ID, e.g. G-XXXXXXXXXX. When set, the Google tag (gtag.js) is added to every page automatically. Leave empty to disable. Find it in Google Analytics → Admin → Data streams.",
+            "required": 0,
+            "placeholder": "G-XXXXXXXXXX"
+        },
+        {
             "key": "field_head_scripts",
             "label": "Head Tags",
             "name": "head_scripts",
             "type": "textarea",
-            "instructions": "Code printed inside <head> on every page. Paste the full snippet for Google Analytics (gtag.js), Meta Pixel, Search Console verification, or any other service. Only administrators can edit this.",
+            "instructions": "Code printed inside <head> on every page. Use it for Meta Pixel, Search Console verification, or other services. For Google Analytics use the Measurement ID field above instead. Only administrators can edit this.",
             "required": 0,
             "rows": 8,
             "new_lines": ""

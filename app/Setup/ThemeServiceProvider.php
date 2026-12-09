@@ -68,6 +68,7 @@ class ThemeServiceProvider
         // Called during theme load (from functions.php) so those hooks are still upcoming.
         AssetRegistrar::register();
         Metadata::register();
+        HeadScripts::register();
 
         // GitHub-based auto-updater — checks Owusu-Wilson/krativ-theme for new releases.
         GitHubUpdater::register();

@@ -933,6 +933,16 @@
             "endpoint": 0
         },
         {
+            "key": "field_head_scripts",
+            "label": "Head Tags",
+            "name": "head_scripts",
+            "type": "textarea",
+            "instructions": "Code printed inside <head> on every page. Paste the full snippet for Google Analytics (gtag.js), Meta Pixel, Search Console verification, or any other service. Only administrators can edit this.",
+            "required": 0,
+            "rows": 8,
+            "new_lines": ""
+        },
+        {
             "key": "field_turnstile_secret",
             "label": "Turnstile Secret Key",
             "name": "turnstile_secret",
